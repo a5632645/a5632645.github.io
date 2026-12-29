@@ -6,10 +6,14 @@
     <title>mana / 技术日志</title>
     <link rel="stylesheet" href="./assets/css/base.css">
     <link rel="stylesheet" href="./assets/css/home.css">
+    <link rel="stylesheet" href="./assets/css/image-viewer.css">
+    <link rel="stylesheet" href="./assets/css/code-blocks.css">
+    <script defer src="./assets/js/code-blocks.js"></script>
+    <script defer src="./assets/js/image-viewer.js"></script>
     <script>
         // Preserve old bookmarks to the category grids.
         if (["#groups-container", "#dsp-grid", "#mcu-grid", "#others-grid", "#goodthings-grid"].includes(location.hash)) {
-            location.replace("./catalog.html" + location.search + location.hash);
+            location.replace("./archive.html" + location.search + location.hash);
         }
     </script>
     <script defer src="./assets/js/main.js"></script>
@@ -18,7 +22,6 @@
     <header class="intro">
         <h1>mana</h1>
         <nav aria-label="站点导航">
-            <a href="./catalog.html">文章目录</a>
             <a href="./archive.html">归档</a>
             <a href="./about.html">关于</a>
         </nav>
@@ -59,7 +62,7 @@
                 <li>交替输入 1 和 −1，相邻两点正好抵消。</li>
             </ul>
             <p>每个声道只需要一个变量 <code>prev</code>，初始值设为零。</p>
-            <pre tabindex="0"><code>float y = 0.5f * (x + prev);
+            <pre tabindex="0"><code class="language-c">float y = 0.5f * (x + prev);
 prev = x;</code></pre>
             <blockquote>
                 <p>要保存的是上一次的输入。如果写成 <code>prev = y</code>，输出就会反馈到下一次计算，滤波器的频响也会跟着变。</p>

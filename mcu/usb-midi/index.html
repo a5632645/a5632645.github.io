@@ -35,8 +35,7 @@
         <p>原子变量无锁环形队列(stdatomic.h)是好东西，在无RTOS上也可以在中断里使用</p>
         <div class="frame">
             <b>单字节无锁队列，需要2^N大小，size_mask = size - 1</b>
-            <pre>
-typedef struct IntRawRingBuffer {
+            <pre><code class="language-c">typedef struct IntRawRingBuffer {
     uint8_t* buffer;
     const uint32_t size_mask;
     uint32_t wpos;
@@ -76,8 +75,7 @@ inline static void IntRawRingBuffer_Consumed(sIntRawRingBuffer* rb, uint32_t num
 inline static uint8_t IntRawRingBuffer_Get(sIntRawRingBuffer* rb, uint32_t idx) {
     uint32_t i = (rb->rpos + idx) & rb->size_mask;
     return rb->buffer[i];
-}
-            </pre>
+}</code></pre>
         </div>
         <p>给USB-RX准备4条队列，因为我只会单发单收的</p>
         <p>给USB-TX一条即可，就算是不同jack的sysex包也能发在一起，毕竟usb包有个cable_no</p>

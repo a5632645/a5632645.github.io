@@ -132,9 +132,7 @@
             <p>省流：把你的采样率（每秒多少个样本）转换为（每帧/微帧）多少个样本。</p>
 
             <p>高速：4(unused) 12(整数部分).13(小数部分) 3(optional)</p>
-            <pre>
-                <code>
-void Hs(uint32_t sample_rate, uint8_t buffer[4]) {
+            <pre><code class="language-c">void Hs(uint32_t sample_rate, uint8_t buffer[4]) {
     // oh, so easy with FPU
     // float a = sample_rate / 8000;
     // uint16_t intergal = a;
@@ -151,23 +149,17 @@ void Hs(uint32_t sample_rate, uint8_t buffer[4]) {
     buffer[1] = rate >> 8;
     buffer[2] = rate >> 16;
     buffer[3] = rate >> 24;
-}
-                </code>
-            </pre>
+}</code></pre>
 
             <p>全速：10(整数部分).10(小数部分) 4(optional)</p>
-            <pre>
-                <code>
-void Fs(uint32_t sample_rate, uint8_t buffer[3]) {
+            <pre><code class="language-c">void Fs(uint32_t sample_rate, uint8_t buffer[3]) {
     uint32_t intergal = sample_rate / 1000;
-    uint32_t frac = (sample_rate % 1000) * (1 &lt;&lt 14) / 1000;
+    uint32_t frac = (sample_rate % 1000) * (1 &lt;&lt; 14) / 1000;
     uint32_t rate = (intergal &lt;&lt; 10) | (frac & 0x3fff);
     buffer[0] = rate & 0xff;
     buffer[1] = rate >> 8;
     buffer[2] = rate >> 16;
-}
-                </code>
-            </pre>
+}</code></pre>
 
             <p>或许你想要<a href="https://www.usb.org/document-library/usb-20-specification">原文</a>，usb2.0规范102页</p>
             <pre>

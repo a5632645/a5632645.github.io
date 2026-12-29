@@ -423,15 +423,11 @@ $$= 2 + \frac{3x - 5}{(x-1)(x-3)}$$
     <section>
         <h3>三次插值</h3>
         <div class="section_content">
-            <pre>
-                <code>
-float a = -p0 / 2.0f + 3.0f * p1 / 2.0f - 3.0f * p2 / 2.0f + p3 / 2.0f;
+            <pre><code class="language-cpp">float a = -p0 / 2.0f + 3.0f * p1 / 2.0f - 3.0f * p2 / 2.0f + p3 / 2.0f;
 float b = p0 - 5.0f * p1 / 2.0f + 2.0f * p2 - p3 / 2.0f;
 float c = -p0 / 2.0f + p2 / 2.0f;
 float d = p1;
-float v = a * t * t * t + b * t * t + c * t + d;
-                </code>
-            </pre>
+float v = a * t * t * t + b * t * t + c * t + d;</code></pre>
         </div>
     </section>
 
@@ -439,21 +435,13 @@ float v = a * t * t * t + b * t * t + c * t + d;
         <h3>极好的正交振荡器</h3>
         <div class="section_content">
             <p>set</p>
-            <pre>
-                <code>
-auto theta = freq / sampleRate_ * std::numbers::pi_v<float> * 2.0f;
+            <pre><code class="language-cpp">auto theta = freq / sampleRate_ * std::numbers::pi_v&lt;float> * 2.0f;
 k1_ = std::tan(theta / 2.0f);
-k2_ = 2 * k1_ / (1 + k1_ * k1_);
-                </code>
-            </pre>
+k2_ = 2 * k1_ / (1 + k1_ * k1_);</code></pre>
             <p>tick</p>
-            <pre>
-                <code>
-auto w = quadOscU_ - k1_ * quadOscV_;
+            <pre><code class="language-cpp">auto w = quadOscU_ - k1_ * quadOscV_;
 quadOscV_ = quadOscV_ + k2_ * w;
-quadOscU_ = w - k1_ * quadOscV_;
-                </code>
-            </pre>
+quadOscU_ = w - k1_ * quadOscV_;</code></pre>
         </div>
     </section>
 
@@ -462,9 +450,7 @@ quadOscU_ = w - k1_ * quadOscV_;
         <div class="section_content">
             <button class="hideable-btn" id="comballpass"></button>
             <div class="invisable" id="comballpass-div">
-                <pre>
-                    <code>
-class CombAllpass {
+                <pre><code class="language-cpp">class CombAllpass {
 public:
     void  Init(float sampleRate);
     float Process(float in);
@@ -497,12 +483,8 @@ public:
 private:
     float alpha_{};
     float latch_{};
-};
-                    </code>
-                </pre>
-                <pre>
-                    <code>
-void CombAllpass::Init(float sampleRate) {
+};</code></pre>
+                <pre><code class="language-cpp">void CombAllpass::Init(float sampleRate) {
     delay_.Init(sampleRate);
 }
 
@@ -524,9 +506,7 @@ void CombAllpass::SetDelay(float delay) {
 
 void CombAllpass::SetAlpha(float a) {
     alpha_ = a;
-}
-                    </code>
-                </pre>
+}</code></pre>
             </div>
         </div>
     </section>

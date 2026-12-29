@@ -40,7 +40,7 @@
         const header = document.createElement("header");
         header.className = "page-header";
         header.innerHTML = '<a href="index.html">← 首页</a><nav aria-label="站点导航">' +
-            '<a href="archive.html">归档</a><a href="catalog.html">文章目录</a><a href="about.html">关于</a></nav>';
+            '<a href="archive.html">归档</a><a href="about.html">关于</a></nav>';
         for (const link of header.querySelectorAll("a")) {
             link.href = url(link.getAttribute("href"));
         }
@@ -69,16 +69,27 @@
             meta.prepend("更新于 ", time, category ? " · " : "");
         });
         script("assets/js/main.js");
+        if (body.querySelector("img")) {
+            stylesheet("assets/css/image-viewer.css");
+            script("assets/js/image-viewer.js");
+        }
 
         const footer = document.createElement("footer");
         footer.innerHTML = '<a href="#top">返回顶部 ↑</a>';
         body.append(footer);
 
-        if (body.querySelector("pre code")) {
+        if (body.querySelector("pre > code")) {
+            stylesheet("assets/css/code-blocks.css");
+            script("assets/js/code-blocks.js");
             const cdn = "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/";
             stylesheet(cdn + "styles/default.min.css", "(prefers-color-scheme: light)");
             stylesheet(cdn + "styles/github-dark.min.css", "(prefers-color-scheme: dark)");
-            script(cdn + "highlight.min.js", () => window.hljs.highlightAll());
+            script(cdn + "highlight.min.js", () => {
+                document.querySelectorAll("pre > code").forEach(code => {
+                    const language = code.className.match(/\blang(?:uage)?-([\w-]+)/)?.[1];
+                    if (!language || window.hljs.getLanguage(language)) window.hljs.highlightElement(code);
+                });
+            });
         }
         const nodes = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
         while (nodes.nextNode()) {

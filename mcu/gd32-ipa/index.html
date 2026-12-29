@@ -30,16 +30,14 @@
             <p>IPA和DMA2D的寄存器非常相似，只不过命名不同，以及一些新增加的功能。我没有玩那些旋转缩放的功能没有写上去。</p>
             <img src="lvgl_file.png" alt="lvgl_file">
             <p>拷贝DMA2D的文件，我将其改了名字。我没有设计中断的支持，我听说IPA速度非常快，甚至操作系统切换线程的开销都比等待它完成还要高。</p>
-            <pre>
-                <code>
-void lv_draw_dma2d_configure_and_start_transfer(const lv_draw_dma2d_configuration_t* conf) {
+            <pre><code class="language-c">void lv_draw_dma2d_configure_and_start_transfer(const lv_draw_dma2d_configuration_t* conf) {
     if (conf->w == 0 || conf->h == 0) return;
 
     while (IPA_CTL & IPA_CTL_TEN)
         ;
 
     /* number of lines register */
-    IPA_IMS = (conf->w << 16) | conf->h;
+    IPA_IMS = (conf->w &lt;&lt; 16) | conf->h;
 
     /* output */
 
@@ -62,23 +60,21 @@ void lv_draw_dma2d_configure_and_start_transfer(const lv_draw_dma2d_configuratio
     /* foreground color. only for mem-to-mem with blending and fixed-color foreground */
     IPA_FPV = conf->fg_color;
     /* foreground pixel format converter control register */
-    IPA_FPCTL = ((uint32_t)conf->fg_cf) | (conf->fg_alpha << 24) | (conf->fg_alpha_mode << 16);
+    IPA_FPCTL = ((uint32_t)conf->fg_cf) | (conf->fg_alpha &lt;&lt; 24) | (conf->fg_alpha_mode &lt;&lt; 16);
 
     /* background */
 
     IPA_BMADDR = (uint32_t)(uintptr_t) conf->bg_address;
     IPA_BLOFF = conf->bg_offset;
     IPA_BPV = conf->bg_color;
-    IPA_BPCTL = (((uint32_t)conf->bg_cf)) | (conf->bg_alpha << 24) | (conf->bg_alpha_mode << 16);
+    IPA_BPCTL = (((uint32_t)conf->bg_cf)) | (conf->bg_alpha &lt;&lt; 24) | (conf->bg_alpha_mode &lt;&lt; 16);
 
     /* ensure the DMA2D register values are observed before the start transfer bit is set */
     __DSB();
 
     /* start the transfer (also set mode and enable transfer complete interrupt) */
-    IPA_CTL = IPA_CTL_TEN | (((uint32_t)conf->mode) << 16);
-}
-                </code>
-            </pre>
+    IPA_CTL = IPA_CTL_TEN | (((uint32_t)conf->mode) &lt;&lt; 16);
+}</code></pre>
             <p>主要的修改在ipa_draw.c文件中，替换dma2d的时钟启动关闭，主要就是这个绘制的操作了，对着手册上的寄存器改就行。</p>
         </div>
     </section>
@@ -220,13 +216,11 @@ void lv_draw_dma2d_configure_and_start_transfer(const lv_draw_dma2d_configuratio
         <h3>我的解决方案</h3>
         <div class="section_content">
             <p>根据上面的canvs示例，我编写了一些辅助填写IPA参数的函数，返回false则是不需要调用IPA绘制。</p>
-            <pre>
-                <code>
-#pragma once
+            <pre><code class="language-c">#pragma once
 
-static inline int Ipa_Min(int a, int b) { return a < b ? a : b; }
+static inline int Ipa_Min(int a, int b) { return a &lt; b ? a : b; }
 static inline int Ipa_Max(int a, int b) { return a > b ? a : b; }
-static inline int Ipa_Clamp(int value, int min, int max) { return value < min ? min : (value > max ? max : value); }
+static inline int Ipa_Clamp(int value, int min, int max) { return value &lt; min ? min : (value > max ? max : value); }
 struct IpaFillBound {
     // @note pixel[x,y] = ram[x + y * w]
     // input
@@ -321,13 +315,9 @@ static inline bool IpaBound_Eval(struct IpaBound* bound) {
     bound->src_line_offset = bound->in_src_w - bound->clamp_w;
 
     return true;
-}
-                </code>
-            </pre>
+}</code></pre>
             <p>还有两个简单的小测试，填充矩形和复制图像。</p>
-            <pre>
-                <code>
-static void IPA_FillRectange(uint32_t x, uint32_t y, uint32_t w, uint32_t h, uint16_t color) {
+            <pre><code class="language-c">static void IPA_FillRectange(uint32_t x, uint32_t y, uint32_t w, uint32_t h, uint16_t color) {
     struct IpaFillBound b = {
       .in_h = h,
       .in_ltdc_h = kLcdHeight,
@@ -339,7 +329,7 @@ static void IPA_FillRectange(uint32_t x, uint32_t y, uint32_t w, uint32_t h, uin
     if (!IpaFillBound_Eval(&b)) return;
 
     // 图形大小
-    IPA_IMS = ((b.clamp_w & 0x3ffff) << 16) | b.clamp_h;
+    IPA_IMS = ((b.clamp_w & 0x3ffff) &lt;&lt; 16) | b.clamp_h;
     // 寄存器颜色值
     IPA_DPV = color;
     // 目标起始地址
@@ -360,7 +350,7 @@ static void IPA_FillRectange(uint32_t x, uint32_t y, uint32_t w, uint32_t h, uin
         ;
 }
 
-#define RGB888_TO_RGB565(r, g, b) (((r & 0xf8) << 8) | ((g & 0xfc) << 3) | ((b & 0xf8) >> 3))
+#define RGB888_TO_RGB565(r, g, b) (((r & 0xf8) &lt;&lt; 8) | ((g & 0xfc) &lt;&lt; 3) | ((b & 0xf8) >> 3))
 
 constexpr uint16_t black = RGB888_TO_RGB565(0, 0, 0);
 constexpr uint16_t white = RGB888_TO_RGB565(255, 255, 255);
@@ -401,7 +391,7 @@ static void IPA_CopyImage(uint32_t x, uint32_t y, uint32_t w, uint32_t h, const 
     IPA_FLOFF = b.src_line_offset;
     IPA_DLOFF = b.ltdc_line_offset;
     // 图形大小
-    IPA_IMS = ((b.clamp_w & 0x3ffff) << 16) | b.clamp_h;
+    IPA_IMS = ((b.clamp_w & 0x3ffff) &lt;&lt; 16) | b.clamp_h;
     // 目标颜色格式
     // IPA_DPCTL &= ~IPA_DPCTL_DPF;
     // IPA_DPCTL |= IPA_DPF_RGB565;
@@ -414,9 +404,7 @@ static void IPA_CopyImage(uint32_t x, uint32_t y, uint32_t w, uint32_t h, const 
     Lcd_Double_DrawFinish();
     while (!Lcd_Double_CanDraw())
         ;
-}
-                </code>
-            </pre>
+}</code></pre>
         </div>
     </section>
     </main>

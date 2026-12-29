@@ -1,4 +1,4 @@
-name: Build archive and publish Pages
+name: Check archive and publish Pages
 on:
   push:
     branches: [main]
@@ -21,12 +21,11 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - run: python3 tools/archive.py
+      - run: python3 tools/check.py
       - name: Prepare static site
         run: |
           mkdir _site
           git archive HEAD | tar -x -C _site
-          cp archive.html _site/
           cp assets/js/article-dates.js _site/assets/js/
       - uses: actions/upload-pages-artifact@v3
         with:

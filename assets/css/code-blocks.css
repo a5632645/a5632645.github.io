@@ -1,0 +1,79 @@
+.code-block {
+    margin-block: 18px;
+    background: var(--panel);
+    color: var(--code);
+    border-radius: 4px;
+}
+
+.code-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 3px 8px 3px 14px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--muted);
+    font: 13px/1.5 ui-monospace, Consolas, monospace;
+}
+
+.code-tools span {
+    margin-inline-end: auto;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.code-tools button {
+    padding: 5px 9px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.code-tools button:is(:hover, :focus-visible) {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.code-body {
+    display: flex;
+    padding-block: 12px;
+    font: 0.9rem/1.65 ui-monospace, Consolas, monospace;
+}
+
+.code-body pre {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0 14px;
+    background: none;
+    font: inherit;
+}
+
+.code-block .code-body pre code {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+    font: inherit;
+    white-space: pre;
+    overflow: visible;
+    padding: 0;
+    background: none;
+}
+
+.line-numbers {
+    align-self: flex-start;
+    padding-inline: 12px;
+    border-inline-end: 1px solid var(--rule);
+    color: var(--muted);
+    text-align: right;
+    white-space: pre;
+    user-select: none;
+    pointer-events: none;
+}
+
+@media print {
+    .code-tools button { display: none; }
+    .code-block .code-body pre code { width: auto; white-space: pre-wrap; }
+}

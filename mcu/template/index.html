@@ -15,8 +15,7 @@
         <h3>.clangd</h3>
         <div class="section_content">
             <p>-m32让指针变成32位</p>
-                <pre>
-CompileFlags:
+                <pre><code class="language-yaml">CompileFlags:
   Add:
   - '-m32'
   - '-Wall'
@@ -40,18 +39,14 @@ Diagnostics:
   # - unused-includes
   # - unknown_typename
   - unknown_typename_suggest
-  - typename_requires_specqual
-
-            </pre>
+  - typename_requires_specqual</code></pre>
         </div>
     </section>
 
     <section>
         <h3>cmake复制粘贴</h3>
         <div class="section_content">
-            <pre>
-                <code>
-cmake_minimum_required(VERSION 3.11)
+            <pre><code class="language-cmake">cmake_minimum_required(VERSION 3.11)
 
 # ----------------------------------------
 # complier
@@ -93,7 +88,7 @@ add_compile_options(
 )
 
 # Enable assembler files preprocessing
-add_compile_options($<$<COMPILE_LANGUAGE:ASM>:-x$<SEMICOLON>assembler-with-cpp>)
+add_compile_options($&lt;$&lt;COMPILE_LANGUAGE:ASM>:-x$&lt;SEMICOLON>assembler-with-cpp>)
 set(CMAKE_BUILD_TYPE "Debug")
 
 if ("${CMAKE_BUILD_TYPE}" STREQUAL "Release")
@@ -151,13 +146,11 @@ PUBLIC
 # elf to bin
 # ----------------------------------------
 add_custom_command(TARGET stm32_test.elf POST_BUILD
-        COMMAND ${CMAKE_OBJCOPY} -Oihex $<TARGET_FILE:stm32_test.elf> stm32_test.hex
-        COMMAND ${CMAKE_OBJCOPY} -Obinary $<TARGET_FILE:stm32_test.elf> stm32_test.bin
+        COMMAND ${CMAKE_OBJCOPY} -Oihex $&lt;TARGET_FILE:stm32_test.elf> stm32_test.hex
+        COMMAND ${CMAKE_OBJCOPY} -Obinary $&lt;TARGET_FILE:stm32_test.elf> stm32_test.bin
         COMMENT "Building ${HEX_FILE}
 Building ${BIN_FILE}"
-)
-                </code>
-            </pre>
+)</code></pre>
         </div>
     </section>
 
@@ -165,9 +158,7 @@ Building ${BIN_FILE}"
         <h3>vscode调试器</h3>
         <p>不喜欢调试器下载固件，所以是附加模式</p>
         <div class="section_content">
-            <pre>
-                <code>
-{
+            <pre><code class="language-jsonc">{
     // 使用 IntelliSense 了解相关属性。 
     // 悬停以查看现有属性的描述。
     // 欲了解更多信息，请访问: https://go.microsoft.com/fwlink/?linkid=830387
@@ -184,13 +175,9 @@ Building ${BIN_FILE}"
             "configFiles": ["${workspaceFolder}/openocd.cfg"],
         }
     ]
-}
-                </code>
-            </pre>
+}</code></pre>
             <p>GDB领域大神直连OPENOCD服务器</p>
-            <pre>
-                <code>
-{
+            <pre><code class="language-jsonc">{
     "name": "(gdb) Test",
     "type": "cppdbg",
     "request": "launch",
@@ -216,13 +203,9 @@ Building ${BIN_FILE}"
             "ignoreFailures": true
         }
     ],
-}
-                </code>
-            </pre>
+}</code></pre>
             <p>openocd 文件</p>
-            <pre>
-                <code>
-# 选择调试器接口: CMSIS-DAP
+            <pre><code class="language-tcl"># 选择调试器接口: CMSIS-DAP
 source [find interface/cmsis-dap.cfg]
 
 # 选择传输协议: SWD (DAP 通常支持 JTAG 和 SWD，STM32 常用 SWD)
@@ -238,9 +221,7 @@ adapter speed 2000
 # 选填：复位配置
 # srst_only 表示只有系统复位，connect_assert_srst 表示连接时拉低复位引脚
 # 对于很多便宜的 DAP 调试器，如果不接 RST 引脚，可以注释掉这行
-# reset_config srst_only
-                </code>
-            </pre>
+# reset_config srst_only</code></pre>
         </div>
     </section>
 

@@ -1,7 +1,7 @@
 @import "./theme.css";
 
 body {
-    max-width: 720px;
+    max-width: 800px;
     margin: 0 auto;
     padding: clamp(28px, 7vw, 76px) 5% 80px;
     background: var(--paper);
