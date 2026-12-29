@@ -1,0 +1,116 @@
+.pghi {
+    padding: clamp(12px, 3vw, 24px);
+    background: var(--panel);
+    border-block: 1px solid var(--rule);
+    font-size: 14px;
+    line-height: 1.5;
+}
+.pghi .line, .pghi .modes, .pghi label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.pghi .line { flex-wrap: wrap; }
+.pghi .modes { gap: 18px; }
+.pghi label { cursor: pointer; gap: 6px; }
+.pghi input { margin: 0; }
+.pghi input:is([type=radio], [type=checkbox]) { width: 16px; height: 16px; }
+.pghi [role=status], #fileInfo, #winInfo, #resetParams, .pghi small {
+    margin-left: auto;
+}
+.pghi [role=status], .pghi-note, .pghi .stats, #winInfo, #fileName {
+    font-size: 13px;
+    color: var(--muted);
+}
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--muted);
+}
+.status-on { background: #18ae89; }
+#chooseFile {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+    background: var(--paper);
+    border: 1px dashed var(--control-edge, #b7b5da);
+    color: var(--accent);
+    padding: 14px;
+    font: inherit;
+    cursor: pointer;
+    margin: 16px 0 12px;
+}
+#chooseFile > * { pointer-events: none; white-space: nowrap; }
+#fileName { overflow: hidden; text-overflow: ellipsis; }
+#chooseFile:is(.drag, :hover) { border-color: var(--accent); }
+.pghi .win-btn { padding: 6px 14px; }
+.pghi .primary { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+.pghi .scope {
+    margin: 16px 0 8px;
+    padding-top: 10px;
+    background: #182139;
+    color: #e1e8ff;
+}
+.pghi .scope .line { padding: 0 12px; gap: 14px; font-size: 12px; }
+.pghi .scope span::before {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 3px;
+    margin-right: 5px;
+    vertical-align: middle;
+    background: #5ce7ce;
+}
+.pghi .scope span:nth-child(2)::before { background: #b4a3ff; }
+.pghi .scope span:nth-child(3)::before { background: #ffbf00; width: 2px; height: 12px; }
+.pghi small { font-size: inherit; }
+#wave { width: 100%; height: 150px; display: block; }
+.pghi .stats { justify-content: space-between; gap: 4px; }
+.pghi .stats span span, #fileInfo, #winInfo, .pghi output {
+    font: 13px/1.5 Consolas, monospace;
+    color: var(--accent);
+}
+#audioLoad.over-budget { color: var(--hover); }
+.pghi .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 30px;
+    margin: 18px 0 12px;
+}
+.pghi label[for] { justify-content: space-between; margin-bottom: 4px; }
+.pghi input[type=range], .pghi select {
+    display: block;
+    width: 100%;
+    height: 34px;
+    cursor: pointer;
+}
+.pghi select {
+    font: inherit;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--control-edge, #b7b5da);
+    padding-inline: 6px;
+}
+.pghi .pair div:has(:disabled) { opacity: 0.6; }
+#resetParams {
+    color: var(--accent);
+    font: inherit;
+    cursor: pointer;
+    padding: 4px 0;
+    border: none;
+    background: transparent;
+}
+#resetParams:hover { text-decoration: underline; }
+.pghi details { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--rule); }
+.pghi summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+@media (max-width: 640px) {
+    .pghi .pair { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .pghi .win-btn { padding: 6px 9px; }
+    .pghi .scope .line { gap: 8px; padding-inline: 8px; }
+    .pghi .modes { gap: 10px; }
+    #wave { height: 120px; }
+}

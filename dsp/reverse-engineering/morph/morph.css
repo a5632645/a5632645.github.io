@@ -1,0 +1,145 @@
+/* Local controls for the Morph demonstration. */
+.morph {
+    --a: #6356d9;
+    --b: #007d79;
+    border-block: 1px solid var(--rule);
+    background: var(--panel);
+    padding: clamp(12px, 3vw, 24px);
+    font-size: 14px;
+    line-height: 1.5;
+}
+@media (prefers-color-scheme: dark) {
+    .morph { --a: #b3a7ff; --b: #62ddd1; }
+}
+.morph .sources, .morph .console {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+.morph .source {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+}
+#slot-a { --signal: var(--a); }
+#slot-b { --signal: var(--b); }
+.morph .source:is(:hover, .drag) { border-color: var(--signal); }
+.morph .source.drag { outline: 2px dashed var(--signal); }
+.morph .source > * { pointer-events: none; }
+.morph .source strong {
+    background: var(--signal);
+    color: var(--paper);
+    font: bold 16px/26px monospace;
+    width: 26px;
+    text-align: center;
+}
+.morph .filename {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+.morph canvas {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 30px;
+    background: linear-gradient(var(--rule), var(--rule)) center / 100% 1px no-repeat;
+}
+.morph .transport, .morph .readout, .morph .parameters label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.morph .transport {
+    flex-wrap: wrap;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 16px;
+}
+.morph .win-btn { padding: 7px 16px; }
+#btn-play { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+#btn-play:enabled:hover { filter: brightness(1.15); }
+#pp-status, .morph-note { color: var(--muted); font-size: 13px; }
+.morph .console { gap: clamp(18px, 4vw, 36px); }
+.morph .readout, .morph .parameters label:not(.wide) { justify-content: space-between; }
+.morph .readout { margin-bottom: 12px; }
+.morph output { font: 13px/1.5 Consolas, monospace; color: var(--accent); white-space: pre; }
+#reset {
+    border: none;
+    color: var(--accent);
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+}
+#reset:hover { text-decoration: underline; }
+.morph .surface { display: flex; flex-direction: column; }
+#pp-pad {
+    position: relative;
+    flex: 1;
+    min-height: 240px;
+    cursor: crosshair;
+    touch-action: none;
+    user-select: none;
+    background: radial-gradient(ellipse at bottom left, #423b8e, transparent 65%),
+                radial-gradient(ellipse at top right, #423b8e, transparent 65%), #103d49;
+    color: #b8fff1;
+    font: bold 15px/1 monospace;
+}
+#pp-pad span { position: absolute; left: 9px; top: 8px; }
+#pp-pad span:nth-child(even) { left: auto; right: 9px; }
+#pp-pad span:nth-child(n+3) { top: auto; bottom: 8px; }
+#pp-pad span:nth-child(2), #pp-pad span:nth-child(3) { color: #e1ddff; }
+#pp-pad .grid {
+    position: absolute;
+    inset: 20px 26px;
+    background: linear-gradient(#ffffff20 1px, transparent 1px) 0 0 / 100% 12.5%,
+                linear-gradient(90deg, #ffffff20 1px, transparent 1px) 0 0 / 12.5% 100%;
+    box-shadow: 0 0 0 1px #ffffff35;
+}
+#pp-pad .grid::before, #pp-pad .grid::after {
+    content: "";
+    position: absolute;
+    background: #ffdf80a6;
+}
+#pp-pad .grid::before { width: 1px; height: 100%; left: var(--x); }
+#pp-pad .grid::after { height: 1px; width: 100%; top: var(--y); }
+#pp-pad i {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    transform: translate(-50%, -50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--highlight);
+    border: 2px solid white;
+    box-shadow: 0 0 0 6px #ffbf0026;
+    z-index: 1;
+}
+.morph .parameters input[type=range] {
+    display: block;
+    width: 100%;
+    margin: 3px 0 13px;
+    height: 30px;
+    cursor: pointer;
+}
+.morph .parameters .wide { cursor: pointer; }
+.morph .parameters input[type=checkbox] { margin: 0; width: 17px; height: 17px; }
+@media (max-width: 640px) {
+    .morph .console { grid-template-columns: minmax(0, 1fr); }
+    .morph .source { gap: 6px; padding: 8px; font-size: 12px; }
+    #pp-status { flex-basis: 100%; }
+    #pp-pad { min-height: 210px; }
+}
+@media (max-width: 400px) {
+    .morph .source { grid-template-columns: 1fr; }
+    .morph canvas { height: 18px; }
+}

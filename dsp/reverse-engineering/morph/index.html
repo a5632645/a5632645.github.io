@@ -8,156 +8,7 @@
 
     <script src="../../../assets/js/article.js"></script>
 
-    <style>
-        /* ============ 插件面板（Windows95 风格，与博客一致） ============ */
-        .plugin-panel {
-            background-color: var(--control-bg, #c0c0c0);
-        }
-
-        .pp-title {
-            font-size: 17px;
-            font-weight: bold;
-            margin-bottom: 2px;
-        }
-
-        .pp-sub {
-            font-size: 12px;
-            color: var(--muted, #666666);
-            font-weight: normal;
-            margin-left: 8px;
-        }
-
-        .pp-body {
-            display: flex;
-            gap: 24px;
-            margin-top: 12px;
-            flex-wrap: wrap;
-        }
-
-        .pp-col {
-            min-width: 0;
-            max-width: 100%;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .pp-label {
-            font-weight: bold;
-            margin-bottom: 6px;
-        }
-
-        .pp-slot {
-            width: 260px;
-            max-width: 100%;
-            box-sizing: border-box;
-            border: 1px solid #808080;
-            box-shadow: inset 1px 1px 0 #000000, inset -1px -1px 0 #ffffff;
-            background-color: #252a31;
-            color: #e8edf2;
-            padding: 8px 10px;
-            margin-bottom: 8px;
-            cursor: pointer;
-        }
-
-        .pp-slot.drag {
-            outline: 2px dashed #4ea1ff;
-        }
-
-        .pp-slot-name {
-            font-weight: bold;
-            margin-bottom: 6px;
-        }
-
-        .pp-file {
-            color: #9aa8b5;
-            font-size: 12px;
-            font-weight: normal;
-            word-break: break-all;
-        }
-
-        .pp-buttons {
-            display: flex;
-            gap: 8px;
-            margin-top: 10px;
-        }
-
-        .pp-status {
-            color: var(--muted, #666666);
-            font-size: 12px;
-            margin-top: 12px;
-            max-width: 260px;
-        }
-
-        #pp-pad {
-            background-color: #171b20;
-            border: 1px solid #808080;
-            box-shadow: inset 1px 1px 0 #000000, inset -1px -1px 0 #ffffff;
-            cursor: crosshair;
-            width: 360px;
-            height: auto;
-            box-sizing: border-box;
-            touch-action: none;
-        }
-
-        .pp-xytext {
-            color: var(--muted, #666666);
-            margin-top: 8px;
-            font-family: Consolas, monospace;
-            font-size: 12px;
-        }
-
-        .pp-controls {
-            flex-wrap: wrap;
-            flex-direction: row;
-            align-items: flex-end;
-            gap: 14px;
-        }
-
-        .pp-knob {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .pp-knob-val {
-            font-size: 12px;
-            color: var(--muted, #666666);
-            font-family: Consolas, monospace;
-        }
-
-        .pp-knob-name {
-            font-size: 12px;
-            color: var(--muted, #666666);
-        }
-
-        .pp-vslider {
-            writing-mode: vertical-lr;
-            direction: rtl;
-            height: 170px;
-            accent-color: var(--accent, #000060);
-        }
-
-        .pp-wide {
-            width: 80px;
-            margin-top: 8px;
-        }
-
-        /* Wide 开启/按下状态：与其他普通按钮按下时的样式一致（灰色 inset） */
-        .pp-wide.on {
-            background-color: var(--control-bg, #c0c0c0);
-            border: 2px inset #808080;
-            border-color: #808080 #FFFFFF #FFFFFF #808080;
-            color: var(--ink, #000000);
-        }
-
-        .pp-note {
-            color: var(--muted, #666666);
-            font-size: 12px;
-            margin-top: 10px;
-            max-width: 720px;
-        }
-    </style>
+    <link rel="stylesheet" href="morph.css">
 </head>
 
 <body>
@@ -166,63 +17,45 @@
     <section>
         <h3>交互式重现</h3>
         <div class="section_content">
-            <p>
-                这是 Prosoniq Morph（2003，VST2）静态逆向结果的一个浏览器实时重现。加载两个 WAV 文件作为
-                A/B 源，拖动 XY 垫或滑杆时，参数会实时传到音频层（AudioWorklet，约一个处理帧内生效）。
-            </p>
-            <div class="frame plugin-panel">
-                <div class="pp-title">Morph DSP <span class="pp-sub">Static spectral reconstruction</span></div>
-                <div class="pp-body">
-                    <div class="pp-col pp-sources">
-                        <div class="pp-label">Sources</div>
-                        <div class="pp-slot" id="slot-a">
-                            <div class="pp-slot-name">A source</div>
-                            <div class="pp-file">No file loaded</div>
-                            <button class="pp-browse" data-slot="0" style="margin-top:8px;">Browse...</button>
+            <p>我把 Prosoniq Morph（2003，VST2）的频谱处理移植到了浏览器。选两段音频，播放时拖动光点，听听两种声音怎样互换音色。</p>
+            <div class="morph" role="group" aria-label="Morph 音色实验">
+                <div class="sources">
+                    <button class="source" id="slot-a">
+                        <strong>A</strong><span class="filename">选择或拖入音频</span>
+                        <canvas width="600" height="64" aria-hidden="true"></canvas>
+                    </button>
+                    <button class="source" id="slot-b">
+                        <strong>B</strong><span class="filename">选择或拖入音频</span>
+                        <canvas width="600" height="64" aria-hidden="true"></canvas>
+                    </button>
+                </div>
+                <input type="file" id="file-input" accept="audio/*,.wav" hidden>
+                <div class="transport">
+                    <button class="win-btn" id="btn-play" disabled>▶ 播放</button>
+                    <button class="win-btn" id="btn-stop" disabled>■ 停止</button>
+                    <span id="pp-status" role="status">请选择 A、B 两路音频</span>
+                </div>
+                <div class="console">
+                    <div class="surface">
+                        <div class="readout"><b>音色变形</b><output id="pp-xytext"></output></div>
+                        <div id="pp-pad" tabindex="0" role="group" aria-label="XY 面板，拖动或使用方向键调整，按住 Shift 加速" aria-describedby="pp-xytext">
+                            <span>B</span><span>A</span><span>A</span><span>B</span>
+                            <div class="grid"><i></i></div>
                         </div>
-                        <div class="pp-slot" id="slot-b">
-                            <div class="pp-slot-name">B source</div>
-                            <div class="pp-file">No file loaded</div>
-                            <button class="pp-browse" data-slot="1" style="margin-top:8px;">Browse...</button>
-                        </div>
-                        <div class="pp-buttons">
-                            <button id="btn-play">Play</button>
-                            <button id="btn-stop">Stop</button>
-                        </div>
-                        <div class="pp-status" id="pp-status">Open two WAV files as sources A and B</div>
                     </div>
-                    <div class="pp-col">
-                        <div class="pp-label">Morph XY</div>
-                        <canvas id="pp-pad" width="360" height="360"></canvas>
-                        <div class="pp-xytext" id="pp-xytext">X 0.500&nbsp;&nbsp; Y 0.000</div>
-                    </div>
-                    <div class="pp-col pp-controls">
-                        <div class="pp-label">Controls</div>
-                        <div class="pp-knob">
-                            <div class="pp-knob-val" id="vol-val">1.00</div>
-                            <input type="range" class="pp-vslider" id="vol" min="0" max="2" step="0.01" value="1">
-                            <div class="pp-knob-name">Vol</div>
-                        </div>
-                        <div class="pp-knob">
-                            <div class="pp-knob-val" id="dw-val">0.25</div>
-                            <input type="range" class="pp-vslider" id="dw" min="0" max="1" step="0.01" value="0.25">
-                            <div class="pp-knob-name">Dry/Wet</div>
-                        </div>
-                        <div class="pp-knob">
-                            <div class="pp-knob-val" id="room-val">0.20</div>
-                            <input type="range" class="pp-vslider" id="room" min="0" max="1" step="0.01" value="0.2">
-                            <div class="pp-knob-name">Room</div>
-                        </div>
-                        <button id="btn-wide" class="pp-wide">Wide</button>
+                    <div class="parameters">
+                        <div class="readout"><b>输出与混响</b><button id="reset">重置参数</button></div>
+                        <label for="vol">输出音量 <output id="vol-val"></output></label>
+                        <input type="range" id="vol" min="0" max="2" step="0.01" value="1">
+                        <label for="dw">混响比例 <output id="dw-val"></output></label>
+                        <input type="range" id="dw" min="0" max="1" step="0.01" value="0.25">
+                        <label for="room">房间大小 <output id="room-val"></output></label>
+                        <input type="range" id="room" min="0" max="1" step="0.01" value="0.2">
+                        <label class="wide"><input type="checkbox" id="btn-wide">宽立体声（Wide）</label>
                     </div>
                 </div>
-                <div class="pp-note">
-                    说明：A/B 均取文件第一声道；B 若采样率不同会自动重采样到 A 的采样率（默认 48 kHz）。
-                    两个源循环播放。本页使用 AudioWorklet，需要 http/https 环境（本地起一个静态服务器即可），
-                    直接以 file:// 打开时音频可能无法初始化。
-                </div>
-                <input type="file" id="file-input" accept="audio/*,.wav" class="invisable">
             </div>
+            <p class="morph-note">音频在本地解码并按浏览器的采样率循环播放。拖到四角可听 A 或 B，往中间移动可听频谱交叉的效果。也可以聚焦面板后用方向键微调。请通过 HTTPS 或 localhost 打开演示。</p>
         </div>
     </section>
 
@@ -288,14 +121,14 @@
                 <tr><th>参数</th><th>默认值</th><th>本页控件</th></tr>
                 <tr><td>MixA</td><td>0</td><td>-（保留，默认 0）</td></tr>
                 <tr><td>MixB</td><td>0</td><td>-（保留，默认 0）</td></tr>
-                <tr><td>Volume</td><td>1</td><td>Vol 滑杆（0~2）</td></tr>
+                <tr><td>Volume</td><td>1</td><td>输出音量（0~200%）</td></tr>
                 <tr><td>MorphX</td><td>0.5</td><td>XY 垫 水平</td></tr>
                 <tr><td>MorphY</td><td>0</td><td>XY 垫 垂直</td></tr>
-                <tr><td>WetDry</td><td>0.2</td><td>Dry/Wet 滑杆（0~1）</td></tr>
-                <tr><td>RoomSize</td><td>0.2</td><td>Room 滑杆（0~1）</td></tr>
+                <tr><td>WetDry</td><td>0.2</td><td>混响比例（演示初始值 25%）</td></tr>
+                <tr><td>RoomSize</td><td>0.2</td><td>房间大小（0~100%）</td></tr>
                 <tr><td>ControlX</td><td>0</td><td>-（未映射）</td></tr>
                 <tr><td>ControlY</td><td>0</td><td>-（未映射）</td></tr>
-                <tr><td>Mode</td><td>0</td><td>Wide 按钮</td></tr>
+                <tr><td>Mode</td><td>0</td><td>宽立体声（Wide）</td></tr>
                 <tr><td>SoloA</td><td>0</td><td>-（未映射）</td></tr>
                 <tr><td>SoloB</td><td>0</td><td>-（未映射）</td></tr>
             </table>
@@ -317,7 +150,9 @@
 
             const state = {
                 sources: [null, null],   // Float32Array 单声道（统一采样率）
-                names: ['', ''],
+                loading: [false, false],
+                playing: false,
+                starting: false,
                 rate: 0,
                 ctx: null,
                 worklet: null,
@@ -387,16 +222,16 @@
             }
 
             // 应用 Wet/Dry 与 Room（主线程原生节点，实时生效）
-            function applyReverb() {
+            function applyReverb(rebuild = true) {
                 if (!state.convolver) return;
                 const p = state.params;
                 const wd = Math.max(0, Math.min(1, p.wet_dry));
                 state.dryGain.gain.value = 1 - wd;
                 state.wetGain.gain.value = wd;
-                state.convolver.buffer = makeImpulse(state.ctx, p.room_size);
+                if (rebuild) state.convolver.buffer = makeImpulse(state.ctx, p.room_size);
             }
 
-            // 解码 + 重采样到目标采样率（取第一声道）
+            // 解码并重采样到播放上下文的采样率
             // 用独立的 OfflineAudioContext 解码，避免与播放上下文刚创建时的竞态
             let decodeCtx = null;
             function getDecodeCtx() {
@@ -418,35 +253,68 @@
                 return rendered.getChannelData(0);
             }
 
+            const slots = [$('slot-a'), $('slot-b')];
+            function updateTransport(message) {
+                const missing = state.sources.findIndex(source => !source);
+                const loading = state.loading.some(Boolean);
+                $('btn-play').disabled = state.playing || state.starting || loading || missing !== -1;
+                $('btn-stop').disabled = !state.playing;
+                status(message || (loading ? '正在读取音频…' : state.starting ? '启动中…' :
+                    state.playing ? '循环播放中' : missing !== -1 ? '请选择音源 ' + 'AB'[missing] : '已就绪 · 循环播放'));
+            }
+
+            function waveform(slot, samples) {
+                const canvas = slot.querySelector('canvas');
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = getComputedStyle(slot).getPropertyValue('--signal');
+                const step = samples.length / 150;
+                for (let i = 0; i < 150; i++) {
+                    let peak = 0;
+                    for (let j = Math.floor(i * step); j < (i + 1) * step && j < samples.length; j++) {
+                        peak = Math.max(peak, Math.abs(samples[j]));
+                    }
+                    const height = Math.max(2, peak * canvas.height);
+                    ctx.fillRect(4 * i, (canvas.height - height) / 2, 3, height);
+                }
+            }
+
+            matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+                state.sources.forEach((source, index) => {
+                    if (source) waveform(slots[index], source);
+                });
+            });
+
             async function loadFile(index, file) {
+                if (state.loading[index]) return;
+                const slot = slots[index];
+                state.loading[index] = true;
+                slot.disabled = true;
+                updateTransport();
+                let error;
                 try {
                     if (!state.ctx) {
                         state.ctx = new AudioContext();
                         state.rate = state.ctx.sampleRate;
                     }
-                    const buf = await file.arrayBuffer();
-                    const mono = await decodeResample(buf, state.rate);
+                    const mono = await decodeResample(await file.arrayBuffer(), state.rate);
                     state.sources[index] = mono;
-                    state.names[index] = file.name;
-                    const slot = $('slot-' + (index ? 'b' : 'a'));
-                    slot.querySelector('.pp-file').textContent =
-                        file.name + ' (' + mono.length + ' samples)';
-                    status('Loaded ' + file.name + '; first channel used');
-                    if (state.sources[0] && state.sources[1] && state.worklet) sendSources();
+                    slot.querySelector('.filename').textContent = file.name;
+                    slot.title = file.name + ' · ' + (mono.length / state.rate).toFixed(1) + ' 秒 · 点击替换';
+                    waveform(slot, mono);
+                    if (state.worklet) sendSources();
                 } catch (e) {
-                    status('加载失败: ' + e.message);
+                    error = '音源 ' + 'AB'[index] + ' 读取失败，请尝试 WAV 文件。';
+                } finally {
+                    slot.disabled = false;
+                    state.loading[index] = false;
+                    updateTransport(error);
                 }
             }
 
             async function play() {
-                if (!state.sources[0] || !state.sources[1]) {
-                    status('请先加载 A/B 两个源文件');
-                    return;
-                }
-                if (!state.ctx) {
-                    state.ctx = new AudioContext();
-                    state.rate = state.ctx.sampleRate;
-                }
+                state.starting = true;
+                updateTransport();
                 if (!state.worklet) {
                     try {
                         await state.ctx.audioWorklet.addModule('morph_worklet.js');
@@ -466,8 +334,7 @@
                         applyReverb();
                         sendSources();
                     } catch (e) {
-                        status('AudioWorklet 初始化失败（需要 http/https 环境）: ' + e.message);
-                        return;
+                        throw new Error('无法加载音频模块，请使用 HTTPS 或 localhost 打开页面。');
                     }
                 }
                 await state.ctx.resume();
@@ -477,103 +344,83 @@
                     morph_x: p.morph_x, morph_y: p.morph_y, volume: p.volume,
                     mode: p.mode, mix_a: p.mix_a, mix_b: p.mix_b, running: true,
                 });
-                status('playing');
+                state.playing = true;
             }
 
             function stop() {
-                if (state.worklet) {
-                    state.worklet.port.postMessage({ type: 'params', running: false });
-                }
-                if (state.ctx) state.ctx.suspend();
-                status('stopped');
+                state.worklet.port.postMessage({ type: 'params', running: false });
+                state.ctx.suspend();
+                state.playing = false;
+                updateTransport('已停止');
             }
 
-            // ---------- XY 垫 ----------
             const pad = $('pp-pad');
-            const padCtx = pad.getContext('2d');
-            const PAD = 12, PSIZE = 336;
-
-            function drawPad(x, y) {
-                padCtx.clearRect(0, 0, 360, 360);
-                padCtx.fillStyle = '#171b20';
-                padCtx.fillRect(0, 0, 360, 360);
-                padCtx.strokeStyle = '#2f3943';
-                padCtx.lineWidth = 1;
-                padCtx.beginPath(); padCtx.moveTo(180, 12); padCtx.lineTo(180, 348); padCtx.stroke();
-                padCtx.beginPath(); padCtx.moveTo(12, 180); padCtx.lineTo(348, 180); padCtx.stroke();
-                padCtx.fillStyle = '#9aa8b5';
-                padCtx.font = '12px sans-serif';
-                padCtx.fillText('A', 20, 26);
-                padCtx.fillText('B', 334, 344);
-                padCtx.fillStyle = '#4ea1ff';
-                const px = PAD + x * PSIZE;
-                const py = 348 - y * PSIZE;
-                padCtx.beginPath();
-                padCtx.arc(px, py, 8, 0, 2 * Math.PI);
-                padCtx.fill();
-                $('pp-xytext').textContent =
-                    'X ' + x.toFixed(3) + '   Y ' + y.toFixed(3);
-            }
-
-            function padToXY(e) {
-                const rect = pad.getBoundingClientRect();
-                const scale = 360 / rect.width;
-                let cx = (e.clientX - rect.left) * scale;
-                let cy = (e.clientY - rect.top) * scale;
-                let x = (cx - PAD) / PSIZE;
-                let y = 1 - (cy - PAD) / PSIZE;
-                x = Math.max(0, Math.min(1, x));
-                y = Math.max(0, Math.min(1, y));
-                state.params.morph_x = x;
-                state.params.morph_y = y;
-                drawPad(x, y);
+            function setXY(x, y) {
+                const p = state.params;
+                p.morph_x = Math.max(0, Math.min(1, x));
+                p.morph_y = Math.max(0, Math.min(1, y));
+                pad.style.setProperty('--x', p.morph_x * 100 + '%');
+                pad.style.setProperty('--y', (1 - p.morph_y) * 100 + '%');
+                $('pp-xytext').textContent = 'X ' + p.morph_x.toFixed(2) + '  Y ' + p.morph_y.toFixed(2);
                 sendParams();
             }
 
-            pad.addEventListener('pointerdown', (e) => {
+            function move(e) {
+                const box = pad.querySelector('.grid').getBoundingClientRect();
+                setXY((e.clientX - box.left) / box.width, (box.bottom - e.clientY) / box.height);
+            }
+            pad.addEventListener('pointerdown', e => {
+                if (!e.isPrimary || e.button !== 0) return;
                 pad.setPointerCapture(e.pointerId);
-                padToXY(e);
+                move(e);
             });
-            pad.addEventListener('pointermove', (e) => {
-                if (e.buttons & 1) padToXY(e);
+            pad.addEventListener('pointermove', e => {
+                if (pad.hasPointerCapture(e.pointerId)) move(e);
+            });
+            pad.addEventListener('keydown', e => {
+                const delta = {ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0]}[e.key];
+                if (!delta) return;
+                e.preventDefault();
+                const step = e.shiftKey ? 0.1 : 0.01;
+                setXY(state.params.morph_x + step * delta[0], state.params.morph_y + step * delta[1]);
             });
 
             // ---------- 滑杆 ----------
-            function bindSlider(id, key, fmt, onChange) {
+            function bindSlider(id, key, apply) {
                 const el = $(id);
-                const valEl = $(id + '-val');
-                el.addEventListener('input', () => {
-                    const v = parseFloat(el.value);
-                    state.params[key] = v;
-                    valEl.textContent = fmt(v);
-                    if (onChange) onChange(v);
-                });
+                const refresh = () => {
+                    state.params[key] = el.valueAsNumber;
+                    const label = Math.round(el.valueAsNumber * 100) + '%';
+                    $(id + '-val').textContent = label;
+                    el.setAttribute('aria-valuetext', label);
+                    apply();
+                };
+                el.addEventListener('input', refresh);
+                refresh();
             }
-            bindSlider('vol', 'volume', (v) => v.toFixed(2), () => sendParams());
-            bindSlider('dw', 'wet_dry', (v) => v.toFixed(2), () => applyReverb());
-            bindSlider('room', 'room_size', (v) => v.toFixed(2), () => applyReverb());
+            bindSlider('vol', 'volume', sendParams);
+            bindSlider('dw', 'wet_dry', () => applyReverb(false));
+            bindSlider('room', 'room_size', () => applyReverb());
 
-            // ---------- Wide ----------
-            const wideBtn = $('btn-wide');
-            wideBtn.addEventListener('click', () => {
-                state.params.mode = !state.params.mode;
-                wideBtn.classList.toggle('on', state.params.mode);
+            const wide = $('btn-wide');
+            wide.addEventListener('change', () => {
+                state.params.mode = wide.checked;
                 sendParams();
             });
+            $('reset').addEventListener('click', () => {
+                for (const input of document.querySelectorAll('.parameters input[type=range]')) {
+                    input.value = input.defaultValue;
+                    input.dispatchEvent(new Event('input'));
+                }
+                state.params.mode = wide.checked = false;
+                setXY(0.5, 0);
+            });
 
-            // ---------- 文件加载 ----------
             const fileInput = $('file-input');
             let pendingSlot = 0;
-            document.querySelectorAll('.pp-browse').forEach((btn) => {
-                btn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    pendingSlot = parseInt(btn.dataset.slot, 10);
-                    fileInput.click();
-                });
-            });
-            document.querySelectorAll('.pp-slot').forEach((slot) => {
+            slots.forEach((slot, index) => {
                 slot.addEventListener('click', () => {
-                    pendingSlot = slot.id === 'slot-a' ? 0 : 1;
+                    pendingSlot = index;
                     fileInput.click();
                 });
             });
@@ -584,7 +431,7 @@
             });
 
             // 拖放
-            document.querySelectorAll('.pp-slot').forEach((slot) => {
+            slots.forEach((slot) => {
                 slot.addEventListener('dragover', (e) => {
                     e.preventDefault();
                     slot.classList.add('drag');
@@ -599,9 +446,19 @@
             });
 
             // ---------- 事件绑定 ----------
-            $('btn-play').addEventListener('click', play);
+            $('btn-play').addEventListener('click', async () => {
+                let error;
+                try {
+                    await play();
+                } catch (e) {
+                    error = e.message;
+                } finally {
+                    state.starting = false;
+                    updateTransport(error);
+                }
+            });
             $('btn-stop').addEventListener('click', stop);
-            drawPad(0.5, 0);
+            setXY(0.5, 0);
         })();
     </script>
 </body>
