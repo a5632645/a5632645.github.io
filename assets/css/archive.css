@@ -4,6 +4,10 @@ table {
     table-layout: fixed;
 }
 
+.toc {
+    margin: 12px 10px;
+}
+
 td {
     padding: 4px;
     overflow-wrap: anywhere;
@@ -15,4 +19,32 @@ tr + tr td {
 
 td a {
     font-weight: 600;
+}
+
+.published {
+    width: 88px;
+    white-space: nowrap;
+    vertical-align: baseline;
+}
+
+.published time {
+    color: var(--muted);
+}
+
+@media (max-width: 540px) {
+    main h3 + table :is(tbody, tr, td) {
+        display: block;
+    }
+
+    main h3 + table tr + tr td {
+        border-top: 0;
+    }
+
+    main h3 + table tr + tr {
+        border-top: 1px solid var(--rule);
+    }
+
+    .published {
+        padding-bottom: 0;
+    }
 }

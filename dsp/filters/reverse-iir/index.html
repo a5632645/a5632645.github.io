@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IIR滤波器的线性相位补偿</title>
+    <title>IIR 滤波器的线性相位补偿</title>
 
     <script src="../../../assets/js/article.js"></script>
 
@@ -22,7 +22,7 @@
     <section>
         <h3>对二阶形式的研究</h3>
         <div class="section_content">
-            <p>vicanek在他的论文中描述了如何反转二阶形式的滤波器，我觉得有一点不好是那个a/b的系数，这样极点在实数轴上时会引发数值问题。</p>
+            <p>Vicanek 在论文中介绍了如何反转<a href="../filter-design/index.html#双二阶滤波器-biquad">双二阶滤波器</a>。我在推导时注意到，极点落在实轴上时，系数 <code>a/b</code> 会引发数值问题。</p>
             <p>在我思路里滤波器全程均为实数，没有复数</p>
 
             <hr>

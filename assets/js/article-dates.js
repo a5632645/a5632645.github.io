@@ -14,9 +14,26 @@ window.articleDates = {
   "mcu/gd32-ipa/index.html": "2026-12-29",
   "mcu/template/index.html": "2026-12-29",
   "mcu/titan-mini/index.html": "2026-12-29",
-  "mcu/troubleshooting/index.html": "2026-12-29",
   "mcu/usb-midi/index.html": "2026-12-29",
   "mcu/usb/index.html": "2026-12-29",
-  "misc/tricks/index.html": "2026-12-29",
-  "misc/zed-cmake/index.html": "2026-12-29"
+  "misc/tricks/index.html": "2026-12-29"
+};
+window.articlePublished = {
+  "dsp/collection/index.html": "2025-07-04",
+  "dsp/filters/filter-design/index.html": "2025-08-02",
+  "dsp/filters/frequency-response/index.html": "2025-11-26",
+  "dsp/filters/reverse-iir/index.html": "2026-04-25",
+  "dsp/filters/tpt-filter/index.html": "2025-11-16",
+  "dsp/linear-prediction/burg/index.html": "2025-06-04",
+  "dsp/pitch-shifting/pbshift/index.html": "2026-11-22",
+  "dsp/pitch-shifting/pghi/index.html": "2026-08-31",
+  "dsp/pitch-shifting/rtpghi/index.html": "2026-11-25",
+  "dsp/reverse-engineering/morph/index.html": "2026-08-15",
+  "mcu/calculator/index.html": "2026-08-25",
+  "mcu/gd32-ipa/index.html": "2025-12-07",
+  "mcu/template/index.html": "2026-05-16",
+  "mcu/titan-mini/index.html": "2026-05-05",
+  "mcu/usb-midi/index.html": "2025-07-27",
+  "mcu/usb/index.html": "2025-12-17",
+  "misc/tricks/index.html": "2025-06-21"
 };

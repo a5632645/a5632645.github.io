@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>制作一个usb-midi转换器</title>
+    <title>制作一个 USB MIDI 转换器</title>
 
     <script src="../../assets/js/article.js"></script>
 
@@ -11,7 +11,7 @@
 <body>
     <main>
 
-    <h3>mcu选型</h3>
+    <h3 id="mcu选型">MCU 选型</h3>
     <div class="frame">
         <p>好吧，自从制作了usb-dac后，我开始喜欢WCH的单片机了（USB外设实在是简洁明了）</p>
         <b>ch32v203c8t6</b>
@@ -22,7 +22,7 @@
             <p>PB6 PB7的USBD才是WCH的私有USB外设</p>
         </div>
     </div>
-    <h3>MIDI串口电路</h3>
+    <h3 id="midi串口电路">MIDI 串口电路</h3>
     <div class="frame">
         <p>这个电路是从某个网站抄来的，我找不到链接了。它的电路输出有错误，应该是两个非操作，他只用一个NPN三极管导致输出反相了。</p>
         <p>TX</p>
@@ -30,7 +30,7 @@
         <p>RX</p>
         <img src="./midi-rx.png" alt="midi-rx">
     </div>
-    <h3>软件</h3>
+    <h3 id="软件">软件</h3>
     <div class="frame">
         <p>原子变量无锁环形队列(stdatomic.h)是好东西，在无RTOS上也可以在中断里使用</p>
         <div class="frame">
@@ -77,8 +77,8 @@ inline static uint8_t IntRawRingBuffer_Get(sIntRawRingBuffer* rb, uint32_t idx) 
     return rb->buffer[i];
 }</code></pre>
         </div>
-        <p>给USB-RX准备4条队列，因为我只会单发单收的</p>
-        <p>给USB-TX一条即可，就算是不同jack的sysex包也能发在一起，毕竟usb包有个cable_no</p>
+        <p>我给 USB-RX 准备了 4 条队列，因为我只会写单发单收的队列。</p>
+        <p>USB-TX 用一条队列就够了。USB MIDI 事件包里的 Cable Number 能区分不同的 Jack。要是抓包时看到 <a href="../usb/index.html#babble">Babble Detected</a>，先核对端点允许的单包长度。</p>
         <p>给每个UART一条TX队列，一条RX队列</p>
         <p>midi串口的波特率才31250，所以我直接用中断接收了，发送则是轮询</p>
         <p>用这些无锁队列可以轻松的实现不同管道之间的路由</p>

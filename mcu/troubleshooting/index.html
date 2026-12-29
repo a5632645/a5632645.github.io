@@ -1,58 +1,25 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>单片机</title>
-
-    <script src="../../assets/js/article.js"></script>
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>单片机排错笔记已迁移</title>
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <style>li:target { background: var(--panel); }</style>
 </head>
 <body>
-    <main>
-
-    <h3>RISC-V bootloader不能跳转app</h3>
-    <div class="frame">
-        <p>RV机器要在<b>机器模式</b>才能跳转</p>
-        <p>非机器模式</p>
-        <pre><code class="language-riscv">li t0, 0x6088
-csrw mstatus, t0</code></pre>
-        <p>机器模式</p>
-        <pre><code class="language-riscv">li t0, 0x7888
-csrw mstatus, t0</code></pre>
-    </div>
-
-    <h3>RISC-V链接器报错找不到符号__atomic_fetch_add_2/__atomic_fetch_sub_2</h3>
-    <div class="frame">
-        <p>这是因为RISC-V平台的原子操作不支持DWORD(i32)以下的类型</p>
-    </div>
-
-    <h3>为什么HID报告符没有被请求</h3>
-    <div class="frame">
-        <p>傻了吧，复合设备的报告描述符走的标准请求</p>
-        <p>纯HID设备才会走类请求</p>
-    </div>
-
-    <h3>USB CDC怎么判断连接和断开</h3>
-    <div class="frame">
-        CDC_SET_LINE_CTLSTE请求
-        <pre class="frame"><code class="language-c">bool dtr_enabled = (pInformation->USBwValues.bw.bb0 & 0x01) != 0; // DTR位通常是最低位
-bool rts_enabled = (pInformation->USBwValues.bw.bb0 & 0x02) != 0; // RTS位可能是第二位
-if (dtr_enabled) {
-    can_cdc_send = TRUE;
-}
-else {
-    can_cdc_send = FALSE;
-}</code></pre>
-    </div>
-
-    <h3>USB抓包得到babble detected</h3>
-    <div class="frame">
-        <p>翻译: 胡言乱语</p>
-        <p>一般是TX寄存器的长度比描述符里的端点maxpacket大导致的</p>
-    </div>
-
+    <main data-migration>
+        <h1>单片机排错笔记</h1>
+        <p>这篇文章已合并到以下章节，请更新书签。</p>
+        <ul>
+            <li id="risc-v-bootloader不能跳转app"><a href="../template/index.html#boot">RISC-V 启动跳转</a></li>
+            <li id="risc-v链接器报错找不到符号-atomic-fetch-add-2-atomic-fetch-sub-2"><a href="../template/index.html#atomic">16 位原子操作链接错误</a></li>
+            <li id="为什么hid报告符没有被请求"><a href="../usb/index.html#hid-report">HID 报告描述符</a></li>
+            <li id="usb-cdc怎么判断连接和断开"><a href="../usb/index.html#cdc-dtr">CDC 串口状态</a></li>
+            <li id="usb抓包得到babble-detected"><a href="../usb/index.html#babble">Babble Detected</a></li>
+        </ul>
+        <a href="../../archive.html">返回归档</a>
     </main>
-
 </body>
 </html>

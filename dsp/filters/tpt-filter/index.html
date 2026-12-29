@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TPT滤波器设计总结</title>
+    <title>TPT 滤波器设计总结</title>
 
     <script src="../../../assets/js/article.js"></script>
 
@@ -14,6 +14,7 @@
     <section>
         <h3>TPT 积分器</h3>
         <div class="section_content">
+            <p>在<a href="../filter-design/index.html#双线性映射">传统滤波器设计</a>里，我对整个传递函数做双线性变换。这里先对单个积分器做同样的变换，再按原来的电路拓扑把积分器连起来。</p>
             <img src="./tpt.png" alt="tpt">
             <pre><code class="language-cpp">float TickTrapezoidalIntegrator(float x, float w) {
     float g = tan(w / 2);

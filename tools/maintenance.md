@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 写首页日志 | `index.html`、`assets/css/home.css` | 最新的 `article` 放在 News 分区开头，使用唯一、稳定的 `id` 和带 `datetime` 的日期。日志标题用 `h3`，详情链接放在正文。 |
 | 改个人介绍和平台链接 | `about.html` | 介绍以已有项目和用户提供的信息为准。 |
-| 改归档或推荐链接 | `archive.html`、`assets/css/archive.css` | 直接编辑两张单列表格。用 `tools/check.py` 核对收录情况。 |
+| 改归档或推荐链接 | `archive.html`、`assets/css/archive.css` | 直接编辑各分区的单列表格。用 `tools/check.py` 核对收录情况。 |
 | 改文章公共行为 | `assets/js/article.js`、`assets/js/main.js` | 前者加载样式、导航和按需依赖，后者处理章节目录、滚动定位和折叠等交互。 |
 | 改图片查看器 | `assets/js/image-viewer.js`、`assets/css/image-viewer.css` | 首页直接引入，文章由 `article.js` 按需加载。普通正文图片和链接到原图的图片支持放大。在图片或其容器上加 `data-no-zoom` 可排除。 |
 
@@ -22,8 +22,8 @@
 2. 调整 `article.js` 的相对路径。例如 `dsp/filters/example/index.html` 使用 `../../../assets/js/article.js`。脚本从自身路径推算站点根目录。注意 GitHub Pages 上的路径大小写。
 3. 填写有意义的 `title`，用于浏览器标签页。正文没有 `h1` 时脚本自动生成。`h2` 只用于大分区，普通文章可从 `h3` 开始。目录从正文的 `h2` 至 `h5` 中选取实际出现的最高两级，次级缩进。当前章节用主题色竖线标记，长目录只滚动侧栏。文章的 `h1` 到 `h5` 都有复制链接的 # 按钮，重要章节手写稳定的 `id`，避免改标题后旧锚点失效。无需重复引入 `main.js`。
 4. 代码用 `<pre><code class="language-c">...</code></pre>`，源码里的 `<` 和 `&` 分别写成 `&lt;`、`&amp;`，保留代码自身的缩进。首页和文章共用 `assets/js/code-blocks.js` 和 `assets/css/code-blocks.css`。`pre > code` 始终显示行号、语言标识和复制按钮，复制内容不含行号。纯输出、图示只用 `pre`，不显示工具栏。行内公式用 `\(...\)`，独立公式用 `\[...\]`。文章按内容从 CDN 加载高亮和 MathJax。首页使用原生 MathML。保留 DSP 合集的 Markdown、KaTeX 处理和各演示的专用脚本。
-5. 在 `archive.html` 手动维护「文章」和「推荐链接」两张单列表格。每条占一行，链接和一句简要概括放在同一个 `td` 中。站内文章仅收录一次，源码、构建脚本和笔记文件暂不收录。首页日志独立维护。
-6. 移动公开文章时，更新站内引用、图片、脚本、下载地址和动态加载路径。旧地址参照 `dsp/burg/burg.html` 保留跳转页，包含 canonical、保留查询参数及片段的跳转、meta refresh 和普通链接。归档脚本会跳过 refresh 页面。
+5. 在 `archive.html` 手动维护「文章」和「推荐链接」两个分区。「文章」下按音频、嵌入式、其他分组，使用 `h3`，每组紧跟一张单列表格，`aria-labelledby` 指向对应标题。「推荐链接」保留一张单列表格。每条占一行，链接和一句简要概括放在同一个 `td` 中。站内文章仅收录一次，源码、构建脚本和笔记文件暂不收录。首页日志独立维护。
+6. 移动公开文章时，更新站内引用、图片、脚本、下载地址和动态加载路径。旧地址参照 `dsp/burg/burg.html` 保留跳转页，包含 canonical、保留查询参数及片段的跳转、meta refresh 和普通链接。合并文章时可参照 `mcu/troubleshooting/index.html`，用 `<main data-migration>` 提示旧章节的去向。目标章节需手写稳定的 ID。检查脚本会验证迁移链接，并跳过迁移提示页和 refresh 页的收录。
 
 ## 本地预览和归档
 
@@ -37,7 +37,7 @@ python -m http.server 8000 --bind 127.0.0.1
 打开 <http://127.0.0.1:8000/>。用本地 HTTP 测试资源请求和音频演示。仅双击 HTML 时，浏览器可能限制 fetch、WebAssembly 或 AudioWorklet。
 
 - `python tools/check.py` 检查漏收、重复、多余条目、静态 HTML 中的本地资源路径、归档锚点和跳转页。外部网址和 JavaScript 动态请求需另行验证。脚本不会写入 HTML。
-- 检查通过后仅更新 `assets/js/article-dates.js`。文章日期取该路径最近一次 Git 提交日期，缺少历史时用文件修改日期。移动或首次提交后日期可能变化。
+- 检查通过后仅更新 `assets/js/article-dates.js`。文章页显示该路径最近一次 Git 提交日期，缺少历史时用文件修改日期。归档由 `assets/js/archive.js` 自动插入首次发布日期，默认取 `git log --follow` 最早提交日期，未提交的文章留空。迁移或复制模板导致追溯有误时，核实并更新 `tools/check.py` 的 `FIRST_PUBLICATIONS`。推荐链接不显示日期。
 - 检查范围包括 Git 跟踪文件和未被 Git 忽略的未跟踪文件，仅要求收录 HTML 文章。有意不收录的文件写入 `.archiveignore`，支持文件名、路径、通配符和结尾带斜杠的目录，例如 `/about.html`、`vendor/`。隐藏路径和符号链接默认跳过。
 - **归档排除规则只控制列表，不能保护文件隐私。** 发布工作流从 Git 提交打包站点。不要把凭据、私密笔记或不应公开的文件提交到仓库。
 

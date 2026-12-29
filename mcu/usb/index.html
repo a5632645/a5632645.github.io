@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>usb学习记录</title>
+    <title>USB 学习记录</title>
 
     <script src="../../assets/js/article.js"></script>
 
@@ -12,7 +12,7 @@
     <main>
 
     <section>
-        <h2>bus hound</h2>
+        <h2 id="bus-hound">Bus Hound</h2>
         <div class="section_content">
             <a href="https://www.cnblogs.com/xuejiangqiang/p/16582396.html">更多错误查看这个blog</a>
             <table>
@@ -33,6 +33,9 @@
                     </tr>
                 </tbody>
             </table>
+
+            <h3 id="babble">抓包出现 Babble Detected</h3>
+            <p>先对照端点描述符的 <code>wMaxPacketSize</code> 和实际写入 TX 寄存器的单包长度。若设备一次发出的数据超出主机预期，检查末包长度和分包逻辑。以<a href="../usb-midi/index.html#软件">我做的 USB MIDI 转换器</a>为例，排查时可以从发送队列一路检查到端点。</p>
         </div>
     </section>
 
@@ -278,6 +281,18 @@ bit1: RTS
                     </tr>
                 </tbody>
             </table>
+
+            <h3 id="cdc-dtr">判断串口是否打开</h3>
+            <p>在 <code>SET_CONTROL_LINE_STATE</code> 请求中读取 <code>wValue</code> 的最低两位。下面的固件用 DTR 决定是否发送数据。</p>
+            <pre><code class="language-c">bool dtr_enabled = (pInformation->USBwValues.bw.bb0 & 0x01) != 0; // DTR位通常是最低位
+bool rts_enabled = (pInformation->USBwValues.bw.bb0 & 0x02) != 0; // RTS位可能是第二位
+if (dtr_enabled) {
+    can_cdc_send = TRUE;
+}
+else {
+    can_cdc_send = FALSE;
+}</code></pre>
+            <p>DTR 由主机软件控制，不能据此判断 USB 线是否拔出。还需处理复位和断开事件。</p>
         </div>
     </section>
 
@@ -336,6 +351,9 @@ bit1: RTS
                     </tr>
                 </tbody>
             </table>
+
+            <h3 id="hid-report">抓不到报告描述符请求</h3>
+            <p>检查抓包工具是否只显示了类请求。单一 HID 设备和复合设备都通过标准接口请求 <code>GET_DESCRIPTOR</code> 读取报告描述符。查找 <code>bmRequestType = 0x81</code>、<code>bRequest = 0x06</code>，并确认 <code>wValue</code> 高字节为 <code>0x22</code>，<code>wIndex</code> 指向 HID 接口。</p>
         </div>
     </section>
 

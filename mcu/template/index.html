@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MCU 工程模板</title>
+    <title>MCU 工程配置与排错</title>
 
     <script src="../../assets/js/article.js"></script>
 
 </head>
 <body>
     <main>
+    <h2 id="project">工程配置</h2>
 
     <section>
         <h3>.clangd</h3>
@@ -44,7 +45,7 @@ Diagnostics:
     </section>
 
     <section>
-        <h3>cmake复制粘贴</h3>
+        <h3>CMake 工程模板</h3>
         <div class="section_content">
             <pre><code class="language-cmake">cmake_minimum_required(VERSION 3.11)
 
@@ -155,7 +156,7 @@ Building ${BIN_FILE}"
     </section>
 
     <section>
-        <h3>vscode调试器</h3>
+        <h3>VS Code 调试器</h3>
         <p>不喜欢调试器下载固件，所以是附加模式</p>
         <div class="section_content">
             <pre><code class="language-jsonc">{
@@ -225,6 +226,21 @@ adapter speed 2000
         </div>
     </section>
 
+    <h2 id="riscv">RISC-V 启动与链接</h2>
+    <h3 id="boot">Bootloader 跳转后应用没有运行</h3>
+    <p>如果用 <code>mret</code> 进入应用，先检查 <code>mstatus</code> 的 MPP 位（第 12、11 位）。我的应用需要在机器模式下启动。</p>
+    <p>当时对比的两组寄存器值如下。第一组的 MPP 为 0，第二组为 3，分别对应用户模式和机器模式。</p>
+    <pre><code class="language-riscv"># 用户模式
+li t0, 0x6088
+csrw mstatus, t0
+
+# 机器模式
+li t0, 0x7888
+csrw mstatus, t0</code></pre>
+    <p>这两组值用于对照。移植时请保留其他状态位，并确认芯片支持目标特权模式。</p>
+
+    <h3 id="atomic">链接器找不到 16 位原子操作</h3>
+    <p>遇到 <code>__atomic_fetch_add_2</code> 或 <code>__atomic_fetch_sub_2</code> 未定义时，先找出使用 16 位原子变量的位置。工具链可能把操作编译成运行库调用。检查目标架构选项和原子操作运行库是否匹配，再决定是否改用 32 位变量。</p>
     </main>
 
 </body>

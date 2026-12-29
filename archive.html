@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="./assets/css/base.css">
     <link rel="stylesheet" href="./assets/css/archive.css">
     <script defer src="./assets/js/main.js"></script>
+    <script defer src="./assets/js/article-dates.js"></script>
+    <script defer src="./assets/js/archive.js"></script>
 </head>
 <body>
     <header class="intro">
@@ -17,65 +19,75 @@
         </nav>
     </header>
     <main id="groups-container">
+        <h2 id="toc">目录</h2>
+        <p class="toc"><a href="#archive">1.文章</a><br><a href="#goodthings-grid">2.推荐链接</a></p>
+
         <h2 id="archive">文章</h2>
-        <table aria-labelledby="archive">
+        <h3 id="dsp-grid">音频</h3>
+        <table aria-labelledby="dsp-grid">
             <tbody>
-                <tr id="dsp-grid">
-                    <td id="filters"><a href="./dsp/filters/filter-design/index.html">滤波器设计学习</a> — 从巴特沃斯和切比雪夫模拟原型出发，用双线性变换得到数字滤波器，再拆成双二阶节。</td>
+                <tr>
+                    <td>我试着给 RTPGHI 加上双向积分，用<a href="./dsp/pitch-shifting/rtpghi/index.html">相位积分可视化演示</a>观察瞬态检测对起音的影响。</td>
                 </tr>
                 <tr>
-                    <td><a href="./dsp/filters/frequency-response/index.html">另一种频率响应计算</a> — 拖动截止频率和 Q 值，对比模拟传递函数和 Biquad 的计算结果。</td>
-                </tr>
-                <tr>
-                    <td><a href="./dsp/filters/tpt-filter/index.html">TPT 滤波器</a> — 从梯形积分器推到状态变量滤波器和四阶梯形滤波器。</td>
-                </tr>
-                <tr>
-                    <td><a href="./dsp/filters/reverse-iir/index.html">IIR 滤波器的线性相位补偿</a> — 从实数二阶节入手，研究如何用反向滤波补偿相位。</td>
-                </tr>
-                <tr>
-                    <td><a href="./dsp/collection/index.html">DSP 实验笔记</a> — 波形绘制、超采样、多相 FIR、插值和定点滤波器。</td>
+                    <td>我用 <a href="./dsp/pitch-shifting/pbshift/index.html">pbshift 做了一个实时移调器</a>，可以用麦克风或本地文件试听。</td>
                 </tr>
                 <tr id="pitch">
-                    <td><a href="./dsp/pitch-shifting/pghi/index.html">实时 PGHI 移调器</a> — 用音频文件或麦克风试听，观察改变音高后波形的变化。</td>
+                    <td>我用 RTPGHI 做了一个<a href="./dsp/pitch-shifting/pghi/index.html">实时 PGHI 移调器</a>，可以上传音频或用麦克风试听。</td>
                 </tr>
                 <tr>
-                    <td><a href="./dsp/pitch-shifting/rtpghi/index.html">RTPGHI 双向相位积分</a> — 逐步查看相位如何沿时间轴和频率轴传播，对照起音、频谱和误差指标。</td>
+                    <td>我逆向分析了 Prosoniq Morph，还做了一个<a href="./dsp/reverse-engineering/morph/index.html">网页版的音色变形器</a>。</td>
                 </tr>
                 <tr>
-                    <td><a href="./dsp/pitch-shifting/pbshift/index.html">实时 pbshift 移调器</a> — 切换处理模式和延迟档位，听听人声有什么变化。</td>
+                    <td>读了 Vicanek 的论文后，我试着把<a href="./dsp/filters/reverse-iir/index.html">反向 IIR 相位补偿</a>用在极点位于实轴的二阶滤波器上。</td>
+                </tr>
+                <tr>
+                    <td>我用<a href="./dsp/filters/frequency-response/index.html">两种方法计算滤波器的幅度响应</a>，对比频率扭曲后的模拟滤波器和数字 Biquad。</td>
+                </tr>
+                <tr>
+                    <td>学习 <a href="./dsp/filters/tpt-filter/index.html">TPT 滤波器</a>时，我从梯形积分器一路推到了四阶梯形滤波器。</td>
+                </tr>
+                <tr>
+                    <td id="filters">我在学习<a href="./dsp/filters/filter-design/index.html">传统滤波器设计</a>时，记录了从模拟原型到数字滤波器的推导过程。</td>
+                </tr>
+                <tr>
+                    <td>一些 <a href="./dsp/collection/index.html">DSP 实验笔记</a>，涉及波形绘制、超采样和定点滤波器。</td>
                 </tr>
                 <tr id="analysis">
-                    <td><a href="./dsp/linear-prediction/burg/index.html">实时 LPC 声码器</a> — 对比原始语音、预测残差和用锯齿波激励的合成声音。试听前请调低音量。</td>
+                    <td>我用指数加权的滑动窗口做了一个无需分块处理的<a href="./dsp/linear-prediction/burg/index.html">实时 LPC 声码器</a>。</td>
                 </tr>
-                <tr>
-                    <td><a href="./dsp/reverse-engineering/morph/index.html">Prosoniq Morph 逆向笔记</a> — 从频谱包络和复数频点的计算，追到两路声音之间的音色变化。</td>
-                </tr>
-                <tr id="mcu-grid">
-                    <td id="usb"><a href="./mcu/usb/index.html">USB 学习记录</a> — 对照抓包记录查 UAC2、CDC ACM 和 HID 请求，附音频反馈速率的换算方法。</td>
-                </tr>
-                <tr>
-                    <td><a href="./mcu/usb-midi/index.html">制作 USB MIDI 转换器</a> — 从 MCU 选型、MIDI 串口电路到收发队列。</td>
-                </tr>
+            </tbody>
+        </table>
+
+        <h3 id="mcu-grid">嵌入式</h3>
+        <table aria-labelledby="mcu-grid">
+            <tbody>
                 <tr id="boards">
-                    <td><a href="./mcu/calculator/index.html">滤波器、电源与放大器计算器</a> — 输入元件参数，计算截止频率、电源参数和放大器增益。</td>
+                    <td><a href="./mcu/calculator/index.html">滤波器、电源与放大器计算器</a></td>
                 </tr>
                 <tr>
-                    <td><a href="./mcu/gd32-ipa/index.html">让 LVGL 用上 GD32 的 IPA</a> — 从 DMA2D 驱动改起，处理绘制区域和缓冲区边界。</td>
+                    <td><a href="./mcu/template/index.html">MCU 工程配置与排错</a></td>
                 </tr>
                 <tr>
-                    <td><a href="./mcu/titan-mini/index.html">RT-Thread Titan Mini 上手</a> — 编译、下载和运行第一个 LED 闪烁程序。</td>
+                    <td><a href="./mcu/titan-mini/index.html">RT-Thread Titan Mini 上手</a></td>
                 </tr>
                 <tr>
-                    <td><a href="./mcu/template/index.html">MCU 工程模板</a> — 整理 clangd、CMake、OpenOCD 和 GDB 的配置片段。</td>
+                    <td id="usb">我把抓包时遇到的问题和排查过程记在了 <a href="./mcu/usb/index.html">USB 学习记录</a>里。</td>
                 </tr>
                 <tr>
-                    <td><a href="./mcu/troubleshooting/index.html">单片机排错笔记</a> — RISC-V 启动跳转、链接错误和 USB 枚举问题。</td>
-                </tr>
-                <tr id="others-grid">
-                    <td><a href="./misc/zed-cmake/index.html">给 Zed 生成 CMake 任务</a> — 从工程目标生成构建任务和调试配置。</td>
+                    <td><a href="./mcu/gd32-ipa/index.html">让 LVGL 用上 GD32 的 IPA</a></td>
                 </tr>
                 <tr>
-                    <td><a href="./misc/tricks/index.html">Windows 与 VS Code 随记</a> — 终端超时、MSVC 输出乱码和界面设置。</td>
+                    <td><a href="./mcu/usb-midi/index.html">制作一个 USB MIDI 转换器</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 id="others-grid">其他</h3>
+        <table aria-labelledby="others-grid">
+            <tbody>
+                <tr>
+                    <td>一些关于 <a href="./misc/tricks/index.html">VS Code、Windows 和 Zed</a> 的配置笔记。</td>
                 </tr>
             </tbody>
         </table>

@@ -3,15 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>windows & vscode</title>
+    <title>Windows 开发环境与编辑器配置</title>
 
     <script src="../../assets/js/article.js"></script>
 </head>
 <body>
     <main>
+    <h2 id="vscode">VS Code</h2>
 
     <section>
-        <h3>github copilot终端运行指令莫名其妙被判断为超时</h3>
+        <h3 id="github-copilot终端运行指令莫名其妙被判断为超时">GitHub Copilot 误判终端命令超时</h3>
         <div class="section_content">
             <p>shell集成失败，检查你的shell集成</p>
             <a href="https://vscode.js.cn/docs/terminal/shell-integration">shell intergration</a>
@@ -30,33 +31,68 @@
                 <p>单个 -NoLogo（隐含参数）</p>
                 <p>-l / -login（登录参数）</p>
             </div>
-            
+
             <p>或者增加轮询时间，这个会导致命令运行完成后还需要等一会才能检测到</p>
             <p class="frame">"chat.tools.terminal.idlePollInterval": 5000,</p>
         </div>
     </section>
 
     <section>
-        <h3>通过msstyle修改你的任务管理器颜色</h3>
+        <h3 id="vscode-cmake-msvc输出乱码">VS Code 中的 CMake 和 MSVC 输出乱码</h3>
         <div class="section_content">
-            <img src="task_mgr_color.png" alt="task_mgr_color">
-        </div>
-    </section>
-
-    <section>
-        <h3>vscode cmake msvc输出乱码</h3>
-        <div class="section_content">
-            <p>vscode终端是uft8，而cmake默认是gbk</p>
+            <p>当 VS Code 终端和 CMake 工具的输出编码不一致时，中文可能显示为乱码。</p>
             <p><b>解决方案</b> 将输出编码由auto改为utf-8</p>
             <img src="vscode_cmake_utf8.png" alt="img" />
         </div>
     </section>
 
     <section>
-        <h3>vscode 背景图片</h3>
+        <h3 id="vscode-背景图片">给 VS Code 设置背景图片</h3>
         <div class="section_content">
             <a target="_blank" href="https://github.com/subframe7536/vscode-custom-ui-style">下载扩展</a>
             <img src="vscode_bg.png" alt="img" />
+        </div>
+    </section>
+
+    <h2 id="zed">Zed 与 CMake</h2>
+    <section>
+        <h3 id="简介">生成任务和调试配置</h3>
+        <div class="section_content">
+            <p>我是Zed新人，我喜欢Zed的速度，它速度超级快，就是比较侧重于Ai功能，其他功能都欠缺</p>
+            <p>我曾经试过为Zed开发扩展，但扩展里只能读文件不能写文件<b>(疑问：真的不能写吗)</b>，于是我就用python制作了下面的脚本</p>
+            <p>下面是和AI一起做的zed的cmake脚本，可以生成tasks.json和debug.json</p>
+            <ul>
+                <li><a href="../zed-cmake/zed_cmake_gen.py">zed_cmake_gen.py</a></li>
+                <li><a href="../zed-cmake/get_cmake_target_info.cmake">get_cmake_target_info.cmake</a></li>
+            </ul>
+            <p><b>这两个文件必须一起使用</b></p>
+        </div>
+    </section>
+    <section>
+        <h3 id="使用方法">使用方法</h3>
+        <div class="section_content">
+            <p>首先创建一个新的cmake工程，将这两个文件放在顶层目录里面</p>
+            <img src="../zed-cmake/put_file.png" alt="put_file">
+            <p>我也是cmake新人，不怎么用cmake的高级功能，所以有一些简单的设置选项</p>
+            <img src="../zed-cmake/settings.png" alt="settings">
+            <p><b>注意：我没有测试过CMakePreset功能</b></p>
+            <p>第二步需要您在顶层CMakeLists.txt的末尾中添加这一行来输出所有target的信息</p>
+            <img src="../zed-cmake/cmake_add.png" alt="cmake_add">
+            <p><b>如果您不加这一句，脚本无法获取target信息就会报错，无法生成tasks.json和debug.json</b></p>
+            <p>第三步在终端使用python运行这个脚本即可</p>
+            <img src="../zed-cmake/running.png" alt="running">
+            <p><b>注意：如果新增或者减少了Target，需要重新运行。如果是生成器不同导致CMake报错，您需要手动删除CMake缓存再次运行脚本。对于无Target增减的，程序生成一个CMake配置的任务您可以调用它</b></p>
+            <p>第四步，使用Zed的tasks.json和debug.json</p>
+            <img src="../zed-cmake/tasks.png" alt="tasks">
+            <img src="../zed-cmake/debug.png" alt="debug">
+        </div>
+    </section>
+
+    <h2 id="windows">Windows</h2>
+    <section>
+        <h3 id="通过msstyle修改你的任务管理器颜色">用 msstyles 修改任务管理器颜色</h3>
+        <div class="section_content">
+            <img src="task_mgr_color.png" alt="task_mgr_color">
         </div>
     </section>
 

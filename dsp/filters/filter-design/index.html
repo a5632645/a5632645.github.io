@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>滤波器设计学习</title>
+    <title>传统滤波器设计</title>
     <script src="../../../assets/js/article.js"></script>
 
 </head>
@@ -13,13 +13,13 @@
     <main>
 
     <section>
-        <h3>双二阶滤波器(Biquad)</h3>
+        <h3 id="双二阶滤波器-biquad">双二阶滤波器（Biquad）</h3>
         <div class="section_content">
             <p>高阶的直接传递函数型设计的滤波器很容易受到精度影响，这会导致极点和零点漂移，甚至跑到单位圆外面导致不稳定，以及超高的量化噪声。</p>
             <p>级联形式的双二阶滤波器受到的影响较低，然而在极低频下也会受到精度影响出现上述情况，这不影响它仍然是最流行的滤波器。</p>
             <img class="centered_img" src="biquad.webp"
                 alt="https://cn.bing.com/images/search?view=detailV2&ccid=IpGI3MBp&id=A18CF3082EFEC32870548D441CFC0379ED4A055C&thid=OIP.IpGI3MBpeMF84wLyPzz9PwHaEC&mediaurl=https%3A%2F%2Fts1.tc.mm.bing.net%2Fth%2Fid%2FR-C.229188dcc06978c17ce302f23f3cfd3f%3Frik%3DXAVK7XkD%252fBxEjQ%26riu%3Dhttp%253a%252f%252fwww.minidsp.com%252fimages%252fstories%252fapplications%252fbiquad.jpg%26ehk%3DIPZqMGi6UVBIRfMFVr5yFLiq6WQwxWDYucOcsUDWYwM%253d%26risl%3D%26pid%3DImgRaw%26r%3D0&exph=341&expw=626&q=biquad&simid=607988394707994238&FORM=IRPRST&ck=9B234C5368668FDD716EB1B0C1F2D949&selectedIndex=1&itb=0&cw=1296&ch=665&ajaxhist=0&ajaxserp=0">
-            <p class="centered">I 型Biuqad滤波器</p>
+            <p class="centered">I 型 Biquad 滤波器</p>
             <p>I 型Biqad滤波器适合定点任务，因为其中只有一个累加器。</p>
             <p>对于浮点数而言，转置II型是最好的选择</p>
             <img src="tp2-biquad.gif" alt="tp2-biquad">
@@ -93,7 +93,7 @@
     </section>
 
     <section>
-        <h3>双线性映射</h3>
+        <h3 id="双线性映射">双线性映射</h3>
         <div class="section_content">
             <a href="https://en.wikipedia.org/wiki/Bilinear_transform">wikipedia</a><br>
             <p>好吧，我们先暂时跳过其他滤波器和连续滤波器映射，先来验证我们的代码。</p>
@@ -101,7 +101,7 @@
             <p>\[ZPK\space\space\space H_{n}(s)=K_{n}\frac{(s-\epsilon)(s-\bar{\epsilon})}{(s-p)(s-\bar{p})}\]</p>
             <p>\[H_{filter}(s)=H_{0}(s)*H_{1}(s)*H_{2}(s)......\]</p>
             <p class="centered">传递函数由许多单个ZPK相乘，对应滤波器的级联</p>
-            <p>为了从连续传递函数H(s)获取离散传递函数H(z)，我使用双线性变换进行离散化。</p>
+            <p>为了从连续传递函数 H(s) 得到离散传递函数 H(z)，我使用双线性变换进行离散化。想看看频率扭曲对计算结果的影响，可以在<a href="../frequency-response/index.html">频率响应演示</a>里调节截止频率和 Q 值。另一种做法是从积分器入手，我在 <a href="../tpt-filter/index.html">TPT 滤波器设计总结</a>里写了推导过程。</p>
             <img src="bilinear-s-z.png" alt="bilinear-s-z">
             <p class="centered">双线性变换用z代替s</p>
             <p>通过将上述变换代入H(s)，上述式子将会代替原有ZPK中的所有s,从而得到一个由z组成的ZPK传递函数</p>

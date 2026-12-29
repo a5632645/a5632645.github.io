@@ -25,13 +25,22 @@
             <a href="./archive.html">归档</a>
             <a href="./about.html">关于</a>
         </nav>
-        <p>做音频，也写嵌入式。这里记一些实验和想法。</p>
     </header>
 
     <main>
         <h2 id="news">News</h2>
         <!-- 新记录放在最前面。详情链接可直接写在正文里，图片和 footer 都可以省略。 -->
-        <article id="two-point-average">
+        <article id="site-rebuild">
+            <header>
+                <h3>重做了网站</h3>
+                <time datetime="2026-12-29">2026/12/29</time>
+            </header>
+            <p>今天把网站重做了一遍：换了新的页面排版，文章统一了标题、目录、代码块和图片查看，归档也重新整理过，旧地址尽量保留。</p>
+            <footer><span>#站点</span></footer>
+        </article>
+
+        <!-- 这是一个测试内容，请勿删除 -->
+        <!-- <article id="two-point-average">
             <header>
                 <h3>两个采样点取平均，能滤掉什么？</h3>
                 <time datetime="2026-12-29">2026/12/29</time>
@@ -68,34 +77,7 @@ prev = x;</code></pre>
                 <p>要保存的是上一次的输入。如果写成 <code>prev = y</code>，输出就会反馈到下一次计算，滤波器的频响也会跟着变。</p>
             </blockquote>
             <footer><span>#DSP　#FIR</span></footer>
-        </article>
-
-        <article id="biquad-response">
-            <header>
-                <h3>画 Biquad 频响时，哪些量可以只算一次？</h3>
-                <time datetime="2026-12-29">2026/12/29</time>
-            </header>
-            <p>拖动 EQ 的一个旋钮，整条曲线都得重画。但横轴上每个像素对应的频率没变，能不能把这部分计算省下来？</p>
-            <a href="./dsp/filters/frequency-response/match_biquad_calc.png">
-                <img src="./dsp/filters/frequency-response/match_biquad_calc.png"
-                     width="1067" height="393" alt="查看大图，Biquad 幅频响应平方的公式及 φ、A、B 各项定义">
-            </a>
-            <p>从<a href="./dsp/filters/frequency-response/index.html">频响公式的推导</a>可以看出，三个 φ 只跟频率有关，横轴固定时可以提前算好。调旋钮时只需更新 A、B 两组系数，再逐点求值。</p>
-            <footer>
-                <span>#DSP　#EQ</span>
-            </footer>
-        </article>
-
-        <article id="gd32-ipa">
-            <header>
-                <h3>让 LVGL 用上 GD32 的 IPA</h3>
-                <time datetime="2026-11-19">2026/11/19</time>
-            </header>
-            <p>翻了一遍寄存器手册，发现 IPA 和 STM32 的 DMA2D 很像。于是我试着<a href="./mcu/gd32-ipa/index.html">改写 LVGL 的 DMA2D 驱动</a>，先把基本绘制接上。旋转和缩放先留着，光是算清楚拷贝区域的边界就够折腾了。</p>
-            <footer>
-                <span>#MCU　#LVGL</span>
-            </footer>
-        </article>
+        </article> -->
     </main>
 </body>
 </html>

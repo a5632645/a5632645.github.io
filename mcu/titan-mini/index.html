@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>玩 rtthread titan mini</title>
+    <title>RT-Thread Titan Mini 上手</title>
 
     <script src="../../assets/js/article.js"></script>
 
@@ -14,13 +14,13 @@
     <section>
         <h3>预备工作</h3>
         <div class="section_content">
-            <p>我将不使用rtthread studio，隐藏流程不利于排错。实际上是我编译不通过。</p>
+            <p>这次我没用 RT-Thread Studio，想把编译和下载过程拆开，方便排错。说实话，也是因为我在 Studio 里没编译通过。</p>
             <a href="https://github.com/RT-Thread-Studio/sdk-bsp-ra8p1-titan-mini">下载源代码</a>
         </div>
     </section>
 
     <section>
-        <h3>编译和下载GPIO历程</h3>
+        <h3 id="编译和下载gpio历程">编译和下载 GPIO 例程</h3>
         <div class="section_content">
             <pre>
 cd sdk-bsp-ra8p1-titan-mini-1.0.1\project\Titan_Mini_blink_led
@@ -39,7 +39,7 @@ scons
     </section>
 
     <section>
-        <h3>让我的clangd工作</h3>
+        <h3 id="让我的clangd工作">配置 clangd</h3>
         <div class="section_content">
             <p>scons可以生成cmake，cmake可以生成complier_commands.json来让clangd工作</p>
             <pre>
