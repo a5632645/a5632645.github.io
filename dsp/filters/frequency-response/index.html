@@ -1,29 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>另一种频率响应计算</title>
 
-    <link rel="stylesheet" href="../../../assets/css/main.css">
+    <link rel="stylesheet" href="../../../assets/css/base.css">
+    <link rel="stylesheet" href="../../../assets/css/components.css">
+    <link rel="stylesheet" href="../../../assets/css/article.css">
     <!-- code -->
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/styles/default.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/styles/default.min.css">
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/highlight.min.js"></script>
     <script>hljs.highlightAll();</script>
     <!-- math -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
-<body class="page">
-    <div class="page-header">
-        <a href="../../../index.html">back</a>
-        <b>另一种频率响应计算</b>
-    </div>
+<body>
+    <header class="page-header">
+        <a href="../../../home.html">← 首页</a>
+        <nav aria-label="站点导航">
+            <a href="../../../archive.html">归档</a>
+            <a href="../../../index.html">文章目录</a>
+        </nav>
+    </header>
+    <h1>另一种频率响应计算</h1>
     <div class="page-body">
     <main class="page-content">
-
-
     <section>
-        <h3 class="section-title">Notice</h3>
+        <h2 class="section-title">Notice</h2>
         <div class="section_content">
             <p>这种计算方式需要双线性变换的滤波器才能使用，如果是Match biquad则需要使用正规biquad计算方式</p>
             <p>你可以提前预留tan(wc/2)，因为RBJ设计过程会使用到这个变量</p>
@@ -40,6 +44,7 @@
             }
 
             const controlDiv = document.createElement('div');
+            controlDiv.className = 'plot-controls';
             container.appendChild(controlDiv);
 
             const slider = document.createElement('input');
@@ -63,7 +68,7 @@
             const height = 300;
             canvas.width = width;
             canvas.height = height;
-            canvas.style.border = '1px black solid';
+            canvas.className = 'response-plot';
             container.appendChild(canvas);
 
             const ctx = canvas.getContext("2d");
@@ -133,6 +138,7 @@
             }
 
             const controlDiv = document.createElement('div');
+            controlDiv.className = 'plot-controls';
             container.appendChild(controlDiv);
 
             const slider = document.createElement('input');
@@ -171,7 +177,7 @@
             const height = 300;
             canvas.width = width;
             canvas.height = height;
-            canvas.style.border = '1px black solid';
+            canvas.className = 'response-plot';
             container.appendChild(canvas);
 
             const ctx = canvas.getContext("2d");
@@ -277,6 +283,7 @@
             }
 
             const controlDiv = document.createElement('div');
+            controlDiv.className = 'plot-controls';
             container.appendChild(controlDiv);
 
             const slider = document.createElement('input');
@@ -330,7 +337,7 @@
             const height = 300;
             canvas.width = width;
             canvas.height = height;
-            canvas.style.border = '1px black solid';
+            canvas.className = 'response-plot';
             container.appendChild(canvas);
 
             const ctx = canvas.getContext("2d");
@@ -432,21 +439,17 @@
     </script>
 
     <section>
-        <h3 class="section-title">我最经常使用的计算方式</h3>
+        <h2 class="section-title">我最经常使用的计算方式</h2>
         <div class="section_content">
             首先以一个单极点biliinear低通滤波器为例子，可以用RBJ设计
-            <pre>
-                <code>
-        void Biquad_MakeLpf6(Biquad_t* b, float w) {
-            float k = tanf(w / 2);
-            b->b0 = k / (1 + k);
-            b->b1 = b->b0;
-            b->b2 = 0;
-            b->a1 = (k - 1) / (k + 1);
-            b->a2 = 0;
-        }
-                </code>
-            </pre>
+            <pre><code class="language-c">void Biquad_MakeLpf6(Biquad_t* b, float w) {
+    float k = tanf(w / 2);
+    b->b0 = k / (1 + k);
+    b->b1 = b->b0;
+    b->b2 = 0;
+    b->a1 = (k - 1) / (k + 1);
+    b->a2 = 0;
+}</code></pre>
             <p>\[H(z)=\frac{b0z+b1}{z+a0}\]</p>
             通常我会使用<span>\[z=e^{iw}\]</span>带入进行计算
             <div id="filter1"></div>
@@ -477,7 +480,7 @@
         </div>
     </section>
     <section>
-        <h3 class="section-title">使用模拟滤波器传递函数计算</h3>
+        <h2 class="section-title">使用模拟滤波器传递函数计算</h2>
         <div class="section_content">
             我们可以使用双线性变换的频率映射使用模拟滤波器响应来移除多余的三角函数计算
             <p>\[wanalog=tan(wdigital/2)\]</p>
@@ -841,7 +844,7 @@
         </div>
     </section>
     <section>
-        <h3 class="section-title">使用模拟滤波器的功率计算</h3>
+        <h2 class="section-title">使用模拟滤波器的功率计算</h2>
         <div class="section_content">
             <p>还有一种方式是可以计算功率版本的，只需要计算H(s)与H(-s)的乘积即可</p>
             <p>例如一个bilinear lowpass</p>
@@ -898,10 +901,10 @@
         </div>
     </section>
     <section>
-        <h3 class="section-title">使用biquad的功率计算</h3>
+        <h2 class="section-title">使用biquad的功率计算</h2>
         <div class="section_content">
             <p>我们可以使用match biquad中的计算公式也可以节省三角函数计算</p>
-            <img src="match_biquad_calc.png" alt="match_biquad_calc">
+            <img src="match_biquad_calc.png" alt="Biquad 幅频响应平方的计算公式">
             <div id="filter10"></div>
             <script>
                 setupFilterPlotQ("filter10", 0.5, 0.5,

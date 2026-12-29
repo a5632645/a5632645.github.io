@@ -1,0 +1,89 @@
+.page-header {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: white;
+    padding-block: 12px;
+    border-bottom: 1px solid #deddf0;
+    font-size: 14px;
+}
+
+h1 {
+    margin: 32px 0 20px;
+    font: bold clamp(24px, 4vw, 30px)/1.4 Georgia, "Songti SC", STSong, SimSun, serif;
+}
+
+section {
+    margin-top: 36px;
+    scroll-margin-top: calc(var(--page-header-height, 54px) + 10px);
+    overflow-wrap: anywhere;
+}
+
+.section-title {
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid;
+    border-image: linear-gradient(to right, var(--accent), transparent) 1;
+}
+
+.catalog {
+    display: block;
+}
+
+.catalog-label {
+    display: none;
+}
+
+.catalog-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+}
+
+.catalog-list a.active {
+    text-decoration: underline;
+}
+
+mjx-container[display="true"] {
+    overflow-x: auto;
+    padding-block: 6px;
+}
+
+pre code.hljs {
+    padding: 0;
+    background: transparent;
+}
+
+@media (min-width: 1240px) {
+    .catalog {
+        position: fixed;
+        top: 24vh;
+        right: calc(50% + 400px);
+        width: 196px;
+        max-height: 70vh;
+        overflow: auto;
+    }
+
+    .catalog-list {
+        flex-direction: column;
+        border-left: 1px solid #deddf0;
+        padding-left: 14px;
+    }
+}
+
+@media (max-width: 767px) {
+    .catalog-label {
+        display: block;
+        border: 0;
+        padding: 4px 0;
+        background: transparent;
+        color: var(--accent);
+        cursor: pointer;
+        font: inherit;
+    }
+
+    .catalog-label::after { content: " ▸"; }
+    .catalog.open .catalog-label::after { content: " ▾"; }
+    .catalog:not(.open) .catalog-list { display: none; }
+    .catalog-list { flex-direction: column; }
+}

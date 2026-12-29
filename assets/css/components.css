@@ -1,0 +1,23 @@
+.plot-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 8em;
+    gap: 8px 16px;
+    max-width: 400px;
+    margin: 24px auto 12px;
+    font: 14px/1.6 ui-monospace, Consolas, monospace;
+}
+
+.plot-controls input[type="range"] {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    accent-color: var(--accent);
+}
+
+.response-plot {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 24px;
+    outline: 1px solid #deddf0;
+}
