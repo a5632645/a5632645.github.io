@@ -72,7 +72,10 @@ function addPermalinks() {
 }
 
 addPermalinks();
-const sectionTitles = document.querySelectorAll(articleMode ? 'h2, h3' : '.section-title');
+const headings = [...document.querySelectorAll(articleMode ? 'h2, h3, h4, h5' : '.section-title')]
+    .filter(heading => heading.textContent.trim());
+const levels = [...new Set(headings.map(heading => heading.tagName))].sort().slice(0, 2);
+const sectionTitles = articleMode ? headings.filter(heading => levels.includes(heading.tagName)) : headings;
 const pageHeader = document.querySelector('.page-header');
 
 // Expose the measured header height to CSS so the catalog and
@@ -102,8 +105,10 @@ if (sectionTitles.length > 0) {
         </nav>
     `);
 
-    const ul = document.querySelector('.catalog-list');
+    const catalog = document.querySelector('.catalog');
+    const ul = catalog.querySelector('.catalog-list');
     const catalogEntries = [];
+    let currentLink;
 
     sectionTitles.forEach(function(item) {
         const target = !articleMode && item.parentElement && item.parentElement.tagName === 'SECTION'
@@ -114,7 +119,7 @@ if (sectionTitles.length > 0) {
         link.textContent = item.textContent;
         if (articleMode) {
             link.href = '#' + encodeURIComponent(item.id);
-            link.classList.toggle('subheading', sectionTitles[0].tagName === 'H2' && item.tagName === 'H3');
+            link.classList.toggle('subheading', item.tagName === levels[1]);
         } else {
             link.href = 'javascript:void(0)';
             link.onclick = () => target.scrollIntoView();
@@ -123,8 +128,18 @@ if (sectionTitles.length > 0) {
         catalogEntries.push({ link: link, target: target });
     });
 
-    // Highlight the section currently under the sticky header.
-    function updateActiveEntry() {
+    // Move only the sidebar, never the document. Leave manual scrolling alone
+    // until the reader enters another section or the viewport changes.
+    function revealCurrentLink() {
+        if (catalog.scrollHeight <= catalog.clientHeight) return;
+        const bounds = catalog.getBoundingClientRect();
+        const item = currentLink.getBoundingClientRect();
+        if (item.top < bounds.top || item.bottom > bounds.bottom) {
+            catalog.scrollTop += item.top - bounds.top - (bounds.height - item.height) / 2;
+        }
+    }
+
+    function updateActiveEntry(event) {
         const offset = (pageHeader ? pageHeader.offsetHeight : 0) + 12;
         let activeIndex = 0;
 
@@ -144,9 +159,17 @@ if (sectionTitles.length > 0) {
             activeIndex = catalogEntries.length - 1;
         }
 
-        for (let i = 0; i < catalogEntries.length; i++) {
-            catalogEntries[i].link.classList.toggle('active', i === activeIndex);
+        const next = catalogEntries[activeIndex].link;
+        if (next === currentLink) {
+            if (event?.type !== 'scroll') revealCurrentLink();
+            return;
         }
+        currentLink?.classList.remove('active');
+        currentLink?.removeAttribute('aria-current');
+        currentLink = next;
+        currentLink.classList.add('active');
+        currentLink.setAttribute('aria-current', 'location');
+        revealCurrentLink();
     }
 
     window.addEventListener('scroll', updateActiveEntry, { passive: true });
@@ -162,7 +185,6 @@ if (sectionTitles.length > 0) {
 
     // On narrow screens the label toggles the floating list;
     // on wide screens the list is always visible.
-    const catalog = document.querySelector('.catalog');
     const catalogLabel = catalog.querySelector('.catalog-label');
     if (articleMode) {
         catalogLabel.textContent = '章节目录';
