@@ -2,38 +2,14 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>另一种频率响应计算</title>
-
-    <link rel="stylesheet" href="../../../assets/css/base.css">
-    <link rel="stylesheet" href="../../../assets/css/components.css">
-    <link rel="stylesheet" href="../../../assets/css/article.css">
-    <!-- code -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/styles/default.min.css">
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/highlight.min.js"></script>
-    <script>hljs.highlightAll();</script>
-    <!-- math -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../../assets/js/article.js"></script>
 </head>
 <body>
-    <header class="page-header">
-        <a href="../../../home.html">← 首页</a>
-        <nav aria-label="站点导航">
-            <a href="../../../archive.html">归档</a>
-            <a href="../../../index.html">文章目录</a>
-        </nav>
-    </header>
-    <h1>另一种频率响应计算</h1>
-    <div class="page-body">
-    <main class="page-content">
-    <section>
-        <h2 class="section-title">Notice</h2>
-        <div class="section_content">
+        <h2>Notice</h2>
             <p>这种计算方式需要双线性变换的滤波器才能使用，如果是Match biquad则需要使用正规biquad计算方式</p>
             <p>你可以提前预留tan(wc/2)，因为RBJ设计过程会使用到这个变量</p>
             <p>另外的tan(exp(log_w)/2)可以通过打表的形式记录，或者将它使用数学软件进行多项式拟合</p>
-        </div>
-    </section>
 
     <script>
         function setupFilterPlot(containerId, initialWc, filterResponceFunction) {
@@ -83,6 +59,7 @@
             const LOG_W_END = Math.log(W_MAX);
 
             function drawResponse() {
+                const palette = getComputedStyle(canvas);
                 const sliderValue = parseFloat(slider.value);
                 const log_wc = LOG_W_BEGIN + sliderValue * (LOG_W_END - LOG_W_BEGIN);
                 const wc = Math.exp(log_wc);
@@ -91,7 +68,7 @@
 
                 ctx.clearRect(0, 0, width, height);
                 ctx.beginPath();
-                ctx.strokeStyle = 'blue';
+                ctx.strokeStyle = palette.getPropertyValue('--plot-primary');
                 ctx.lineWidth = 2;
 
                 let first_point = true;
@@ -122,6 +99,7 @@
             }
 
             slider.addEventListener('input', drawResponse);
+            matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawResponse);
             drawResponse();
         }
     </script>
@@ -192,6 +170,7 @@
             const LOG_W_END = Math.log(W_MAX);
 
             function drawResponse() {
+                const palette = getComputedStyle(canvas);
                 const sliderValue = parseFloat(slider.value);
                 const log_wc = LOG_W_BEGIN + sliderValue * (LOG_W_END - LOG_W_BEGIN);
                 const wc = Math.exp(log_wc);
@@ -202,7 +181,7 @@
 
                 ctx.clearRect(0, 0, width, height);
                 ctx.beginPath();
-                ctx.strokeStyle = 'blue';
+                ctx.strokeStyle = palette.getPropertyValue('--plot-primary');
                 ctx.lineWidth = 2;
                 let first_point = true;
                 for (let i = 0; i < width; ++i) {
@@ -230,7 +209,7 @@
                 ctx.stroke();
 
                 ctx.beginPath();
-                ctx.strokeStyle = 'red';
+                ctx.strokeStyle = palette.getPropertyValue('--plot-secondary');
                 ctx.lineWidth = 4;
                 let t = ctx.save();
                 ctx.setLineDash([4, 4]);
@@ -261,16 +240,17 @@
                 ctx.restore(t);
 
                 ctx.font = '24px Arial';
-                ctx.fillStyle = 'blue';
+                ctx.fillStyle = palette.getPropertyValue('--plot-primary');
                 ctx.textAlign = 'right';
                 ctx.textBaseline = 'top';
                 ctx.fillText(filter_responce_name1, width, 0);
-                ctx.fillStyle = 'red';
+                ctx.fillStyle = palette.getPropertyValue('--plot-secondary');
                 ctx.fillText(filter_responce_name2, width, 24);
             }
 
             slider.addEventListener('input', drawResponse);
             sliderQ.addEventListener('input', drawResponse);
+            matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawResponse);
             drawResponse();
         }
     </script>
@@ -352,6 +332,7 @@
             const LOG_W_END = Math.log(W_MAX);
 
             function drawResponse() {
+                const palette = getComputedStyle(canvas);
                 const sliderValue = parseFloat(slider.value);
                 const log_wc = LOG_W_BEGIN + sliderValue * (LOG_W_END - LOG_W_BEGIN);
                 const wc = Math.exp(log_wc);
@@ -364,7 +345,7 @@
 
                 ctx.clearRect(0, 0, width, height);
                 ctx.beginPath();
-                ctx.strokeStyle = 'blue';
+                ctx.strokeStyle = palette.getPropertyValue('--plot-primary');
                 ctx.lineWidth = 2;
                 let first_point = true;
                 for (let i = 0; i < width; ++i) {
@@ -392,7 +373,7 @@
                 ctx.stroke();
 
                 ctx.beginPath();
-                ctx.strokeStyle = 'red';
+                ctx.strokeStyle = palette.getPropertyValue('--plot-secondary');
                 ctx.lineWidth = 4;
                 let t = ctx.save();
                 ctx.setLineDash([4, 4]);
@@ -423,24 +404,23 @@
                 ctx.restore(t);
 
                 ctx.font = '24px Arial';
-                ctx.fillStyle = 'blue';
+                ctx.fillStyle = palette.getPropertyValue('--plot-primary');
                 ctx.textAlign = 'right';
                 ctx.textBaseline = 'top';
                 ctx.fillText('BilinearAnalog', width, 0);
-                ctx.fillStyle = 'red';
+                ctx.fillStyle = palette.getPropertyValue('--plot-secondary');
                 ctx.fillText('Biquad', width, 24);
             }
 
             slider.addEventListener('input', drawResponse);
             sliderQ.addEventListener('input', drawResponse);
             sliderDb.addEventListener('input', drawResponse);
+            matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawResponse);
             drawResponse();
         }
     </script>
 
-    <section>
-        <h2 class="section-title">我最经常使用的计算方式</h2>
-        <div class="section_content">
+        <h2>我最经常使用的计算方式</h2>
             首先以一个单极点biliinear低通滤波器为例子，可以用RBJ设计
             <pre><code class="language-c">void Biquad_MakeLpf6(Biquad_t* b, float w) {
     float k = tanf(w / 2);
@@ -477,14 +457,10 @@
                     return g;
                 });
             </script>
-        </div>
-    </section>
-    <section>
-        <h2 class="section-title">使用模拟滤波器传递函数计算</h2>
-        <div class="section_content">
+        <h2>使用模拟滤波器传递函数计算</h2>
             我们可以使用双线性变换的频率映射使用模拟滤波器响应来移除多余的三角函数计算
             <p>\[wanalog=tan(wdigital/2)\]</p>
-            一个模拟单极点低通滤波器是
+            <h3>一阶低通滤波器</h3>
             <p>\[H(s)=\frac{wc}{s+wc}\]</p>
             <p>\[s=iw\]</p>
             <div id="filter2"></div>
@@ -506,9 +482,7 @@
                     return g;
                 });
             </script>
-            <hr>
-
-            a bilinear lowpass analog
+            <h3>二阶低通滤波器</h3>
             <p>\[H(s)=\frac{1}{s^2+\frac{s}{Q}+1}\]</p>
             we can use
             <p>\[s=\frac{s}{wc}\]</p>
@@ -562,9 +536,7 @@
                     return g;
                 });
             </script>
-            <hr>
-
-            a bilinear highpass analog
+            <h3>二阶高通滤波器</h3>
             <p>\[H(s)=\frac{s^2}{s^2+\frac{s}{Q}+1}\]</p>
             <div id="filter4"></div>
             <script>
@@ -618,9 +590,7 @@
                 }
                 );
             </script>
-            <hr>
-
-            a bilinear highpass one pole analog
+            <h3>一阶高通滤波器</h3>
             <p>\[H(s)=\frac{s}{s+1}\]</p>
             <div id="filter5"></div>
             <script>
@@ -667,9 +637,7 @@
                 }
                 );
             </script>
-            <hr>
-
-            a bilinear bandpass
+            <h3>带通滤波器</h3>
             <p>\[H(s)=\frac{s}{s^2+\frac{s}{Q}+1}\]</p>
             <div id="filter6"></div>
             <script>
@@ -723,9 +691,7 @@
                 }
                 );
             </script>
-            <hr>
-
-            a bilinear peak
+            <h3>峰值滤波器</h3>
             <p>\[H(s)=\frac{s}{s^2+\frac{s}{Q}+1}\]</p>
             <div id="filter7"></div>
             <script>
@@ -781,9 +747,7 @@
                 }
                 );
             </script>
-            <hr>
-
-            a bilinear lowshelf
+            <h3>低架滤波器</h3>
             <p>\[H(s)=A\frac{s^2+\frac{\sqrt{A}}{Q}s+A}{As^2+\frac{\sqrt{A}}{Q}s+1}\]</p>
             <div id="filter8"></div>
             <script>
@@ -841,11 +805,7 @@
                 }
                 );
             </script>
-        </div>
-    </section>
-    <section>
-        <h2 class="section-title">使用模拟滤波器的功率计算</h2>
-        <div class="section_content">
+        <h2>使用模拟滤波器的功率计算</h2>
             <p>还有一种方式是可以计算功率版本的，只需要计算H(s)与H(-s)的乘积即可</p>
             <p>例如一个bilinear lowpass</p>
             <p>\[H(s)=\frac{1}{s^2+\frac{s}{Q}+1}\]</p>
@@ -898,11 +858,7 @@
                     return g;
                 });
             </script>
-        </div>
-    </section>
-    <section>
-        <h2 class="section-title">使用biquad的功率计算</h2>
-        <div class="section_content">
+        <h2>使用biquad的功率计算</h2>
             <p>我们可以使用match biquad中的计算公式也可以节省三角函数计算</p>
             <img src="match_biquad_calc.png" alt="Biquad 幅频响应平方的计算公式">
             <div id="filter10"></div>
@@ -954,16 +910,5 @@
                     "AnalogBiQuad", "BiquadPower"
                 );
             </script>
-        </div>
-    </section>
-    <script>
-        let timer = setInterval(function() {
-            // window.scrollTo(0, document.body.scrollHeight);
-        }, 100);
-    </script>
-    </main>
-    </div>
-
-    <script src="../../../assets/js/main.js"></script>
 </body>
 </html>

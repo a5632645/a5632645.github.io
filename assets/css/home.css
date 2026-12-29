@@ -1,18 +1,12 @@
 article {
     margin-bottom: 48px;
     scroll-margin-top: 24px;
-    color: #20202a;
+    color: var(--ink);
     overflow-wrap: anywhere;
 }
 
-article > header {
-    border-bottom: 1px solid;
-    border-image: linear-gradient(to right, var(--accent), transparent) 1;
-    padding-bottom: 10px;
-}
-
 article:target h2 {
-    color: #252547;
+    color: var(--code);
 }
 
 @media (max-width: 540px) {

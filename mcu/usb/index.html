@@ -1,32 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>usb学习记录</title>
 
-    <link rel="stylesheet" href="../../assets/css/main.css">
-    <!-- code -->
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/styles/default.min.css">
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/highlight.min.js"></script>
-    <script>hljs.highlightAll();</script>
-    <!-- math -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-</head>
-<body class="page">
-    <div class="page-header">
-        <button onclick="window.location.href='../../index.html'">back</button>
-        <b>usb学习记录</b>
-    </div>
-    <div class="page-body">
-    <main class="page-content">
+    <script src="../../assets/js/article.js"></script>
 
+</head>
+<body>
+    <main>
 
     <section>
-        <h3 class="section-title">bus hound</h3>
+        <h2>bus hound</h2>
         <div class="section_content">
             <a href="https://www.cnblogs.com/xuejiangqiang/p/16582396.html">更多错误查看这个blog</a>
-            <table border="1">
+            <table>
                 <thead>
                     <tr>
                         <th>Error</th>
@@ -48,15 +37,14 @@
     </section>
 
     <section>
-        <h3 class="section-title">UAC2</h3>
+        <h2>UAC2</h2>
         <div class="section_content">
             <p>强烈推荐对着<a href="https://www.usb.org/sites/default/files/Audio2_with_Errata_and_ECN_through_Apr_2_2025.pdf">官方手册</a>食用</p>
-            <hr>
         </div>
         <div class="section_content">
             <h3>AudioControl接口请求</h3>
             <p>接口编号在<code>wIndex & 0xff</code>，实体编号在<code>wIndex >> 8</code>，请求操作在<code>bRequest</code></p>
-            <table border="1">
+            <table class="request-table" tabindex="0" aria-label="AudioControl 接口请求，可横向滚动">
                 <thead>
                     <tr>
                         <!-- <th>GET/SET(bmRequestType & 0x80)</th> -->
@@ -127,19 +115,16 @@
                     </tr>
                 </tbody>
             </table>
-            <hr>
         </div>
 
         <div class="section_content">
             <h3>AudioStream接口请求</h3>
             <p>暂无</p>
-            <hr>
         </div>
 
         <div class="section_content">
             <h3>AudioControl接口汇报实体参数改变</h3>
             <p>TODO</p>
-            <hr>
         </div>
 
         <div class="section_content">
@@ -200,7 +185,6 @@ shall be reported zero. Only the first 13 bits behind the binary point are requi
 be optionally used to extend the precision of Ff
 , otherwise, they shall be reported as zero.
             </pre>
-            <hr>
 
             <h3>多通道麦克风</h3>
             <table>
@@ -229,11 +213,11 @@ be optionally used to extend the precision of Ff
     </section>
 
     <section>
-        <h3 class="section-title">CDC ACM</h3>
+        <h2>CDC ACM</h2>
         <div class="section_content">
             <h3>CDC控制接口</h3>
             <p>接口编号在<code>wIndex & 0xff</code></p>
-            <table border="1">
+            <table>
                 <thead>
                     <th>bRequest</th>
                     <th>wValue</th>
@@ -302,15 +286,14 @@ bit1: RTS
                     </tr>
                 </tbody>
             </table>
-            <hr>
         </div>
     </section>
 
     <section>
-        <h3 class="section-title">HID</h3>
+        <h2>HID</h2>
         <div class="section_content">
             <p>接口编号在<code>wIndex & 0xff</code></p>
-            <table border="1">
+            <table>
                 <thead>
                     <th>bRequest</th>
                     <th>wValue</th>
@@ -365,9 +348,7 @@ bit1: RTS
     </section>
 
     </main>
-    </div>
 
-    <script src="../../assets/js/main.js"></script>
     <script>
         let timer = setInterval(function() {
             // window.scrollTo(0, document.body.scrollHeight);

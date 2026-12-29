@@ -6,18 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>实时 PGHI 移调器</title>
 
-    <link rel="stylesheet" href="../../../assets/css/main.css">
-    <!-- code -->
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/styles/default.min.css">
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/highlight.min.js"></script>
-    <script>hljs.highlightAll();</script>
-    <!-- math -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../../assets/js/article.js"></script>
 
     <style>
         /* ============ Win95 风格控件（与博客一致） ============ */
         .win-panel {
-            background-color: #c0c0c0;
+            background-color: var(--control-bg, #c0c0c0);
             border: 1px solid #808080;
             box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #404040;
             padding: 8px 10px;
@@ -28,7 +22,7 @@
         .win-title {
             font-size: 13px;
             font-weight: bold;
-            color: #000060;
+            color: var(--accent, #000060);
             margin-bottom: 8px;
             font-family: Consolas, monospace;
             letter-spacing: 0.5px;
@@ -48,7 +42,7 @@
 
         .win-label {
             font-size: 12px;
-            color: #1a1a1a;
+            color: var(--ink, #1a1a1a);
         }
 
         /* .win-btn 为全局 push/switch button 类（main.css），
@@ -58,6 +52,7 @@
         }
 
         .win-btn.on {
+            color: #10291f;
             background-color: #4cc997;
         }
 
@@ -69,13 +64,13 @@
 
         .win-range {
             width: 180px;
-            accent-color: #000060;
+            accent-color: var(--accent, #000060);
         }
 
         .win-val {
             font-family: Consolas, monospace;
             font-size: 12px;
-            color: #1a1a1a;
+            color: var(--ink, #1a1a1a);
             min-width: 60px;
         }
 
@@ -117,14 +112,14 @@
         }
 
         #audioLoad.over-budget {
-            color: #a02020;
+            color: var(--hover, #a02020);
             font-weight: bold;
         }
 
         #fileInfo {
             font-family: Consolas, monospace;
             font-size: 12px;
-            color: #333333;
+            color: var(--ink, #333333);
         }
 
         #wave {
@@ -141,17 +136,11 @@
     </style>
 </head>
 
-<body class="page">
-    <div class="page-header">
-        <button onclick="window.location.href='../../../index.html'">back</button>
-        <b>实时 PGHI 移调器</b>
-    </div>
-    <div class="page-body">
-    <main class="page-content">
-
+<body>
+    <main>
 
     <section>
-        <h3 class="section-title">交互式重现</h3>
+        <h2>交互式重现</h2>
         <div class="section_content">
             <div class="win-panel audio-status">
                 <span class="win-label">
@@ -234,7 +223,7 @@
     </section>
 
     <section>
-        <h3 class="section-title">引用项目</h3>
+        <h2>引用项目</h2>
             <ul>
                 <li>
                     <a href="https://github.com/CristianMoresi/DSPark">CristianMoresi/DSPark</a>
@@ -256,7 +245,7 @@
     </section>
 
     <section>
-        <h3 class="section-title">仓库推荐</h3>
+        <h2>仓库推荐</h2>
             <ul>
                 <li>
                     <a href="https://github.com/bungee-audio-stretch/bungee">bungee-audio-stretch/bungee</a>
@@ -691,9 +680,6 @@
         draw();
     </script>
     </main>
-    </div>
-
-<script src="../../../assets/js/main.js"></script>
 
 </body>
 

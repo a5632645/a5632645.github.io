@@ -1,28 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>fix me</title>
+    <title>MCU 工程模板</title>
 
-    <link rel="stylesheet" href="../../assets/css/main.css">
-    <!-- code -->
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/styles/default.min.css">
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/highlight.min.js"></script>
-    <script>hljs.highlightAll();</script>
-    <!-- math -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/js/article.js"></script>
+
 </head>
-<body class="page">
-    <div class="page-header">
-        <button onclick="window.location.href='../../index.html'">back</button>
-        <b>mcu工程模板</b>
-    </div>
-    <div class="page-body">
-    <main class="page-content">
+<body>
+    <main>
 
     <section>
-        <h3 class="section-title">.clangd</h3>
+        <h2>.clangd</h2>
         <div class="section_content">
             <p>-m32让指针变成32位</p>
                 <pre>
@@ -57,7 +47,7 @@ Diagnostics:
     </section>
 
     <section>
-        <h3 class="section-title">cmake复制粘贴</h3>
+        <h2>cmake复制粘贴</h2>
         <div class="section_content">
             <pre>
                 <code>
@@ -172,7 +162,7 @@ Building ${BIN_FILE}"
     </section>
 
     <section>
-        <h3 class="section-title">vscode调试器</h3>
+        <h2>vscode调试器</h2>
         <p>不喜欢调试器下载固件，所以是附加模式</p>
         <div class="section_content">
             <pre>
@@ -255,8 +245,6 @@ adapter speed 2000
     </section>
 
     </main>
-    </div>
 
-    <script src="../../assets/js/main.js"></script>
 </body>
 </html>

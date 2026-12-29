@@ -1,18 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DSP collection</title>
 
-    <link rel="stylesheet" href="../../assets/css/main.css">
-    <!-- code -->
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/styles/default.min.css">
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/highlight.min.js"></script>
-    <script>hljs.highlightAll();</script>
-    <!-- math -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/js/article.js"></script>
 
     <!-- markdown -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -21,23 +15,30 @@
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
     <style>
         .md-content {
-            background-color: #cfcfcf;
+            background-color: var(--panel);
             padding: 2px 8px;
+        }
+
+        .md-content .katex-display {
+            overflow-x: auto;
+            padding-block: 6px;
+        }
+
+        .chirp-container > div {
+            flex-wrap: wrap;
+        }
+
+        .chirp-container input {
+            min-width: 80px;
         }
     </style>
 </head>
 
-<body class="page">
-    <div class="page-header">
-        <button onclick="window.location.href='../../index.html'">back</button>
-        <b>DSP collection</b>
-    </div>
-    <div class="page-body">
-    <main class="page-content">
-
+<body>
+    <main>
 
     <section data-update="2026-7-13">
-        <h3 class="section-title">绘制波形</h3>
+        <h2>绘制波形</h2>
         <div class="section_content">
             <p>给<a href="https://github.com/SimZhou/vscode-audiolens">audiolen</a>提pull的时候学会的，在之前我从未写过绘制波形的代码</p>
             <p>因垂丝汀，我们需要使用一种叫 min-max下采样法 的算法来提取每个像素所包含的音频区域里的最小最大值</p>
@@ -64,13 +65,13 @@
                         style="display: block; width: 100%; height: 200px;"></canvas>
                 </div>
                 <div
-                    style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: #000000; padding: 4px 0;">
+                    style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--ink); padding: 4px 0;">
                     <span style="white-space: nowrap; min-width: 45px;">10 ms</span>
                     <input type="range" id="chirp-zoom" min="10" max="1000" value="1000" step="1" style="flex: 1;">
                     <span style="white-space: nowrap; min-width: 55px;">1000 ms</span>
                     <span id="chirp-info" style="margin-left: auto; white-space: nowrap; font-weight: bold;">窗口: 1000 ms</span>
                 </div>
-                <div style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: #000000; padding: 4px 0;">
+                <div style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--ink); padding: 4px 0;">
                     <span style="white-space: nowrap; min-width: 45px;">0 ms</span>
                     <input type="range" id="chirp-center" min="0" max="1000" value="500" step="1" style="flex: 1;">
                     <span style="white-space: nowrap; min-width: 55px;">1000 ms</span>
@@ -201,7 +202,7 @@
     </section>
 
     <section data-update="2026-6-25">
-        <h3 class="section-title">review遮盖法求并行滤波器</h3>
+        <h2>review遮盖法求并行滤波器</h2>
         <div class="section_content">
             <p>很久之前我在steepflanger里用过这种方式计算并行的切比雪夫I型滤波器，但现在我看不懂了，反正要重新学，这次就研究的更加透彻一点。</p>
             <hr>
@@ -323,7 +324,7 @@ $$= 2 + \frac{3x - 5}{(x-1)(x-3)}$$
     </section>
 
     <section data-update="2026-6-25">
-        <h3 class="section-title">超采样器</h3>
+        <h2>超采样器</h2>
         <div class="section_content">
             <p>多相滤波器上采样下采样效率高高，支持任意整数倍。音频开发里有什么用到上下采样了呢，失真，那失真是用多相滤波器做么？</p>
             <p>用到了，但不完全是。</p>
@@ -356,7 +357,7 @@ $$= 2 + \frac{3x - 5}{(x-1)(x-3)}$$
     </section>
 
     <section data-update="2026-6-25">
-        <h3 class="section-title">FFT的时域混叠</h3>
+        <h2>FFT的时域混叠</h2>
         <div class="section_content">
             <p>看这个</p>
             <p><a
@@ -366,18 +367,17 @@ $$= 2 + \frac{3x - 5}{(x-1)(x-3)}$$
     </section>
 
     <section>
-        <h3 class="section-title">多相下采样滤波器分析组</h3>
+        <h2>多相下采样滤波器分析组</h2>
         <div class="section_content">
             <p>正在学习重建</p>
         </div>
     </section>
 
     <section data-update="2026-6-25">
-        <h3 class="section-title">多相FIR滤波器</h3>
+        <h2>多相FIR滤波器</h2>
         <div class="section_content">
             <a target="_blank"
                 href="https://github.com/ManasWolrd/qwqdsp/blob/main/tests/resample/resample.cpp">https://github.com/ManasWolrd/qwqdsp/blob/main/tests/resample/resample.cpp</a>
-            <hr>
         </div>
         <div class="section_content">
             <b>下采样</b>
@@ -390,7 +390,6 @@ $$= 2 + \frac{3x - 5}{(x-1)(x-3)}$$
             <p>有意思的是，实际实现的时候你会发现x_vec的时间顺序是 (-R,0]</p>
             <p>这个时候x[0]反而对应的是最后一个子滤波器分支</p>
             <p>所以实现的时候要么反转输入x_vec，要么反转子滤波器顺序</p>
-            <hr>
         </div>
         <div class="section_content">
             <b>上采样</b>
@@ -404,7 +403,7 @@ $$= 2 + \frac{3x - 5}{(x-1)(x-3)}$$
     </section>
 
     <section>
-        <h3 class="section-title">定点滤波器</h3>
+        <h2>定点滤波器</h2>
         <div class="section_content">
             <a href="./q15_biquad.h">q15_biquad.h</a>
             <a href="./q15_biquad.c">q15_biquad.c</a><br>
@@ -414,7 +413,7 @@ $$= 2 + \frac{3x - 5}{(x-1)(x-3)}$$
     </section>
 
     <section>
-        <h3 class="section-title">梯形积分SVF</h3>
+        <h2>梯形积分SVF</h2>
         <div class="section_content">
             <a href="https://cytomic.com/files/dsp/SkfLinearTrapOptimised2.pdf">reference</a><br>
             <a href="./svf.hpp">svf.c</a>
@@ -422,7 +421,7 @@ $$= 2 + \frac{3x - 5}{(x-1)(x-3)}$$
     </section>
 
     <section>
-        <h3 class="section-title">三次插值</h3>
+        <h2>三次插值</h2>
         <div class="section_content">
             <pre>
                 <code>
@@ -437,7 +436,7 @@ float v = a * t * t * t + b * t * t + c * t + d;
     </section>
 
     <section>
-        <h3 class="section-title">极好的正交振荡器</h3>
+        <h2>极好的正交振荡器</h2>
         <div class="section_content">
             <p>set</p>
             <pre>
@@ -459,7 +458,7 @@ quadOscU_ = w - k1_ * quadOscV_;
     </section>
 
     <section>
-        <h3 class="section-title">CombAllpass</h3>
+        <h2>CombAllpass</h2>
         <div class="section_content">
             <button class="hideable-btn" id="comballpass"></button>
             <div class="invisable" id="comballpass-div">
@@ -533,7 +532,7 @@ void CombAllpass::SetAlpha(float a) {
     </section>
 
     <section>
-        <h3 class="section-title">Lattice Feedback</h3>
+        <h2>Lattice Feedback</h2>
         <div class="section_content">
             <p>基本是nested的全通滤波器而非级联全通滤波器</p>
             <a href="./lattice.ens">reaktor file</a>
@@ -542,7 +541,7 @@ void CombAllpass::SetAlpha(float a) {
     </section>
 
     <section>
-        <h3 class="section-title">归一化带通滤波器的峰值</h3>
+        <h2>归一化带通滤波器的峰值</h2>
         <div class="section_content">
             <a href="https://forum.juce.com/t/bandpass-filter-with-boosting-resonance/41917/4">引用</a>
             <p>加上 1/Q 的增益即可</p>
@@ -550,9 +549,7 @@ void CombAllpass::SetAlpha(float a) {
     </section>
 
     </main>
-    </div>
 
-    <script src="../../assets/js/main.js"></script>
     <script>
         // 1. 找到页面上所有 class 包含 "md-pre" 的 pre 标签
         const preElements = document.querySelectorAll('pre.md-pre');

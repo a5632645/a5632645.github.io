@@ -1,42 +1,96 @@
 <!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>qwq/a5632645/mana website</title>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>mana / 技术日志</title>
+    <link rel="stylesheet" href="./assets/css/base.css">
+    <link rel="stylesheet" href="./assets/css/home.css">
+    <script>
+        // Preserve old bookmarks to the category grids.
+        if (["#groups-container", "#dsp-grid", "#mcu-grid", "#others-grid", "#goodthings-grid"].includes(location.hash)) {
+            location.replace("./catalog.html" + location.search + location.hash);
+        }
+    </script>
+</head>
+<body>
+    <header class="intro">
+        <h1>mana</h1>
+        <nav aria-label="站点导航">
+            <a href="./catalog.html">文章目录</a>
+            <a href="./archive.html">归档</a>
+            <a href="./about.html">关于</a>
+        </nav>
+        <p>做音频，也写嵌入式。这里记一些实验和想法。</p>
+    </header>
 
-        <link rel="stylesheet" href="./assets/css/main.css" />
-    </head>
-    <body>
-        <div>
-        <h1>qwq/a5632645/mana website</h1>
-        <p>makeing projects with Audio</p>
-        </div>
-        <button
-            onclick="
-                window.location.href = 'https://www.youtube.com/@mana-56113'
-            "
-        >
-            youtube
-        </button>
-        <button
-            onclick="
-                window.location.href = 'https://space.bilibili.com/280060985'
-            "
-        >
-            bilibili
-        </button>
+    <main>
+        <!-- 新记录放在最前面。详情链接可直接写在正文里，图片和 footer 都可以省略。 -->
+        <article id="two-point-average">
+            <header>
+                <h2>两个采样点取平均，能滤掉什么？</h2>
+                <time datetime="2026-12-29">2026/12/29</time>
+            </header>
+            <p>把当前采样和上一个采样各取一半，就得到了一个简单的低通滤波器。它的增益随频率 <math><mi>f</mi></math> 变化，采样率记作 <math><msub><mi>f</mi><mi>s</mi></msub></math>。</p>
+            <math display="block" aria-label="增益等于 π 乘以频率除以采样率的余弦的绝对值">
+                <mi>G</mi><mo>(</mo><mi>f</mi><mo>)</mo><mo>=</mo>
+                <mo>|</mo><mi>cos</mi><mo>(</mo>
+                <mfrac><mrow><mi>π</mi><mi>f</mi></mrow><msub><mi>f</mi><mi>s</mi></msub></mfrac>
+                <mo>)</mo><mo>|</mo>
+            </math>
+            <figure>
+                <svg viewBox="0 0 480 154" role="img" aria-label="增益从 0 kHz 的 1 降至 12 kHz 的 0.707，在 24 kHz 降至零">
+                    <path stroke="var(--rule)" fill="none" d="M36 12H446 M36 68H446 M36 124H446 M36 12V124 M241 12V124 M446 12V124"/>
+                    <path stroke="var(--accent)" stroke-width="2.5" fill="none" d="M36 12 C104.33 12 172.67 24.07 241 44.8 S377.67 94.68 446 124"/>
+                    <circle cx="241" cy="44.8" r="5" fill="var(--highlight)" stroke="var(--paper)" stroke-width="1.5"/>
+                    <g fill="var(--muted)" font-size="14" text-anchor="middle">
+                        <text x="16" y="17">1</text><text x="16" y="73">0.5</text><text x="16" y="129">0</text>
+                        <text x="36" y="146">0</text><text x="241" y="146">12</text><text x="446" y="146">24 kHz</text>
+                        <text fill="var(--accent)" font-weight="600" x="284" y="36">−3 dB</text>
+                    </g>
+                </svg>
+                <figcaption>采样率为 48 kHz 时，两点平均滤波器的幅频响应（线性增益）</figcaption>
+            </figure>
+            <p>用两组输入就能验证曲线的两个端点：</p>
+            <ul>
+                <li>连续输入 1，进入稳态后输出仍是 1。</li>
+                <li>交替输入 1 和 −1，相邻两点正好抵消。</li>
+            </ul>
+            <p>每个声道只需要一个变量 <code>prev</code>，初始值设为零。</p>
+            <pre tabindex="0"><code>float y = 0.5f * (x + prev);
+prev = x;</code></pre>
+            <blockquote>
+                <p>要保存的是上一次的输入。如果写成 <code>prev = y</code>，输出就会反馈到下一次计算，滤波器的频响也会跟着变。</p>
+            </blockquote>
+            <footer><span>#DSP　#FIR</span></footer>
+        </article>
 
-        <div id="groups-container"></div>
+        <article id="biquad-response">
+            <header>
+                <h2>画 Biquad 频响时，哪些量可以只算一次？</h2>
+                <time datetime="2026-12-29">2026/12/29</time>
+            </header>
+            <p>拖动 EQ 的一个旋钮，整条曲线都得重画。但横轴上每个像素对应的频率没变，能不能把这部分计算省下来？</p>
+            <a href="./dsp/filters/frequency-response/match_biquad_calc.png">
+                <img src="./dsp/filters/frequency-response/match_biquad_calc.png"
+                     width="1067" height="393" alt="查看大图，Biquad 幅频响应平方的公式及 φ、A、B 各项定义">
+            </a>
+            <p>从<a href="./dsp/filters/frequency-response/index.html">频响公式的推导</a>可以看出，三个 φ 只跟频率有关，横轴固定时可以提前算好。调旋钮时只需更新 A、B 两组系数，再逐点求值。</p>
+            <footer>
+                <span>#DSP　#EQ</span>
+            </footer>
+        </article>
 
-        <div class="win-group">
-            <div class="win-group-title">推荐链接 (Good Things)</div>
-            <div class="section_content">
-                <div class="dsp-card-grid" id="goodthings-grid"></div>
-            </div>
-        </div>
-
-        <script src="assets/js/pages.js"></script>
-        <script src="assets/js/goodthings.js"></script>
-    </body>
+        <article id="gd32-ipa">
+            <header>
+                <h2>让 LVGL 用上 GD32 的 IPA</h2>
+                <time datetime="2026-11-19">2026/11/19</time>
+            </header>
+            <p>翻了一遍寄存器手册，发现 IPA 和 STM32 的 DMA2D 很像。于是我试着<a href="./mcu/gd32-ipa/index.html">改写 LVGL 的 DMA2D 驱动</a>，先把基本绘制接上。旋转和缩放先留着，光是算清楚拷贝区域的边界就够折腾了。</p>
+            <footer>
+                <span>#MCU　#LVGL</span>
+            </footer>
+        </article>
+    </main>
+</body>
 </html>

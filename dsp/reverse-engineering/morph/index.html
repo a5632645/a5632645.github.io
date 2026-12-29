@@ -6,18 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>插件逆向还原: Prosoniq Morph</title>
 
-    <link rel="stylesheet" href="../../../assets/css/main.css">
-    <!-- code -->
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/styles/default.min.css">
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/highlight.min.js"></script>
-    <script>hljs.highlightAll();</script>
-    <!-- math -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../../assets/js/article.js"></script>
 
     <style>
         /* ============ 插件面板（Windows95 风格，与博客一致） ============ */
         .plugin-panel {
-            background-color: #c0c0c0;
+            background-color: var(--control-bg, #c0c0c0);
         }
 
         .pp-title {
@@ -28,7 +22,7 @@
 
         .pp-sub {
             font-size: 12px;
-            color: #666666;
+            color: var(--muted, #666666);
             font-weight: normal;
             margin-left: 8px;
         }
@@ -41,6 +35,8 @@
         }
 
         .pp-col {
+            min-width: 0;
+            max-width: 100%;
             display: flex;
             flex-direction: column;
         }
@@ -52,6 +48,8 @@
 
         .pp-slot {
             width: 260px;
+            max-width: 100%;
+            box-sizing: border-box;
             border: 1px solid #808080;
             box-shadow: inset 1px 1px 0 #000000, inset -1px -1px 0 #ffffff;
             background-color: #252a31;
@@ -84,7 +82,7 @@
         }
 
         .pp-status {
-            color: #666666;
+            color: var(--muted, #666666);
             font-size: 12px;
             margin-top: 12px;
             max-width: 260px;
@@ -96,18 +94,20 @@
             box-shadow: inset 1px 1px 0 #000000, inset -1px -1px 0 #ffffff;
             cursor: crosshair;
             width: 360px;
-            height: 360px;
+            height: auto;
+            box-sizing: border-box;
             touch-action: none;
         }
 
         .pp-xytext {
-            color: #666666;
+            color: var(--muted, #666666);
             margin-top: 8px;
             font-family: Consolas, monospace;
             font-size: 12px;
         }
 
         .pp-controls {
+            flex-wrap: wrap;
             flex-direction: row;
             align-items: flex-end;
             gap: 14px;
@@ -122,20 +122,20 @@
 
         .pp-knob-val {
             font-size: 12px;
-            color: #666666;
+            color: var(--muted, #666666);
             font-family: Consolas, monospace;
         }
 
         .pp-knob-name {
             font-size: 12px;
-            color: #666666;
+            color: var(--muted, #666666);
         }
 
         .pp-vslider {
             writing-mode: vertical-lr;
             direction: rtl;
             height: 170px;
-            accent-color: #000060;
+            accent-color: var(--accent, #000060);
         }
 
         .pp-wide {
@@ -145,14 +145,14 @@
 
         /* Wide 开启/按下状态：与其他普通按钮按下时的样式一致（灰色 inset） */
         .pp-wide.on {
-            background-color: #c0c0c0;
+            background-color: var(--control-bg, #c0c0c0);
             border: 2px inset #808080;
             border-color: #808080 #FFFFFF #FFFFFF #808080;
-            color: #000000;
+            color: var(--ink, #000000);
         }
 
         .pp-note {
-            color: #666666;
+            color: var(--muted, #666666);
             font-size: 12px;
             margin-top: 10px;
             max-width: 720px;
@@ -160,17 +160,11 @@
     </style>
 </head>
 
-<body class="page">
-    <div class="page-header">
-        <button onclick="window.location.href='../../../index.html'">back</button>
-        <b>插件逆向还原: Prosoniq Morph</b>
-    </div>
-    <div class="page-body">
-    <main class="page-content">
-
+<body>
+    <main>
 
     <section>
-        <h3 class="section-title">交互式重现</h3>
+        <h2>交互式重现</h2>
         <div class="section_content">
             <p>
                 这是 Prosoniq Morph（2003，VST2）静态逆向结果的一个浏览器实时重现。加载两个 WAV 文件作为
@@ -233,7 +227,7 @@
     </section>
 
     <section>
-        <h3 class="section-title">逆向背景</h3>
+        <h2>逆向背景</h2>
         <div class="section_content">
             <p>
                 <code>morph.dll</code> 是一个 PE32 VST2 二进制（基址 <code>0x10000000</code>，构建于 2003-10-03），
@@ -287,7 +281,7 @@
     </section>
 
     <section>
-        <h3 class="section-title">参数</h3>
+        <h2>参数</h2>
         <div class="section_content">
             <p>从 <code>0x1001fd10</code> 参数表恢复出的 12 个参数默认值：</p>
             <table>
@@ -315,9 +309,7 @@
     </section>
 
     </main>
-    </div>
 
-    <script src="../../../assets/js/main.js"></script>
     <script>
         (function () {
             'use strict';

@@ -2,9 +2,9 @@
     position: sticky;
     top: 0;
     z-index: 3;
-    background: white;
+    background: var(--paper);
     padding-block: 12px;
-    border-bottom: 1px solid #deddf0;
+    border-bottom: 1px solid var(--rule);
     font-size: 14px;
 }
 
@@ -13,17 +13,32 @@ h1 {
     font: bold clamp(24px, 4vw, 30px)/1.4 Georgia, "Songti SC", STSong, SimSun, serif;
 }
 
-section {
-    margin-top: 36px;
-    scroll-margin-top: calc(var(--page-header-height, 54px) + 10px);
+.page-content {
     overflow-wrap: anywhere;
 }
 
-.section-title {
-    margin-bottom: 16px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid;
-    border-image: linear-gradient(to right, var(--accent), transparent) 1;
+.page-content :is(h2, h3) {
+    scroll-margin-top: calc(var(--page-header-height, 54px) + 10px);
+}
+
+.page-content h2 {
+    margin: 36px 0 18px;
+}
+
+.page-content h3 {
+    position: relative;
+    margin: 32px 0 14px;
+    padding-inline-start: 1em;
+}
+
+.page-content h3::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.5em;
+    width: 0.5em;
+    height: 0.5em;
+    background: currentColor;
 }
 
 .catalog {
@@ -36,8 +51,69 @@ section {
 
 .catalog-list {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px 18px;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.catalog-list .subheading {
+    padding-inline-start: 1em;
+    font-size: 0.94em;
+}
+
+.page-content footer {
+    margin-top: 48px;
+    border-top: 1px solid var(--rule);
+    padding-top: 12px;
+}
+
+.page-content hr {
+    width: 4rem;
+    margin: 28px auto;
+    border: 0;
+    border-top: 1px solid var(--rule);
+}
+
+.page-content table {
+    margin-block: 18px;
+    border: 0;
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+}
+
+.page-content :is(th, td) {
+    text-align: left;
+    padding: 6px 12px;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+.page-content th {
+    color: var(--accent);
+    background: var(--panel);
+}
+
+/* Protocol fields stay intact. Only the final description column wraps. */
+.request-table {
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.request-table th,
+.request-table td:not(:last-child) {
+    white-space: nowrap;
+}
+
+.request-table td:last-child {
+    min-width: 18em;
+    max-width: 26em;
+}
+
+.request-table pre {
+    white-space: pre-wrap;
+    font-size: inherit;
+    padding: 8px;
+    margin-block: 6px;
 }
 
 .catalog-list a.active {
@@ -45,8 +121,16 @@ section {
 }
 
 mjx-container[display="true"] {
+    position: relative;
     overflow-x: auto;
+    overflow-y: hidden;
     padding-block: 6px;
+}
+
+/* Keep MathJax's screen-reader copy inside the visible formula's scroll area. */
+mjx-container > mjx-assistive-mml {
+    max-height: 1px;
+    max-width: 1px;
 }
 
 pre code.hljs {
@@ -66,7 +150,7 @@ pre code.hljs {
 
     .catalog-list {
         flex-direction: column;
-        border-left: 1px solid #deddf0;
+        border-left: 1px solid var(--rule);
         padding-left: 14px;
     }
 }
@@ -86,4 +170,22 @@ pre code.hljs {
     .catalog.open .catalog-label::after { content: " ▾"; }
     .catalog:not(.open) .catalog-list { display: none; }
     .catalog-list { flex-direction: column; }
+}
+
+.centered, .img_desc { text-align: center; }
+.img_desc { font-size: 14px; color: var(--muted); }
+.centered_img { margin-inline: auto; }
+.page-content :is(p, li, figcaption) a { text-decoration: underline; }
+.section_content > :first-child { margin-top: 0; }
+.section_content > :last-child { margin-bottom: 0; }
+.flash-animation { animation: highlight-target 2s ease-out; }
+@keyframes highlight-target {
+    from { background: var(--selected-bg, #fff1ac); }
+    to { background: transparent; }
+}
+
+p.frame {
+    padding: 10px 14px;
+    border-left: 3px solid var(--accent);
+    background: var(--panel);
 }

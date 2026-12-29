@@ -1,28 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TPT滤波器设计总结</title>
 
-    <link rel="stylesheet" href="../../../assets/css/main.css">
-    <!-- code -->
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/styles/default.min.css">
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/highlight.min.js"></script>
-    <script>hljs.highlightAll();</script>
-    <!-- math -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-</head>
-<body class="page">
-    <div class="page-header">
-    <button onclick="window.location.href='../../../index.html'">back</button>
-    </div>
-    <div class="page-body">
-    <main class="page-content">
+    <script src="../../../assets/js/article.js"></script>
 
+</head>
+<body>
+    <main>
 
     <section>
-        <h2 class="section-title">TPT 积分器</h2>
+        <h2>TPT 积分器</h2>
         <div class="section_content">
             <img src="./tpt.png" alt="tpt">
             <pre>
@@ -39,7 +29,7 @@
         </div>
     </section>
     <section>
-        <h2 class="section-title">TPT 1 pole Lowpass</h2>
+        <h2>TPT 1 pole Lowpass</h2>
         <div class="section_content">
             <img src="./1pole.png" alt="image">
             <p>we have</p>
@@ -69,7 +59,7 @@
         </div>
     </section>
     <section>
-        <h2 class="section-title">TPT SVF</h2>
+        <h2>TPT SVF</h2>
         <div class="section_content">
             <img src="svf-analog.png" alt="svf-analog">
             <p>we have</p>
@@ -100,7 +90,7 @@
         </div>
     </section>
     <section>
-        <h2 class="section-title">Ladder 4 pole lowpass</h2>
+        <h2>Ladder 4 pole lowpass</h2>
         <div class="section_content">
             <img src="ladder-4pole.png" alt="ladder-4pole">
             <p>we have</p>
@@ -142,7 +132,7 @@
         </div>
     </section>
     <section>
-        <h2 class="section-title">Ladder 4 pole Highpass</h2>
+        <h2>Ladder 4 pole Highpass</h2>
         <div class="section_content">
             <img src="ladder-4pole-gp.png" alt="ladder-4pole-hp">
             <p>we have</p>
@@ -184,7 +174,7 @@
         </div>
     </section>
     <section>
-        <h2 class="section-title">Transpose 2 pole Sallen-Key</h2>
+        <h2>Transpose 2 pole Sallen-Key</h2>
         <div class="section_content">
             <img src="transpose-sallen-key.png" alt="transpose-sallen-key">
             <p>we have</p>
@@ -221,7 +211,7 @@
         </div>
     </section>
     <section>
-        <h2 class="section-title">4 pole ladder bandpass</h2>
+        <h2>4 pole ladder bandpass</h2>
         <div class="section_content">
             <img src="ladder-4pole-bp.png" alt="ladder-4pole-bp">
             <p>让我们使用SVF来实现</p>
@@ -268,7 +258,7 @@
         </div>
     </section>
     <section>
-        <h2 class="section-title">8 pole ladder lowpass</h2>
+        <h2>8 pole ladder lowpass</h2>
         <div class="section_content">
             <img src="ladder-8pole-lp.png" alt="ladder-8pole-lp">
             <p>we have</p>
@@ -328,7 +318,7 @@
         </div>
     </section>
     <section>
-        <h2 class="section-title">OTA 1 pole</h2>
+        <h2>OTA 1 pole</h2>
         <div class="section_content">
             <img src="ota-1pole.png" alt="ota-1pole">
             <p>为了简便使用以下非线性函数</p>
@@ -375,7 +365,7 @@
         </div>
     </section>
     <section>
-        <h2 class="section-title">为TPT SVF添加零点</h2>
+        <h2>为TPT SVF添加零点</h2>
         <div class="section_content">
             <img src="	https://www.dataforth.com/media/g/active-analog-elliptic-filter/figure-1-state-variable-filters.png" alt="active-analog-elliptic-filter">
             <p>为了像上面的图片那样使用SVF来制作椭圆滤波器，需要添加在虚轴上的零点，零点会变成什么样子呢？</p>
@@ -463,11 +453,11 @@ private:
         </div>
     </section>
     <section>
-        <h2 class="section-title">转置TPT SVF</h2>
+        <h2>转置TPT SVF</h2>
         <div class="section_content">
             <p>all right.上面的零点SVF面对低通高通还是简单的，但是碰到带通带阻马上就会爆炸。</p>
             <p>在我的椭圆带通滤波器中，系数出现了极大极小的问题，带来了极大的量化噪声和调节时的click.</p>
-            <pre style="background-color: #eee;">
+            <pre>
                 f1.lpmix: 21690.9 f1.hpmix: 0.0275746
                 f2.lpmix: 3.50542e-08 f2.hpmix: 0.0275746
                 f1.lpmix: 258.854 f1.hpmix: 0.109969
@@ -516,8 +506,6 @@ collect(solutions[y], [lp, hp, s1, s2, bp])
         }, 1000);
     </script>
     </main>
-    </div>
 
-    <script src="../../../assets/js/main.js"></script>
 </body>
 </html>

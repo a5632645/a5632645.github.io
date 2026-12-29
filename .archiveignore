@@ -1,6 +1,8 @@
 # Paths relative to the site root. A trailing slash excludes a directory.
 /index.html
 /home.html
+/about.html
+/catalog.html
 /archive.html
 tools/
 temp/

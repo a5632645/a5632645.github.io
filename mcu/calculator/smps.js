@@ -390,14 +390,12 @@
                 : `<tr><th>参数</th><th>数值</th></tr>`;
             const rowsHtml = c.rows.map(r => rowHtml(c, r, withMargin)).join("");
             s.innerHTML = `
-                <h3 class="section-title">${c.title}</h3>
+                <h2>${c.title}</h2>
                 <div class="section_content">
                     <p>${c.desc}</p>
                     <p>${c.formula}</p>
                     <p class="centered">${c.note}</p>
-                    <hr>
                     ${inputsHtml}
-                    <hr>
                     <table>${header}${rowsHtml}</table>
                 </div>`;
             return s;

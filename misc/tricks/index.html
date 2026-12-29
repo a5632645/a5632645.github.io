@@ -1,23 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>windows & vscode</title>
 
-    <link rel="stylesheet" href="../../assets/css/main.css">
+    <script src="../../assets/js/article.js"></script>
 </head>
-<body class="page">
-    <div class="page-header">
-        <button onclick="window.location.href='../../index.html'">back</button>
-        <b>windows & vscode</b>
-    </div>
-    <div class="page-body">
-    <main class="page-content">
-
+<body>
+    <main>
 
     <section>
-        <h3 class="section-title">github copilot终端运行指令莫名其妙被判断为超时</h3>
+        <h2>github copilot终端运行指令莫名其妙被判断为超时</h2>
         <div class="section_content">
             <p>shell集成失败，检查你的shell集成</p>
             <a href="https://vscode.js.cn/docs/terminal/shell-integration">shell intergration</a>
@@ -27,7 +21,6 @@ if ((Get-ExecutionPolicy -Scope LocalMachine) -eq 'Undefined' -and (Get-Executio
     Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 }
             </pre>
-            <hr>
 
             <b>并没有好！</b>
             <p>实际是因为该shell含有命令行参数，来自deepseek v4 flash修复结论</p>
@@ -39,7 +32,6 @@ if ((Get-ExecutionPolicy -Scope LocalMachine) -eq 'Undefined' -and (Get-Executio
                 <p>单个 -NoLogo（隐含参数）</p>
                 <p>-l / -login（登录参数）</p>
             </div>
-            <hr>
             
             <p>或者增加轮询时间，这个会导致命令运行完成后还需要等一会才能检测到</p>
             <p class="frame">"chat.tools.terminal.idlePollInterval": 5000,</p>
@@ -47,14 +39,14 @@ if ((Get-ExecutionPolicy -Scope LocalMachine) -eq 'Undefined' -and (Get-Executio
     </section>
 
     <section>
-        <h3 class="section-title">通过msstyle修改你的任务管理器颜色</h3>
+        <h2>通过msstyle修改你的任务管理器颜色</h2>
         <div class="section_content">
             <img src="task_mgr_color.png" alt="task_mgr_color">
         </div>
     </section>
 
     <section>
-        <h3 class="section-title">vscode cmake msvc输出乱码</h3>
+        <h2>vscode cmake msvc输出乱码</h2>
         <div class="section_content">
             <p>vscode终端是uft8，而cmake默认是gbk</p>
             <p><b>解决方案</b> 将输出编码由auto改为utf-8</p>
@@ -63,7 +55,7 @@ if ((Get-ExecutionPolicy -Scope LocalMachine) -eq 'Undefined' -and (Get-Executio
     </section>
 
     <section>
-        <h3 class="section-title">vscode 背景图片</h3>
+        <h2>vscode 背景图片</h2>
         <div class="section_content">
             <a target="_blank" href="https://github.com/subframe7536/vscode-custom-ui-style">下载扩展</a>
             <img src="vscode_bg.png" alt="img" />
@@ -71,8 +63,6 @@ if ((Get-ExecutionPolicy -Scope LocalMachine) -eq 'Undefined' -and (Get-Executio
     </section>
 
     </main>
-    </div>
 
-    <script src="../../assets/js/main.js"></script>
 </body>
 </html>

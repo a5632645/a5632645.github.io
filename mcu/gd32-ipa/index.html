@@ -1,42 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GD32 IPA</title>
 
-    <link rel="stylesheet" href="../../assets/css/main.css">
-    <!-- code -->
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/styles/default.min.css">
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/highlight.min.js"></script>
-    <script>hljs.highlightAll();</script>
-    <!-- math -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-</head>
-<body class="page">
-    <div class="page-header">
-        <button onclick="window.location.href='../../index.html'">back</button>
-        <b>gd32h757zmt6 IPA调教</b>
-    </div>
-    <div class="page-body">
-    <main class="page-content">
+    <script src="../../assets/js/article.js"></script>
 
+</head>
+<body>
+    <main>
 
     <section>
-        <h3 class="section-title">为什么要这样做</h3>
+        <h2>为什么要这样做</h2>
         <div class="section_content">
             <p>GD32有一个和STM32的DMA2d相对的外设叫IPA，他有更多的功能，比如<b>缩放</b>，<b>旋转</b>，但是LVGL没有内嵌的支持。</p>
             <p>IPA非常难用，它的参数都很抽象，而且需要CPU来计算一些边界条件来阻止IPA访问到你不想要的内存区域。</p>
             <p><b>不是，哥们，为什么不能设计成更简单的方式啊。就像下面的那样，从某个SRC图形复制一个区域到LTDC缓冲区的某个特定位置。</b></p>
         </div>
-        <hr>
-        <h3 class="section-title">TODO</h3>
+        <h2>TODO</h2>
         <div class="section_content">
             <p>缩放和旋转功能</p>
         </div>
     </section>
     <section>
-        <h3 class="section-title">LVGL</h3>
+        <h2>LVGL</h2>
         <div class="section_content">
             <p>虽然LVGL没有直接对IPA的支持，但我们可以魔改DMA2D的代码，让它支持IPA。</p>
             <p>IPA和DMA2D的寄存器非常相似，只不过命名不同，以及一些新增加的功能。我没有玩那些旋转缩放的功能没有写上去。</p>
@@ -95,7 +83,7 @@ void lv_draw_dma2d_configure_and_start_transfer(const lv_draw_dma2d_configuratio
         </div>
     </section>
     <section>
-        <h3 class="section-title">我想要的功能</h3>
+        <h2>我想要的功能</h2>
         <div class="section_content">
             <p>如下图所示，绿色是原始图像大小，蓝色是要从图像上复制的区域，白色是LTDC缓冲区。</p>
             <p>就这个小示例，如果没有特判裁剪区域填写IPA参数，那么IPA要么访问超出原始图像的内存，要么访问超出LTDC缓冲区的内存，前者造成错误的内容，后者在双缓冲的情况下会意外的写到备份缓冲区。</p>
@@ -229,7 +217,7 @@ void lv_draw_dma2d_configure_and_start_transfer(const lv_draw_dma2d_configuratio
         </div>
     </section>
     <section>
-        <h3 class="section-title">我的解决方案</h3>
+        <h2>我的解决方案</h2>
         <div class="section_content">
             <p>根据上面的canvs示例，我编写了一些辅助填写IPA参数的函数，返回false则是不需要调用IPA绘制。</p>
             <pre>
@@ -403,7 +391,6 @@ static void IPA_CopyImage(uint32_t x, uint32_t y, uint32_t w, uint32_t h, const 
     };
     if (!IpaBound_Eval(&b)) return;
 
-
     // 目标起始地址
     IPA_DMADDR = (uint32_t)(Lcd_Double_GetDrawGram() + b.ltdc_x_offset + b.ltdc_y_offset * b.in_ltdc_w);
     IPA_FMADDR = (uint32_t)image;
@@ -433,8 +420,6 @@ static void IPA_CopyImage(uint32_t x, uint32_t y, uint32_t w, uint32_t h, const 
         </div>
     </section>
     </main>
-    </div>
 
-    <script src="../../assets/js/main.js"></script>
 </body>
 </html>

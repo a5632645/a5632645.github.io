@@ -6,13 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RTPGHI 相位积分可视化</title>
 
-    <link rel="stylesheet" href="../../../assets/css/main.css">
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../../assets/js/article.js"></script>
 
     <style>
         /* ---- Win95 controls (same family as the PGHI page) ---- */
         .win-panel {
-            background-color: #c0c0c0;
+            background-color: var(--control-bg, #c0c0c0);
             border: 1px solid #808080;
             box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #404040;
             padding: 8px 10px;
@@ -22,7 +21,7 @@
         .win-title {
             font-size: 13px;
             font-weight: bold;
-            color: #000060;
+            color: var(--accent, #000060);
             margin-bottom: 8px;
             font-family: Consolas, monospace;
             letter-spacing: .5px;
@@ -40,7 +39,7 @@
 
         .win-label {
             font-size: 12px;
-            color: #1a1a1a;
+            color: var(--ink, #1a1a1a);
             display: inline-flex;
             align-items: center;
             gap: 4px;
@@ -52,12 +51,12 @@
             padding: 1px 4px;
         }
 
-        .win-range { width: 150px; accent-color: #000060; }
+        .win-range { width: 150px; accent-color: var(--accent, #000060); }
 
         .win-val {
             font-family: Consolas, monospace;
             font-size: 12px;
-            color: #1a1a1a;
+            color: var(--ink, #1a1a1a);
             min-width: 52px;
         }
 
@@ -109,13 +108,13 @@
 
         .flow-step {
             flex: 1 1 150px;
-            background: #c0c0c0;
+            background: var(--control-bg, #c0c0c0);
             border: 2px outset #ffffff;
             border-color: #ffffff #808080 #808080 #ffffff;
             padding: 5px 7px;
             font-family: Consolas, monospace;
             font-size: 12px;
-            color: #333;
+            color: var(--ink, #333);
             cursor: pointer;
             user-select: none;
         }
@@ -135,13 +134,13 @@
         .flow-step.on {
             border-style: inset;
             border-color: #808080 #ffffff #ffffff #808080;
-            background: #dbe6f6;
-            color: #000060;
+            background: var(--selected-bg, #dbe6f6);
+            color: var(--accent, #000060);
             font-weight: bold;
         }
 
         .flow-step.on .num { background: #000080; }
-        .flow-step.done { background: #dff0df; }
+        .flow-step.done { background: var(--control-bg, #dff0df); }
         .flow-step.done .num { background: #2f7a4b; }
 
         .caption {
@@ -149,10 +148,10 @@
             margin: 6px 0 0;
             font-size: 12px;
             line-height: 1.65;
-            color: #1a1a1a;
+            color: var(--ink, #1a1a1a);
         }
 
-        .caption b { color: #000060; }
+        .caption b { color: var(--accent, #000060); }
 
         /* ---- visualization panels ---- */
         .viz-panel {
@@ -194,7 +193,7 @@
             align-items: center;
             gap: 6px 14px;
             padding: 6px 8px;
-            background: #c0c0c0;
+            background: var(--control-bg, #c0c0c0);
         }
 
         .viz-tools label {
@@ -212,7 +211,7 @@
             flex: 1 1 320px;
         }
 
-        .reveal-row input[type="range"] { flex: 1; accent-color: #000060; }
+        .reveal-row input[type="range"] { flex: 1; accent-color: var(--accent, #000060); }
 
         .legend-row {
             display: flex;
@@ -283,7 +282,7 @@
         }
 
         .stat-card {
-            background: #eeeeee;
+            background: var(--panel, #eeeeee);
             border: 1px solid #808080;
             box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #404040;
             padding: 6px 8px;
@@ -293,14 +292,14 @@
 
         .stat-card span {
             display: block;
-            color: #555;
+            color: var(--muted, #555);
             font-family: Consolas, monospace;
         }
 
         .stat-card b {
             font-family: Consolas, monospace;
             font-size: 13px;
-            color: #000060;
+            color: var(--accent, #000060);
         }
 
         .table-scroll {
@@ -318,7 +317,6 @@
         .metric-table td {
             padding: 4px 6px;
             text-align: right;
-            border: 1px solid #999;
             white-space: nowrap;
         }
 
@@ -328,32 +326,32 @@
         .metric-table td:nth-child(2) { text-align: left; }
 
         .metric-table tr.selected td {
-            background: #fff4c8;
+            background: var(--selected-bg, #fff4c8);
             font-weight: bold;
         }
 
         .metric-table tr.selected td:first-child::before {
             content: "▶ ";
-            color: #000080;
+            color: var(--accent, #000080);
         }
 
         .metric-note {
             font-size: 12px;
-            color: #333;
+            color: var(--ink, #333);
             line-height: 1.7;
             margin: 8px 0 0;
         }
 
-        .metric-note code { background: #e4e4e4; padding: 0 3px; }
+        .metric-note code { background: var(--panel, #e4e4e4); padding: 0 3px; }
 
         .algo-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
             gap: 10px;
         }
 
         .algo-card {
-            background: #eeeeee;
+            background: var(--panel, #eeeeee);
             border: 1px solid #808080;
             box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #404040;
             padding: 8px 10px;
@@ -364,12 +362,12 @@
         .algo-card h4 {
             margin: 0 0 6px;
             font-size: 12px;
-            color: #000060;
+            color: var(--accent, #000060);
             font-family: Consolas, monospace;
         }
 
         .formula-block {
-            background: #f6f6f6;
+            background: var(--panel, #f6f6f6);
             border: 1px solid #aaa;
             padding: 6px 8px;
             margin: 6px 0;
@@ -382,7 +380,7 @@
         .reference-list { line-height: 1.9; font-size: 12px; }
 
         .small-note {
-            color: #555;
+            color: var(--muted, #555);
             font-size: 11px;
             line-height: 1.6;
         }
@@ -397,17 +395,12 @@
     </style>
 </head>
 
-<body class="page">
-    <div class="page-header">
-        <button onclick="window.location.href='../../../index.html'">back</button>
-        <b>RTPGHI · 双向相位积分可视化</b>
-    </div>
-    <div class="page-body">
-        <main class="page-content">
+<body>
+    <main>
 
             <!-- ============================================================ -->
             <section>
-                <h3 class="section-title">交互演示</h3>
+                <h2>交互演示</h2>
                 <div class="section_content">
                     <p>
                         这是 <code>qwqdsp/labs/rtpghi</code> 中离线 RTPGHI 实验的浏览器端演示。
@@ -507,7 +500,7 @@
 
             <!-- ============================================================ -->
             <section>
-                <h3 class="section-title">波形与起音</h3>
+                <h2>波形与起音</h2>
                 <div class="section_content">
                     <div class="viz-panel">
                         <div class="viz-head">
@@ -531,7 +524,7 @@
 
             <!-- ============================================================ -->
             <section>
-                <h3 class="section-title">时频谱与相位积分</h3>
+                <h2>时频谱与相位积分</h2>
                 <div class="section_content">
                     <div class="viz-panel">
                         <div class="viz-head">
@@ -564,7 +557,7 @@
 
             <!-- ============================================================ -->
             <section>
-                <h3 class="section-title">时频格细节</h3>
+                <h2>时频格细节</h2>
                 <div class="section_content">
                     <div class="viz-panel">
                         <div class="viz-head">
@@ -574,7 +567,7 @@
                         <canvas class="viz" id="zoomCanvas"></canvas>
                         <div class="readout" id="zoomReadout">移动鼠标查看格子…</div>
                     </div>
-                    <div class="legend-row" style="border-top:none;background:#c0c0c0;color:#333;">
+                    <div class="legend-row" style="border-top:none;background:var(--control-bg, #c0c0c0);color:var(--ink, #333);">
                         <span class="legend-item"><span class="swatch" style="background:#54c8ff"></span>时间边 &gt; 0（向下）</span>
                         <span class="legend-item"><span class="swatch" style="background:#ff9a55"></span>时间边 &lt; 0（向上）</span>
                         <span class="legend-item"><span class="swatch" style="background:#9fe36b"></span>频率边 &gt; 0（向右）</span>
@@ -596,7 +589,7 @@
 
             <!-- ============================================================ -->
             <section>
-                <h3 class="section-title">指标对比</h3>
+                <h2>指标对比</h2>
                 <div class="section_content">
                     <div class="table-scroll">
                         <table class="metric-table">
@@ -633,7 +626,7 @@
 
             <!-- ============================================================ -->
             <section>
-                <h3 class="section-title">算法流程</h3>
+                <h2>算法流程</h2>
                 <div class="section_content">
                     <p>
                         记分析 hop \(H_a\)、合成 hop \(H_s\)、拉伸率 \(\alpha=H_s/H_a\)，FFT 长度为 \(M\)。
@@ -708,7 +701,7 @@
 
             <!-- ============================================================ -->
             <section>
-                <h3 class="section-title">参考</h3>
+                <h2>参考</h2>
                 <div class="section_content">
                     <ul class="reference-list">
                         <li>
@@ -731,11 +724,9 @@
             </section>
 
         </main>
-    </div>
 
     <script src="rtpghi_core.js"></script>
     <script src="rtpghi_demo.js"></script>
-    <script src="../../../assets/js/main.js"></script>
 </body>
 
 </html>

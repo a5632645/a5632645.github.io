@@ -1,32 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>滤波器设计学习</title>
-    <link rel="stylesheet" href="../../../assets/css/main.css">
-    <!-- code -->
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/styles/default.min.css">
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/highlight.min.js"></script>
-    <script>hljs.highlightAll();</script>
-    <!-- math -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../../assets/js/article.js"></script>
+
 </head>
 
-<body class="page">
-    <div class="page-header">
-        <button onclick="window.location.href='../../../index.html'">back</button>
-        <b>滤波器设计</b>
-    </div>
-    <div class="page-body">
-    <main class="page-content">
-
-
-
+<body>
+    <main>
 
     <section>
-        <h3 class="section-title">双二阶滤波器(Biquad)</h3>
+        <h2>双二阶滤波器(Biquad)</h2>
         <div class="section_content">
             <p>高阶的直接传递函数型设计的滤波器很容易受到精度影响，这会导致极点和零点漂移，甚至跑到单位圆外面导致不稳定，以及超高的量化噪声。</p>
             <p>级联形式的双二阶滤波器受到的影响较低，然而在极低频下也会受到精度影响出现上述情况，这不影响它仍然是最流行的滤波器。</p>
@@ -73,7 +60,7 @@ struct ZPK {
     </section>
 
     <section>
-        <h3 class="section-title">原型巴特沃斯</h3>
+        <h2>原型巴特沃斯</h2>
         <div class="section_content">
             <a
                 href="https://www.analog.com/media/en/training-seminars/design-handbooks/Basic-Linear-Design/Chapter8.pdf">Analog
@@ -114,7 +101,7 @@ std::vector&ltZPK> Butterworth(int num_filter) {
     </section>
 
     <section>
-        <h3 class="section-title">双线性映射</h3>
+        <h2>双线性映射</h2>
         <div class="section_content">
             <a href="https://en.wikipedia.org/wiki/Bilinear_transform">wikipedia</a><br>
             <p>好吧，我们先暂时跳过其他滤波器和连续滤波器映射，先来验证我们的代码。</p>
@@ -175,7 +162,6 @@ std::vector&ltZPK> Bilinear(const std::vector&ltZPK>& analog, double fs) {
             <p class="centered">双线性变换之后的零极点</p>
             <img src="bode-bilinear-butter.png" alt="bode-bilinear-butter">
             <p class="centered">数字滤波器的振幅响应</p>
-            <hr>
             <h3>离散ZPK到biquad</h3>
             <p>好的，我们已经完成了离散化这一步并得到了离散的ZPK，接下来需要将ZPK转换为biquad</p>
                 <p>
@@ -233,7 +219,7 @@ std::vector&ltBiquad> TfToBiquad(const std::vector&ltZPK>& digital) {
     </section>
 
     <section>
-        <h3 class="section-title">切比雪夫I型</h3>
+        <h2>切比雪夫I型</h2>
         <div class="section_content">
             <p>切比雪夫I型也是纯极点滤波器，它的极点分布类似于一个沿实数轴压缩的椭圆（相对于巴特沃斯来说）。</p>
             <img src="cheb1-poles.png" alt="cheb1-poles">
@@ -278,7 +264,7 @@ std::vector&ltZPK> Chebyshev1(int num_filter, double ripple) {
     </section>
 
     <section>
-        <h3 class="section-title">切比雪夫II型</h3>
+        <h2>切比雪夫II型</h2>
         <div class="section_content">
             <a href="https://en.wikipedia.org/wiki/Chebyshev_filter#Type_II_Chebyshev_filters_(inverse_Chebyshev_filters)">wikipedia</a><br>
             <p>切比雪夫II型存在零点，如下图所示给出了零点极点的计算方式</p>
@@ -323,10 +309,10 @@ std::vector&ltZPK> Chebyshev2(int num_filter, double ripple) {
         </div>
     </section>
 
-    <h3 class="section-title">连续滤波器映射</h3>
+    <h2>连续滤波器映射</h2>
 
     <section>
-        <h3 class="section-title">原型到低通</h3>
+        <h2>原型到低通</h2>
         <div class="section_content">
             <p>为了将原型低通滤波器映射到低通滤波器，我们只需要拉伸频率轴即可。</p>
             <p>\[s\xleftarrow[]{}\frac{s}{w_{c}}\]</p>
@@ -377,7 +363,7 @@ std::vector&ltZPK> ProtyleToLowpass(const std::vector<ZPK>& analog, double cutof
     </section>
 
     <section>
-        <h3 class="section-title">原型到高通</h3>
+        <h2>原型到高通</h2>
         <div class="section_content">
             <p>\[s\xleftarrow[]{}\frac{w_{c}}{s}\]</p>
             <p>
@@ -435,7 +421,7 @@ std::vector&ltZPK> ProtyleToLowpass(const std::vector<ZPK>& analog, double cutof
     </section>
 
     <section>
-        <h3 class="section-title">原型到带通</h3>
+        <h2>原型到带通</h2>
         <div class="section_content">
             <p>带通滤波器有两个参数，它们有着许多的组合，在这里我使用截止频率wc和Q作为参数。</p>
             <p>\[Q=\frac{w_c}{bw} \xrightarrow[]{} bw=\frac{w_c}{Q} \]</p>
@@ -538,7 +524,7 @@ std::vector&ltZPK> ProtyleToLowpass(const std::vector<ZPK>& analog, double cutof
     </section>
 
     <section>
-        <h3 class="section-title">原型到带阻</h3>
+        <h2>原型到带阻</h2>
         <div class="section_content">
             <p>和带通类似，首先我们映射一个高通滤波器</p>
             <p>\[s\xleftarrow[]{}\frac{bw}{s}\]</p>
@@ -609,7 +595,7 @@ std::vector&ltZPK> ProtyleToLowpass(const std::vector<ZPK>& analog, double cutof
     </section>
 
     <section>
-        <h3 class="section-title">思考</h3>
+        <h2>思考</h2>
         <div class="section_content">
             <p>这些设计方法都是先通过原型设计再连续转换再离散化的，是不是有点太复杂了呢？</p>
             <p>有没有更简单的方法，比如直接生成w和Q，这样我可以无缝使用现有的数字滤波器代码?</p>
@@ -617,7 +603,7 @@ std::vector&ltZPK> ProtyleToLowpass(const std::vector<ZPK>& analog, double cutof
     </section>
 
     <section>
-        <h3 class="section-title">直接生成W和Q</h3>
+        <h2>直接生成W和Q</h2>
         <div class="section_content">
             <p>为啥我们要用Q表示，不直接用极点零点呢。</p>
             <p>我发现大部分已有的滤波器设计算法都是用Q表示而不是直接用零点和极点，比如。RBJ使用的有Q和Slope，SVF因为物理电路的原因不得不使用Q或者阻尼系数来表示。</p>
@@ -639,7 +625,7 @@ std::vector&ltZPK> ProtyleToLowpass(const std::vector<ZPK>& analog, double cutof
     </section>
 
     <section>
-        <h3 class="section-title">巴特沃斯</h3>
+        <h2>巴特沃斯</h2>
         <div class="section_content">
             <p>根据先前的内容</p>
             <img src="butter-poles.png" alt="butter-poles">
@@ -682,7 +668,7 @@ std::vector<WQ> Butterworth(int num_filter) {
     </section>
 
     <section>
-        <h3 class="section-title">带通滤波器</h3>
+        <h2>带通滤波器</h2>
         <div class="section_content">
              <p>给定一个数字截止频率wd=1的数字低通滤波器，如何将其变成位于w1~w2的带通滤波器呢？</p>
              <p>好吧，我们可能有两种方法解决这个问题。</p>
@@ -702,9 +688,7 @@ std::vector<WQ> Butterworth(int num_filter) {
     </section>
 
     </main>
-    </div>
 
-    <script src="../../../assets/js/main.js"></script>
 </body>
 
 </html>

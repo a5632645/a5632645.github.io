@@ -27,7 +27,8 @@ for (let i = 0; i < flash_links.length; i++) {
     });
 }
 
-const sectionTitles = document.querySelectorAll('.section-title');
+const articleMode = document.body.hasAttribute('data-catalog');
+const sectionTitles = document.querySelectorAll(articleMode ? 'h2, h3' : '.section-title');
 const pageHeader = document.querySelector('.page-header');
 
 // Expose the measured header height to CSS so the catalog and
@@ -49,8 +50,8 @@ window.addEventListener('load', updateHeaderHeight);
 if (sectionTitles.length > 0) {
     document.body.classList.add('has-catalog');
 
-    const pageBody = document.querySelector('.page-body') || document.body;
-    pageBody.insertAdjacentHTML('afterbegin', `
+    const pageBody = articleMode ? document.querySelector('h1') : document.querySelector('.page-body') || document.body;
+    pageBody.insertAdjacentHTML(articleMode ? 'afterend' : 'afterbegin', `
         <nav class="catalog" aria-label="Catalog">
             <button class="catalog-label" type="button" aria-expanded="true" aria-controls="catalog-list">Catalog</button>
             <div class="catalog-list" id="catalog-list"></div>
@@ -61,16 +62,19 @@ if (sectionTitles.length > 0) {
     const catalogEntries = [];
 
     sectionTitles.forEach(function(item) {
-        const target = item.parentElement && item.parentElement.tagName === 'SECTION'
+        const target = !articleMode && item.parentElement && item.parentElement.tagName === 'SECTION'
             ? item.parentElement
             : item;
 
         const link = document.createElement('a');
-        link.href = 'javascript:void(0)';
         link.textContent = item.textContent;
-        link.onclick = function() {
-            target.scrollIntoView();
-        };
+        if (articleMode) {
+            link.href = '#' + encodeURIComponent(item.id);
+            link.classList.toggle('subheading', item.tagName === 'H3');
+        } else {
+            link.href = 'javascript:void(0)';
+            link.onclick = () => target.scrollIntoView();
+        }
         ul.appendChild(link);
         catalogEntries.push({ link: link, target: target });
     });
@@ -116,6 +120,10 @@ if (sectionTitles.length > 0) {
     // on wide screens the list is always visible.
     const catalog = document.querySelector('.catalog');
     const catalogLabel = catalog.querySelector('.catalog-label');
+    if (articleMode) {
+        catalogLabel.textContent = '章节目录';
+        catalog.setAttribute('aria-label', '章节目录');
+    }
     const narrowScreen = window.matchMedia('(max-width: 767px)');
 
     function syncCatalogState() {
@@ -137,4 +145,13 @@ if (sectionTitles.length > 0) {
     });
 
     syncCatalogState();
+    if (articleMode) {
+        ul.addEventListener('click', event => {
+            if (event.target.closest('a') && narrowScreen.matches) {
+                catalog.classList.remove('open');
+                syncCatalogState();
+            }
+        });
+        document.querySelector(':target')?.scrollIntoView();
+    }
 }

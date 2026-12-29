@@ -19,5 +19,28 @@
     max-width: 100%;
     height: auto;
     margin: 0 auto 24px;
-    outline: 1px solid #deddf0;
+    outline: 1px solid var(--rule);
 }
+
+/* Shared controls used by the standalone demos. */
+.invisable { display: none; }
+
+.win-btn, .hideable-btn {
+    background: var(--panel);
+    border: 1px solid var(--control-edge, #b7b5da);
+    border-radius: 3px;
+    padding: 4px 12px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--accent);
+    cursor: pointer;
+}
+
+.win-btn:hover, .hideable-btn:hover { border-color: var(--accent); }
+.win-btn:active, .win-btn.on { background: var(--accent); color: var(--paper); }
+.win-btn:disabled { opacity: 0.55; cursor: default; }
+
+:where(input, select, audio, canvas) { max-width: 100%; }
+:where(canvas) { height: auto; }
+:where(fieldset) { min-inline-size: 0; min-width: 0; }
+:where(input, select) { accent-color: var(--accent); }

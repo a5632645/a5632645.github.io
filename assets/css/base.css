@@ -1,15 +1,11 @@
-:root {
-    --accent: #443eaa;
-    --highlight: #ffbf00;
-    --visited: #762d92;
-    --hover: #c12638;
-}
+@import "./theme.css";
 
 body {
     max-width: 720px;
     margin: 0 auto;
     padding: clamp(28px, 7vw, 76px) 5% 80px;
-    color: #24282d;
+    background: var(--paper);
+    color: var(--ink);
     font: 16px/1.85 system-ui, "Microsoft YaHei", sans-serif;
 }
 
@@ -36,7 +32,7 @@ header, footer, nav {
     justify-content: space-between;
 }
 
-h1, h2 {
+h1, h2, h3 {
     margin: 0;
     line-height: 1.5;
 }
@@ -60,18 +56,26 @@ h1 {
 .intro p {
     width: 100%;
     margin: 4px 0 0;
-    color: #626972;
+    color: var(--muted);
 }
 
 .intro {
     margin-bottom: 48px;
 }
 
-h2 {
+h2, h3 {
     color: var(--accent);
     font-family: Georgia, "Songti SC", "Noto Serif CJK SC", STSong, SimSun, serif;
-    font-size: 20px;
     font-weight: 700;
+}
+
+h2 { font-size: 20px; }
+h3 { font-size: 18px; }
+
+article > header, .page-content h2 {
+    border-bottom: 1px solid;
+    border-image: linear-gradient(to right, var(--accent), transparent) 1;
+    padding-bottom: 10px;
 }
 
 article :is(p, li, figcaption) a {
@@ -93,14 +97,14 @@ li::marker {
 code {
     font: 0.9em/1.65 ui-monospace, Consolas, monospace;
     color: var(--accent);
-    background: #f0f0f8;
+    background: var(--panel);
     padding: 0.12em 0.32em;
     border-radius: 3px;
 }
 
 pre {
     padding: 14px 18px;
-    background: #f0f0f8;
+    background: var(--panel);
     overflow-x: auto;
     tab-size: 4;
     font-size: 16px;
@@ -108,7 +112,7 @@ pre {
 }
 
 pre code {
-    color: #252547;
+    color: var(--code);
     background: none;
     padding: 0;
 }
@@ -117,7 +121,7 @@ blockquote {
     margin: 20px 0;
     padding-left: 16px;
     border-left: 3px solid var(--accent);
-    color: #526071;
+    color: var(--muted);
 }
 
 math[display="block"] {
@@ -125,6 +129,7 @@ math[display="block"] {
     padding-block: 6px;
     font-size: 1.2em;
     overflow-x: auto;
+    overflow-y: hidden;
 }
 
 figure {
@@ -142,7 +147,7 @@ figcaption {
     margin-top: 8px;
     text-align: center;
     font-size: 14px;
-    color: #626972;
+    color: var(--muted);
 }
 
 nav, footer {
@@ -151,7 +156,7 @@ nav, footer {
 
 time, footer span {
     font: 13px/1.6 ui-monospace, Consolas, monospace;
-    color: #646c76;
+    color: var(--muted);
 }
 
 time {
@@ -169,6 +174,13 @@ a > img {
     cursor: zoom-in;
 }
 
+/* Keep dark labels on transparent technical diagrams readable. */
+@media (prefers-color-scheme: dark) {
+    .page-content img[src$=".png" i], article img[src$=".png" i] {
+        background: white;
+    }
+}
+
 @media (max-width: 540px) {
     nav {
         gap: 12px;
@@ -176,5 +188,9 @@ a > img {
 
     h2 {
         font-size: 18px;
+    }
+
+    h3 {
+        font-size: 16px;
     }
 }

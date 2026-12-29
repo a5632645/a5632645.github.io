@@ -1,3 +1,5 @@
+@import "./theme.css";
+
 /* ============================================
    Classic Windows 3D / Chicago Theme
    Inspired by Windows 95 / Windows 98 UI
@@ -608,4 +610,46 @@ h3 {
     height: 100%;
     object-fit: cover;
     display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background: var(--paper);
+        color: var(--ink);
+    }
+
+    h1, .win-group-title, .dsp-card-name, .dsp-card-desc {
+        color: var(--ink);
+    }
+
+    .win-group, .win-group-title, .dsp-card, button {
+        background: var(--panel);
+        border-color: var(--control-edge);
+        box-shadow: none;
+    }
+
+    button, .dsp-card:hover .dsp-card-name {
+        color: var(--accent);
+    }
+
+    .dsp-card:hover, button:hover {
+        background: var(--control-bg);
+        border-color: var(--accent);
+    }
+
+    .dsp-card-img-ph, .dsp-card-date {
+        color: var(--muted);
+    }
+}
+
+/* Navigation on the original card directory. */
+body > nav {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+    body > nav a { color: var(--accent); }
+    body > nav a:visited { color: var(--visited); }
 }

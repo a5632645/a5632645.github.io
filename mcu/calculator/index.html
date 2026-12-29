@@ -5,12 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>滤波器、电源与放大器计算</title>
 
-    <link rel="stylesheet" href="../../assets/css/main.css">
-    <!-- math -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../assets/js/article.js"></script>
+
     <style>
         .calc-input {
-            background-color: #ffffff;
+            background-color: var(--paper, #ffffff);
             border: 2px inset #808080;
             border-color: #808080 #FFFFFF #FFFFFF #808080;
             padding: 2px 4px;
@@ -19,7 +18,7 @@
         }
 
         .calc-unit {
-            background-color: #c0c0c0;
+            background-color: var(--control-bg, #c0c0c0);
             border: 2px outset #ffffff;
             border-color: #FFFFFF #808080 #808080 #FFFFFF;
             padding: 2px 4px;
@@ -46,26 +45,19 @@
         }
 
         .calc-result b {
-            color: #000080;
+            color: var(--accent, #000080);
             font-size: 16px;
         }
     </style>
 </head>
-<body class="page">
-    <div class="page-header">
-        <button onclick="window.location.href='../../index.html'">back</button>
-        <b>滤波器、电源与放大器计算</b>
-    </div>
-    <div class="page-body">
-    <main class="page-content">
-
+<body>
+    <main>
 
     <section>
-        <h3 class="section-title">RC 低通滤波器</h3>
+        <h2>RC 低通滤波器</h2>
         <div class="section_content">
             <p>截止频率（-3dB 点）：</p>
             <p>\[f_{c}=\frac{1}{2\pi RC}\]</p>
-            <hr>
             <div class="calc-row">
                 <label>R</label>
                 <input class="calc-input" id="rc-R" type="number" value="1" min="0" step="any" inputmode="decimal">
@@ -85,7 +77,6 @@
                     <option value="1e-3">mF</option>
                 </select>
             </div>
-            <hr>
             <div class="calc-result">
                 截止频率 f<sub>c</sub> = <b id="rc-out">--</b>
             </div>
@@ -93,7 +84,7 @@
     </section>
 
     <section>
-        <h3 class="section-title">CLC pi 型滤波器</h3>
+        <h2>CLC pi 型滤波器</h2>
         <div class="section_content">
             <p>CLC pi 型滤波器由 C1 - L - C2 组成。它的特征频率有两种常用定义：</p>
             <p>
@@ -104,7 +95,6 @@
                 \[f_{para}=\frac{1}{2\pi\sqrt{L(C_{1}+C_{2})}}\]
             </p>
             <p class="centered">并联近似（EMI/电源滤波手册常用）</p>
-            <hr>
             <div class="calc-row">
                 <label>C1</label>
                 <input class="calc-input" id="clc-C1" type="number" value="100" min="0" step="any" inputmode="decimal">
@@ -134,7 +124,6 @@
                     <option value="1e-3">mF</option>
                 </select>
             </div>
-            <hr>
             <table>
                 <tr>
                     <th>定义</th>
@@ -160,8 +149,6 @@
     <script src="./amp.js"></script>
 
     </main>
-    </div>
 
-    <script src="../../assets/js/main.js"></script>
 </body>
 </html>
