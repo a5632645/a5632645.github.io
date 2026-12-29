@@ -49,14 +49,25 @@
         // Keep existing interactive nodes in place, including canvases and media.
         body.classList.add("page-content");
         body.dataset.catalog = "";
-        for (const heading of body.querySelectorAll("h2, h3")) {
-            if (heading.id) continue;
-            const base = heading.textContent.trim().toLowerCase()
-                .replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "section";
-            let id = base;
-            for (let n = 2; document.getElementById(id); n++) id = base + "-" + n;
-            heading.id = id;
-        }
+        const page = decodeURIComponent(location.pathname.slice(root.pathname.length));
+        const parts = page.split("/").filter(Boolean);
+        if (!page.endsWith("/")) parts.pop();
+        const category = parts.map(part => {
+            if (/^(dsp|mcu)$/i.test(part)) return part.toUpperCase();
+            return part.replace(/-/g, " ").replace(/^./, c => c.toUpperCase());
+        }).join(" / ");
+        const meta = document.createElement("p");
+        meta.className = "article-meta";
+        meta.textContent = category;
+        title.after(meta);
+        script("assets/js/article-dates.js", () => {
+            const date = window.articleDates?.[page.endsWith("/") ? page + "index.html" : page];
+            if (!date) return;
+            const time = document.createElement("time");
+            time.dateTime = date;
+            time.textContent = date.replaceAll("-", "/");
+            meta.prepend("更新于 ", time, category ? " · " : "");
+        });
         script("assets/js/main.js");
 
         const footer = document.createElement("footer");

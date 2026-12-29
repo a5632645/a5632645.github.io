@@ -38,7 +38,7 @@
     <main>
 
     <section data-update="2026-7-13">
-        <h2>绘制波形</h2>
+        <h3>绘制波形</h3>
         <div class="section_content">
             <p>给<a href="https://github.com/SimZhou/vscode-audiolens">audiolen</a>提pull的时候学会的，在之前我从未写过绘制波形的代码</p>
             <p>因垂丝汀，我们需要使用一种叫 min-max下采样法 的算法来提取每个像素所包含的音频区域里的最小最大值</p>
@@ -202,7 +202,7 @@
     </section>
 
     <section data-update="2026-6-25">
-        <h2>review遮盖法求并行滤波器</h2>
+        <h3>review遮盖法求并行滤波器</h3>
         <div class="section_content">
             <p>很久之前我在steepflanger里用过这种方式计算并行的切比雪夫I型滤波器，但现在我看不懂了，反正要重新学，这次就研究的更加透彻一点。</p>
             <hr>
@@ -324,7 +324,7 @@ $$= 2 + \frac{3x - 5}{(x-1)(x-3)}$$
     </section>
 
     <section data-update="2026-6-25">
-        <h2>超采样器</h2>
+        <h3>超采样器</h3>
         <div class="section_content">
             <p>多相滤波器上采样下采样效率高高，支持任意整数倍。音频开发里有什么用到上下采样了呢，失真，那失真是用多相滤波器做么？</p>
             <p>用到了，但不完全是。</p>
@@ -357,7 +357,7 @@ $$= 2 + \frac{3x - 5}{(x-1)(x-3)}$$
     </section>
 
     <section data-update="2026-6-25">
-        <h2>FFT的时域混叠</h2>
+        <h3>FFT的时域混叠</h3>
         <div class="section_content">
             <p>看这个</p>
             <p><a
@@ -367,14 +367,14 @@ $$= 2 + \frac{3x - 5}{(x-1)(x-3)}$$
     </section>
 
     <section>
-        <h2>多相下采样滤波器分析组</h2>
+        <h3>多相下采样滤波器分析组</h3>
         <div class="section_content">
             <p>正在学习重建</p>
         </div>
     </section>
 
     <section data-update="2026-6-25">
-        <h2>多相FIR滤波器</h2>
+        <h3>多相FIR滤波器</h3>
         <div class="section_content">
             <a target="_blank"
                 href="https://github.com/ManasWolrd/qwqdsp/blob/main/tests/resample/resample.cpp">https://github.com/ManasWolrd/qwqdsp/blob/main/tests/resample/resample.cpp</a>
@@ -403,7 +403,7 @@ $$= 2 + \frac{3x - 5}{(x-1)(x-3)}$$
     </section>
 
     <section>
-        <h2>定点滤波器</h2>
+        <h3>定点滤波器</h3>
         <div class="section_content">
             <a href="./q15_biquad.h">q15_biquad.h</a>
             <a href="./q15_biquad.c">q15_biquad.c</a><br>
@@ -413,7 +413,7 @@ $$= 2 + \frac{3x - 5}{(x-1)(x-3)}$$
     </section>
 
     <section>
-        <h2>梯形积分SVF</h2>
+        <h3>梯形积分SVF</h3>
         <div class="section_content">
             <a href="https://cytomic.com/files/dsp/SkfLinearTrapOptimised2.pdf">reference</a><br>
             <a href="./svf.hpp">svf.c</a>
@@ -421,7 +421,7 @@ $$= 2 + \frac{3x - 5}{(x-1)(x-3)}$$
     </section>
 
     <section>
-        <h2>三次插值</h2>
+        <h3>三次插值</h3>
         <div class="section_content">
             <pre>
                 <code>
@@ -436,7 +436,7 @@ float v = a * t * t * t + b * t * t + c * t + d;
     </section>
 
     <section>
-        <h2>极好的正交振荡器</h2>
+        <h3>极好的正交振荡器</h3>
         <div class="section_content">
             <p>set</p>
             <pre>
@@ -458,7 +458,7 @@ quadOscU_ = w - k1_ * quadOscV_;
     </section>
 
     <section>
-        <h2>CombAllpass</h2>
+        <h3>CombAllpass</h3>
         <div class="section_content">
             <button class="hideable-btn" id="comballpass"></button>
             <div class="invisable" id="comballpass-div">
@@ -532,7 +532,7 @@ void CombAllpass::SetAlpha(float a) {
     </section>
 
     <section>
-        <h2>Lattice Feedback</h2>
+        <h3>Lattice Feedback</h3>
         <div class="section_content">
             <p>基本是nested的全通滤波器而非级联全通滤波器</p>
             <a href="./lattice.ens">reaktor file</a>
@@ -541,7 +541,7 @@ void CombAllpass::SetAlpha(float a) {
     </section>
 
     <section>
-        <h2>归一化带通滤波器的峰值</h2>
+        <h3>归一化带通滤波器的峰值</h3>
         <div class="section_content">
             <a href="https://forum.juce.com/t/bandpass-filter-with-boosting-resonance/41917/4">引用</a>
             <p>加上 1/Q 的增益即可</p>

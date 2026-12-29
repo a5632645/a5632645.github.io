@@ -5,7 +5,7 @@ article {
     overflow-wrap: anywhere;
 }
 
-article:target h2 {
+article:target h3 {
     color: var(--code);
 }
 

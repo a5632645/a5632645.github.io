@@ -11,7 +11,7 @@
 <body>
     <main>
 
-    <h2>mcu选型</h2>
+    <h3>mcu选型</h3>
     <div class="frame">
         <p>好吧，自从制作了usb-dac后，我开始喜欢WCH的单片机了（USB外设实在是简洁明了）</p>
         <b>ch32v203c8t6</b>
@@ -22,7 +22,7 @@
             <p>PB6 PB7的USBD才是WCH的私有USB外设</p>
         </div>
     </div>
-    <h2>MIDI串口电路</h2>
+    <h3>MIDI串口电路</h3>
     <div class="frame">
         <p>这个电路是从某个网站抄来的，我找不到链接了。它的电路输出有错误，应该是两个非操作，他只用一个NPN三极管导致输出反相了。</p>
         <p>TX</p>
@@ -30,7 +30,7 @@
         <p>RX</p>
         <img src="./midi-rx.png" alt="midi-rx">
     </div>
-    <h2>软件</h2>
+    <h3>软件</h3>
     <div class="frame">
         <p>原子变量无锁环形队列(stdatomic.h)是好东西，在无RTOS上也可以在中断里使用</p>
         <div class="frame">

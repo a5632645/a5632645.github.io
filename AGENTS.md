@@ -8,7 +8,7 @@
 
 | 任务 | 编辑位置 | 注意事项 |
 | --- | --- | --- |
-| 写首页日志 | `index.html`、`assets/css/home.css` | 最新的 `article` 放在最前面，使用唯一、稳定的 `id` 和带 `datetime` 的日期。标题是纯文本，详情链接放在正文。 |
+| 写首页日志 | `index.html`、`assets/css/home.css` | 最新的 `article` 放在 News 分区开头，使用唯一、稳定的 `id` 和带 `datetime` 的日期。日志标题用 `h3`，详情链接放在正文。 |
 | 改个人介绍和平台链接 | `about.html` | 介绍以已有项目和用户提供的信息为准。 |
 | 改卡片目录 | `catalog.html`、`assets/js/pages.js` | 文章列表手动维护，推荐链接在 `assets/js/goodthings.js`。旧目录沿用 `assets/css/main.css`。 |
 | 改文件归档 | `tools/archive.py`、`tools/archive.template.html`、`.archiveignore` | `archive.html` 由脚本生成，直接编辑会在下次生成时丢失。样式在 `assets/css/archive.css`。 |
@@ -20,7 +20,7 @@
 
 1. 在 `dsp/`、`mcu/` 或 `misc/` 下按主题建目录，名称用小写短横线。复制 `tools/article.template.html` 为文章目录里的 `index.html`。图片、源码、音频和演示资源放在文章附近。
 2. 调整 `article.js` 的相对路径。例如 `dsp/filters/example/index.html` 使用 `../../../assets/js/article.js`。脚本从自身路径推算站点根目录。注意 GitHub Pages 上的路径大小写。
-3. 填写有意义的 `title`，归档会读取它。正文没有 `h1` 时脚本自动生成。用 `h2` 划分章节、`h3` 划分小节。脚本在初始化时扫描标题生成目录，重要章节手写稳定的 `id`，避免改标题后旧锚点失效。无需重复引入 `main.js`。
+3. 填写有意义的 `title`，归档会读取它。正文没有 `h1` 时脚本自动生成。`h2` 只用于大分区，普通文章可从 `h3` 开始。目录收录 `h2`、`h3`，文章的 `h1` 到 `h5` 都有复制链接的 # 按钮，重要章节手写稳定的 `id`，避免改标题后旧锚点失效。无需重复引入 `main.js`。
 4. 代码用 `pre > code`，可加 `class="language-c"` 等语言标记。行内公式用 `\(...\)`，独立公式用 `\[...\]`。文章按内容从 CDN 加载高亮和 MathJax。首页使用原生 MathML。保留 DSP 合集的 Markdown、KaTeX 处理和各演示的专用脚本。
 5. 重新生成归档。若需要在卡片目录展示，另在 `assets/js/pages.js` 对应数组添加 `title`、`href`、`update_date` 和可选的 `img`，路径相对站点根目录。首页日志可单独发布，无须与文章一一对应。
 6. 移动公开文章时，更新站内引用、图片、脚本、下载地址和动态加载路径。旧地址参照 `dsp/burg/burg.html` 保留跳转页，包含 canonical、保留查询参数及片段的跳转、meta refresh 和普通链接。归档脚本会跳过 refresh 页面。
@@ -36,6 +36,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 打开 <http://127.0.0.1:8000/>。用本地 HTTP 测试资源请求和音频演示。仅双击 HTML 时，浏览器可能限制 fetch、WebAssembly 或 AudioWorklet。
 
+- 生成归档时还会写入 `assets/js/article-dates.js`，与 `archive.html` 一起更新。文章标题下的更新时间取自该文件，分类按目录推导。
 - 归档扫描 Git 跟踪文件和未被 Git 忽略的未跟踪文件。收录类型见脚本中的 `TYPES`。日期优先使用该路径最近一次 Git 提交日期，缺少历史时用文件修改日期。移动文件或首次提交后日期可能变化。
 - `.archiveignore` 支持文件名、路径、通配符和结尾带斜杠的目录，例如 `/about.html`、`vendor/`。隐藏路径和符号链接默认跳过。生成后检查 `git diff -- archive.html`，尤其注意未跟踪草稿和无关日期变化。
 - **归档排除规则只控制列表，不能保护文件隐私。** 发布工作流从 Git 提交打包站点。不要把凭据、私密笔记或不应公开的文件提交到仓库。
@@ -43,7 +44,8 @@ python -m http.server 8000 --bind 127.0.0.1
 ## 视觉与交互约定
 
 - 颜色在 `assets/css/theme.css`，跟随系统深浅模式。公共字体和布局在 `base.css`，文章在 `article.css`，共用控件在 `components.css`。先复用已有变量和规则，页面特有样式留在对应页面。
-- 保持单栏、简洁的技术日志排版。首页和文章的二级标题用衬线字体和渐变底线。三级标题同字体、小一档、前置小方块。相邻标题已有间距，避免重复插入 `hr`。
+- 保持单栏、简洁的技术日志排版。二级标题用整行蓝紫色直角色块和冷白色文字。三级标题带渐变底线，四级标题前置方块，五级标题用正文色粗体。相邻标题已有间距，避免重复插入 `hr`。
+- `tools/style-preview.html` 可预览标题、提示块、公式、代码、表格和控件。提示块使用 `<aside class="callout note"><strong>提示</strong><p>内容</p></aside>`，另有 `warning` 和 `example` 两种。
 - 表格使用浅色行分隔线，避免 `border="1"`。协议字段需要整行保留、仅最后一列说明换行时，参考 `mcu/usb/index.html` 的 `request-table`。宽内容只在局部横向滚动。
 - 保留 MathJax 辅助阅读节点的尺寸限制，防止公式下方出现可滚动的空白。Canvas 需自行响应配色变化。不要通过重写正文 HTML 来包装内容，以免丢失事件监听、音频状态或画布。
 

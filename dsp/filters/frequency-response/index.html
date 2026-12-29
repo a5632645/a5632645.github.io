@@ -6,7 +6,7 @@
     <script src="../../../assets/js/article.js"></script>
 </head>
 <body>
-        <h2>Notice</h2>
+        <h3>Notice</h3>
             <p>这种计算方式需要双线性变换的滤波器才能使用，如果是Match biquad则需要使用正规biquad计算方式</p>
             <p>你可以提前预留tan(wc/2)，因为RBJ设计过程会使用到这个变量</p>
             <p>另外的tan(exp(log_w)/2)可以通过打表的形式记录，或者将它使用数学软件进行多项式拟合</p>
@@ -420,7 +420,7 @@
         }
     </script>
 
-        <h2>我最经常使用的计算方式</h2>
+        <h3>我最经常使用的计算方式</h3>
             首先以一个单极点biliinear低通滤波器为例子，可以用RBJ设计
             <pre><code class="language-c">void Biquad_MakeLpf6(Biquad_t* b, float w) {
     float k = tanf(w / 2);
@@ -457,10 +457,10 @@
                     return g;
                 });
             </script>
-        <h2>使用模拟滤波器传递函数计算</h2>
+        <h3>使用模拟滤波器传递函数计算</h3>
             我们可以使用双线性变换的频率映射使用模拟滤波器响应来移除多余的三角函数计算
             <p>\[wanalog=tan(wdigital/2)\]</p>
-            <h3>一阶低通滤波器</h3>
+            <h4>一阶低通滤波器</h4>
             <p>\[H(s)=\frac{wc}{s+wc}\]</p>
             <p>\[s=iw\]</p>
             <div id="filter2"></div>
@@ -482,7 +482,7 @@
                     return g;
                 });
             </script>
-            <h3>二阶低通滤波器</h3>
+            <h4>二阶低通滤波器</h4>
             <p>\[H(s)=\frac{1}{s^2+\frac{s}{Q}+1}\]</p>
             we can use
             <p>\[s=\frac{s}{wc}\]</p>
@@ -536,7 +536,7 @@
                     return g;
                 });
             </script>
-            <h3>二阶高通滤波器</h3>
+            <h4>二阶高通滤波器</h4>
             <p>\[H(s)=\frac{s^2}{s^2+\frac{s}{Q}+1}\]</p>
             <div id="filter4"></div>
             <script>
@@ -590,7 +590,7 @@
                 }
                 );
             </script>
-            <h3>一阶高通滤波器</h3>
+            <h4>一阶高通滤波器</h4>
             <p>\[H(s)=\frac{s}{s+1}\]</p>
             <div id="filter5"></div>
             <script>
@@ -637,7 +637,7 @@
                 }
                 );
             </script>
-            <h3>带通滤波器</h3>
+            <h4>带通滤波器</h4>
             <p>\[H(s)=\frac{s}{s^2+\frac{s}{Q}+1}\]</p>
             <div id="filter6"></div>
             <script>
@@ -691,7 +691,7 @@
                 }
                 );
             </script>
-            <h3>峰值滤波器</h3>
+            <h4>峰值滤波器</h4>
             <p>\[H(s)=\frac{s}{s^2+\frac{s}{Q}+1}\]</p>
             <div id="filter7"></div>
             <script>
@@ -747,7 +747,7 @@
                 }
                 );
             </script>
-            <h3>低架滤波器</h3>
+            <h4>低架滤波器</h4>
             <p>\[H(s)=A\frac{s^2+\frac{\sqrt{A}}{Q}s+A}{As^2+\frac{\sqrt{A}}{Q}s+1}\]</p>
             <div id="filter8"></div>
             <script>
@@ -805,7 +805,7 @@
                 }
                 );
             </script>
-        <h2>使用模拟滤波器的功率计算</h2>
+        <h3>使用模拟滤波器的功率计算</h3>
             <p>还有一种方式是可以计算功率版本的，只需要计算H(s)与H(-s)的乘积即可</p>
             <p>例如一个bilinear lowpass</p>
             <p>\[H(s)=\frac{1}{s^2+\frac{s}{Q}+1}\]</p>
@@ -858,7 +858,7 @@
                     return g;
                 });
             </script>
-        <h2>使用biquad的功率计算</h2>
+        <h3>使用biquad的功率计算</h3>
             <p>我们可以使用match biquad中的计算公式也可以节省三角函数计算</p>
             <img src="match_biquad_calc.png" alt="Biquad 幅频响应平方的计算公式">
             <div id="filter10"></div>

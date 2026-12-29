@@ -12,7 +12,7 @@
     <main>
 
     <section>
-        <h2>参考资料</h2>
+        <h3>参考资料</h3>
         <div class="section_content">
             <a href="https://vicanek.de/articles/ReverseIIR.pdf" target="_blank">https://vicanek.de/articles/ReverseIIR.pdf</a><br>
             <a href="https://github.com/ManasWolrd/qwqdsp/blob/main/tests/reverse_iir.cpp" target="_blank">https://github.com/ManasWolrd/qwqdsp/blob/main/tests/reverse_iir.cpp</a>
@@ -20,7 +20,7 @@
     </section>
 
     <section>
-        <h2>对二阶形式的研究</h2>
+        <h3>对二阶形式的研究</h3>
         <div class="section_content">
             <p>vicanek在他的论文中描述了如何反转二阶形式的滤波器，我觉得有一点不好是那个a/b的系数，这样极点在实数轴上时会引发数值问题。</p>
             <p>在我思路里滤波器全程均为实数，没有复数</p>
@@ -108,7 +108,7 @@
     </section>
 
     <section>
-       <h2>应用</h2>
+       <h3>应用</h3>
        <div class="section_content">
            <p>首先有一个IIR滤波器，然后将滤波器中一半的极点替换为反转滤波器，就可以获得一个近似线性相位的IIR滤波器了，可喜可贺</p>
            <p>如果原始IIR滤波器的分子部分是非线性的，也要反转一半的零点组成线性相位</p>

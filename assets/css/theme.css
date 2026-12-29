@@ -1,5 +1,8 @@
 :root {
     --accent: #443eaa;
+    --section-bg: #443eaa;
+    --section-ink: #f0f5ff;
+    --heading-font: Georgia, "Songti SC", "Noto Serif CJK SC", STSong, SimSun, serif;
     --highlight: #ffbf00;
     --visited: #762d92;
     --hover: #c12638;

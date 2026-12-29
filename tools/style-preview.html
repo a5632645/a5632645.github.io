@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <title>样式预览</title>
+    <script src="../assets/js/article.js"></script>
+</head>
+<body>
+    <main>
+        <h2>标题与正文</h2>
+        <h3>二阶低通滤波器</h3>
+        <p>这一页使用和正式文章相同的脚本。把鼠标移到标题上，点击 # 可以复制章节链接。也可以打开<a href="../dsp/filters/frequency-response/index.html">频响计算文章</a>查看实际效果。</p>
+        <h4>截止频率</h4>
+        <p>将采样率记为 <code>fs</code>，截止频率记为 <code>fc</code>。归一化角频率为</p>
+        <p>\[\omega_c = 2\pi \frac{f_c}{f_s}\]</p>
+        <h5>边界条件</h5>
+        <p>设计时让截止频率大于零，并且小于采样率的一半。</p>
+
+        <h2>提示与引用</h2>
+        <aside class="callout note">
+            <strong>Note · 提示</strong>
+            <p>改变采样率后，需要重新计算滤波器系数。</p>
+        </aside>
+        <aside class="callout warning">
+            <strong>Warning · 注意</strong>
+            <p>试听前先调低音量，避免切换参数时产生过大的瞬态信号。</p>
+        </aside>
+        <aside class="callout example">
+            <strong>Example · 示例</strong>
+            <p>采样率为 48 kHz 时，12 kHz 对应的角频率是 π/2 弧度每采样点。</p>
+        </aside>
+        <blockquote>固定横轴时，每个像素对应的频率也固定。可以提前计算只跟频率有关的项。</blockquote>
+
+        <h2>代码与控件</h2>
+        <h3>频率换算</h3>
+        <pre><code class="language-c">float radians_per_sample(float fc, float fs) {
+    return 6.2831853f * fc / fs;
+}</code></pre>
+        <table>
+            <thead><tr><th>输入频率</th><th>采样率</th><th>角频率</th></tr></thead>
+            <tbody>
+                <tr><td>6 kHz</td><td>48 kHz</td><td>π / 4</td></tr>
+                <tr><td>12 kHz</td><td>48 kHz</td><td>π / 2</td></tr>
+            </tbody>
+        </table>
+        <form oninput="result.value = (frequency.value / 24).toFixed(3) + ' π'">
+            <div class="plot-controls">
+                <input aria-label="频率（kHz）" type="range" name="frequency" min="1" max="23" value="12">
+                <output name="result">0.500 π</output>
+            </div>
+            <button class="win-btn" type="reset">重置</button>
+        </form>
+        <hr>
+        <figure>
+            <img src="../dsp/filters/frequency-response/match_biquad_calc.png" alt="Biquad 幅频响应平方的公式">
+            <figcaption>图 1　幅频响应与系数的关系</figcaption>
+        </figure>
+    </main>
+</body>
+</html>

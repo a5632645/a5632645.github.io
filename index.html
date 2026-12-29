@@ -12,6 +12,7 @@
             location.replace("./catalog.html" + location.search + location.hash);
         }
     </script>
+    <script defer src="./assets/js/main.js"></script>
 </head>
 <body>
     <header class="intro">
@@ -25,10 +26,11 @@
     </header>
 
     <main>
+        <h2 id="news">News</h2>
         <!-- 新记录放在最前面。详情链接可直接写在正文里，图片和 footer 都可以省略。 -->
         <article id="two-point-average">
             <header>
-                <h2>两个采样点取平均，能滤掉什么？</h2>
+                <h3>两个采样点取平均，能滤掉什么？</h3>
                 <time datetime="2026-12-29">2026/12/29</time>
             </header>
             <p>把当前采样和上一个采样各取一半，就得到了一个简单的低通滤波器。它的增益随频率 <math><mi>f</mi></math> 变化，采样率记作 <math><msub><mi>f</mi><mi>s</mi></msub></math>。</p>
@@ -67,7 +69,7 @@ prev = x;</code></pre>
 
         <article id="biquad-response">
             <header>
-                <h2>画 Biquad 频响时，哪些量可以只算一次？</h2>
+                <h3>画 Biquad 频响时，哪些量可以只算一次？</h3>
                 <time datetime="2026-12-29">2026/12/29</time>
             </header>
             <p>拖动 EQ 的一个旋钮，整条曲线都得重画。但横轴上每个像素对应的频率没变，能不能把这部分计算省下来？</p>
@@ -83,7 +85,7 @@ prev = x;</code></pre>
 
         <article id="gd32-ipa">
             <header>
-                <h2>让 LVGL 用上 GD32 的 IPA</h2>
+                <h3>让 LVGL 用上 GD32 的 IPA</h3>
                 <time datetime="2026-11-19">2026/11/19</time>
             </header>
             <p>翻了一遍寄存器手册，发现 IPA 和 STM32 的 DMA2D 很像。于是我试着<a href="./mcu/gd32-ipa/index.html">改写 LVGL 的 DMA2D 驱动</a>，先把基本绘制接上。旋转和缩放先留着，光是算清楚拷贝区域的边界就够折腾了。</p>

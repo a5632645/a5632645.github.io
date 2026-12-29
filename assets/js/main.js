@@ -28,6 +28,50 @@ for (let i = 0; i < flash_links.length; i++) {
 }
 
 const articleMode = document.body.hasAttribute('data-catalog');
+// Keep existing section IDs stable, even when the article title repeats a heading.
+function addPermalinks() {
+    const message = document.createElement('div');
+    message.className = 'copy-status';
+    message.setAttribute('role', 'status');
+    document.body.append(message);
+    let timer;
+
+    const headings = [...document.querySelectorAll('h2, h3, h4, h5')];
+    if (articleMode) headings.push(...document.querySelectorAll('h1'));
+    for (const heading of headings) {
+        const label = heading.textContent.trim();
+        if (!label) continue;
+        const entry = heading.closest('article > header')?.parentElement;
+        const target = entry?.id ? entry : heading;
+        if (!target.id) {
+            const base = label.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'section';
+            let id = base;
+            for (let n = 2; document.getElementById(id); n++) id = base + '-' + n;
+            target.id = id;
+        }
+
+        const link = document.createElement('a');
+        link.className = 'permalink';
+        link.href = '#' + encodeURIComponent(target.id);
+        link.setAttribute('aria-label', '复制链接：' + label);
+        link.title = '复制本节链接';
+        link.addEventListener('click', async event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            try {
+                await navigator.clipboard.writeText(link.href);
+                message.textContent = '已复制本节链接';
+                clearTimeout(timer);
+                timer = setTimeout(() => { message.textContent = ''; }, 1800);
+            } catch {
+                window.prompt('请手动复制本节链接', link.href);
+            }
+        });
+        heading.append(link);
+    }
+}
+
+addPermalinks();
 const sectionTitles = document.querySelectorAll(articleMode ? 'h2, h3' : '.section-title');
 const pageHeader = document.querySelector('.page-header');
 
@@ -50,7 +94,7 @@ window.addEventListener('load', updateHeaderHeight);
 if (sectionTitles.length > 0) {
     document.body.classList.add('has-catalog');
 
-    const pageBody = articleMode ? document.querySelector('h1') : document.querySelector('.page-body') || document.body;
+    const pageBody = articleMode ? document.querySelector('.article-meta') : document.querySelector('.page-body') || document.body;
     pageBody.insertAdjacentHTML(articleMode ? 'afterend' : 'afterbegin', `
         <nav class="catalog" aria-label="Catalog">
             <button class="catalog-label" type="button" aria-expanded="true" aria-controls="catalog-list">Catalog</button>
@@ -70,7 +114,7 @@ if (sectionTitles.length > 0) {
         link.textContent = item.textContent;
         if (articleMode) {
             link.href = '#' + encodeURIComponent(item.id);
-            link.classList.toggle('subheading', item.tagName === 'H3');
+            link.classList.toggle('subheading', sectionTitles[0].tagName === 'H2' && item.tagName === 'H3');
         } else {
             link.href = 'javascript:void(0)';
             link.onclick = () => target.scrollIntoView();
@@ -152,6 +196,7 @@ if (sectionTitles.length > 0) {
                 syncCatalogState();
             }
         });
-        document.querySelector(':target')?.scrollIntoView();
     }
 }
+
+if (location.hash) document.querySelector(':target')?.scrollIntoView();

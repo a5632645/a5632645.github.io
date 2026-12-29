@@ -12,19 +12,19 @@
     <main>
 
     <section>
-        <h2>为什么要这样做</h2>
+        <h3>为什么要这样做</h3>
         <div class="section_content">
             <p>GD32有一个和STM32的DMA2d相对的外设叫IPA，他有更多的功能，比如<b>缩放</b>，<b>旋转</b>，但是LVGL没有内嵌的支持。</p>
             <p>IPA非常难用，它的参数都很抽象，而且需要CPU来计算一些边界条件来阻止IPA访问到你不想要的内存区域。</p>
             <p><b>不是，哥们，为什么不能设计成更简单的方式啊。就像下面的那样，从某个SRC图形复制一个区域到LTDC缓冲区的某个特定位置。</b></p>
         </div>
-        <h2>TODO</h2>
+        <h3>TODO</h3>
         <div class="section_content">
             <p>缩放和旋转功能</p>
         </div>
     </section>
     <section>
-        <h2>LVGL</h2>
+        <h3>LVGL</h3>
         <div class="section_content">
             <p>虽然LVGL没有直接对IPA的支持，但我们可以魔改DMA2D的代码，让它支持IPA。</p>
             <p>IPA和DMA2D的寄存器非常相似，只不过命名不同，以及一些新增加的功能。我没有玩那些旋转缩放的功能没有写上去。</p>
@@ -83,7 +83,7 @@ void lv_draw_dma2d_configure_and_start_transfer(const lv_draw_dma2d_configuratio
         </div>
     </section>
     <section>
-        <h2>我想要的功能</h2>
+        <h3>我想要的功能</h3>
         <div class="section_content">
             <p>如下图所示，绿色是原始图像大小，蓝色是要从图像上复制的区域，白色是LTDC缓冲区。</p>
             <p>就这个小示例，如果没有特判裁剪区域填写IPA参数，那么IPA要么访问超出原始图像的内存，要么访问超出LTDC缓冲区的内存，前者造成错误的内容，后者在双缓冲的情况下会意外的写到备份缓冲区。</p>
@@ -217,7 +217,7 @@ void lv_draw_dma2d_configure_and_start_transfer(const lv_draw_dma2d_configuratio
         </div>
     </section>
     <section>
-        <h2>我的解决方案</h2>
+        <h3>我的解决方案</h3>
         <div class="section_content">
             <p>根据上面的canvs示例，我编写了一些辅助填写IPA参数的函数，返回false则是不需要调用IPA绘制。</p>
             <pre>

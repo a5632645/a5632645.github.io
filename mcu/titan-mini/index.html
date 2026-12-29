@@ -12,7 +12,7 @@
     <main>
 
     <section>
-        <h2>预备工作</h2>
+        <h3>预备工作</h3>
         <div class="section_content">
             <p>我将不使用rtthread studio，隐藏流程不利于排错。实际上是我编译不通过。</p>
             <a href="https://github.com/RT-Thread-Studio/sdk-bsp-ra8p1-titan-mini">下载源代码</a>
@@ -20,7 +20,7 @@
     </section>
 
     <section>
-        <h2>编译和下载GPIO历程</h2>
+        <h3>编译和下载GPIO历程</h3>
         <div class="section_content">
             <pre>
 cd sdk-bsp-ra8p1-titan-mini-1.0.1\project\Titan_Mini_blink_led
@@ -39,7 +39,7 @@ scons
     </section>
 
     <section>
-        <h2>让我的clangd工作</h2>
+        <h3>让我的clangd工作</h3>
         <div class="section_content">
             <p>scons可以生成cmake，cmake可以生成complier_commands.json来让clangd工作</p>
             <pre>
@@ -52,7 +52,7 @@ cmake -S . -B ../../build -G "Ninja"
     </section>
 
     <section>
-        <h2>深入瑞萨开发</h2>
+        <h3>深入瑞萨开发</h3>
         <div class="section_content">
             <a href="https://github.com/renesas/fsp/releases">下载瑞萨FSP</a>
             <p>e2 studio是瑞萨的IDE，smart configuration是一个配置工具</p>
