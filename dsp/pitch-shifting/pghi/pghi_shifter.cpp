@@ -4,7 +4,7 @@
 // 并带上浏览器版的新特性：HOP/窗函数运行时参数化、统一冷却时间（毫秒）、
 // DSPark 瞬态检测（可关闭）、双向 RTPGHI 相位积分、900 列波形包络显示。
 //
-// 编译：pwsh -File dsp/pghi/build.ps1（clang wasm32，无需 emscripten / libc）
+// 编译：pwsh -File dsp/pitch-shifting/pghi/build.ps1（clang wasm32，无需 emscripten / libc）
 //
 // 内存布局：固定最大容量（hop<=1024, overlap<=8, fft<=16384），固定 Mid/Side 实例，
 // 无动态分配，memory 不增长，JS 端视图地址稳定。

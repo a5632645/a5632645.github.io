@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>玩 rtthread titan mini</title>
+
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <!-- code -->
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/styles/default.min.css">
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+    <!-- math -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="page">
+    <div class="page-header">
+        <button onclick="window.location.href='../../index.html'">back</button>
+        <b>玩 rtthread titan mini</b>
+    </div>
+    <div class="page-body">
+    <main class="page-content">
+
+
+    <section>
+        <h3 class="section-title">预备工作</h3>
+        <div class="section_content">
+            <p>我将不使用rtthread studio，隐藏流程不利于排错。实际上是我编译不通过。</p>
+            <a href="https://github.com/RT-Thread-Studio/sdk-bsp-ra8p1-titan-mini">下载源代码</a>
+        </div>
+    </section>
+
+    <section>
+        <h3 class="section-title">编译和下载GPIO历程</h3>
+        <div class="section_content">
+            <pre>
+cd sdk-bsp-ra8p1-titan-mini-1.0.1\project\Titan_Mini_blink_led
+scons
+            </pre>
+            <p>好了，现在在目录下就应该生成程序了</p>
+            <hr>
+
+            <p>我没有ARM调试器，所以通过瑞萨软件下载</p>
+            <p><a href="https://www.renesas.cn/zh/software-tool/renesas-flash-programmer-programming-gui">下载瑞萨编程软件</a> 语言调成英文，中文网站会卡在cloudflare验证</p>
+            <p>按住板子上的usr(boot)键，再按reset。<b>注意，全程都要按住boot键不然板子会自动重启。</b></p>
+            <p>接下来就能用编程软件下载了</p>
+            <img src="program_gui.png" alt="program_gui">
+            <hr>
+
+            <p>下载成功后，松开boot键，按reset键，就能看到板子上的led灯闪烁了</p>
+        </div>
+    </section>
+
+    <section>
+        <h3 class="section-title">让我的clangd工作</h3>
+        <div class="section_content">
+            <p>scons可以生成cmake，cmake可以生成complier_commands.json来让clangd工作</p>
+            <pre>
+scons --target=cmake
+cmake -S . -B ../../build -G "Ninja"
+            </pre>
+            <p>之所以把build设在根目录，是因为你也不想换一个工程就要重新写.clangd配置文件吧</p>
+            <p>好吧，重写.clangd配置文件也非常简单罢了</p>
+        </div>
+    </section>
+
+    <section>
+        <h3 class="section-title">深入瑞萨开发</h3>
+        <div class="section_content">
+            <a href="https://github.com/renesas/fsp/releases">下载瑞萨FSP</a>
+            <p>e2 studio是瑞萨的IDE，smart configuration是一个配置工具</p>
+            <p><b>你需要一个my瑞萨账号才能使用上述工具</b></p>
+            <hr>
+        </div>
+        <div class="section_content">
+            <p>根据数据手册和RASC的报告，能得到单片机的型号叫R7KA8P1KFLCAC</p>
+            <p>K: Dual Core, MIPI DSI/CSI is available</p>
+            <p>F: 1 MB (Code MRAM)</p>
+            <p>L: 0°C to 95°C</p>
+            <p>C: Standard Product</p>
+            <p>AC: LFBGA 289 pins</p>
+            <p>2MB SRAM</p>
+            <p>CPU0 TCM 256KB, CPU1 TCM 128KB</p>
+            <p>剩下的看 page11 的第四列</p>
+        </div>
+    </section>
+
+    </main>
+    </div>
+
+    <script src="../../assets/js/main.js"></script>
+</body>
+</html>

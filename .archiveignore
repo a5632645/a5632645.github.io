@@ -1,0 +1,11 @@
+# Paths relative to the site root. A trailing slash excludes a directory.
+/index.html
+/home.html
+/archive.html
+tools/
+temp/
+vendor/
+build/
+node_modules/
+private/
+THIRD_PARTY_NOTICES.md

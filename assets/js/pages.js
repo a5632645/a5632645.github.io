@@ -2,57 +2,57 @@ const dspPages = [
   {
     update_date: "2026-11-25",
     title: "RTPGHI 双向相位积分可视化",
-    href: "dsp/rtpghi/index.html",
-    img: "dsp/rtpghi/preview.png",
+    href: "dsp/pitch-shifting/rtpghi/index.html",
+    img: "dsp/pitch-shifting/rtpghi/preview.png",
   },
   {
     update_date: "2026-11-22",
     title: "实时 pbshift 移调器",
-    href: "dsp/pbshift/index.html",
+    href: "dsp/pitch-shifting/pbshift/index.html",
   },
   {
     update_date: "2026-8-31",
     title: "实时PGHI移调器",
-    href: "dsp/pghi/index.html",
+    href: "dsp/pitch-shifting/pghi/index.html",
   },
   {
     update_date: "2026-8-15",
     title: "插件逆向还原: Prosoniq Morph",
-    href: "dsp/reverse/morph/index.html",
+    href: "dsp/reverse-engineering/morph/index.html",
     img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSB62kBFI_Dd7Jf2_KG9LhXnzFncpGR5HqsSZ31cfXU1T3s_GlxKW2MW3a&s=10"
   },
   {
     update_date: "2026-7-13",
     title: "DSP collection",
-    href: "dsp/dsp/index.html",
+    href: "dsp/collection/index.html",
   },
   {
     update_date: "2025-12-11",
     title: "滤波器设计学习",
-    href: "dsp/filter-design/main.html",
-    img: "dsp/filter-design/pzmap-analog-cheb2.png"
+    href: "dsp/filters/filter-design/index.html",
+    img: "dsp/filters/filter-design/pzmap-analog-cheb2.png"
   },
   {
     update_date: "2025-12-28",
     title: "TPT滤波器设计总结",
-    href: "dsp/tpt-filter/index.html",
-    img: "dsp/tpt-filter/1pole.png"
+    href: "dsp/filters/tpt-filter/index.html",
+    img: "dsp/filters/tpt-filter/1pole.png"
   },
   {
     update_date: "2025-11-1",
     title: "另一种频率响应计算",
-    href: "dsp/another_frequency_responce/another_filter_responce.html",
-    img: "dsp/another_frequency_responce/match_biquad_calc.png",
+    href: "dsp/filters/frequency-response/index.html",
+    img: "dsp/filters/frequency-response/match_biquad_calc.png",
   },
   {
     update_date: "2026-4-25",
     title: "IIR滤波器的线性相位补偿",
-    href: "dsp/reverse_iir/index.html",
+    href: "dsp/filters/reverse-iir/index.html",
   },
   {
     update_date: "2025-6-1",
     title: "实时Burg线性预测",
-    href: "dsp/burg/burg.html",
+    href: "dsp/linear-prediction/burg/index.html",
   },
 ];
 
@@ -60,19 +60,19 @@ const mcuPages = [
   {
     update_date: "2026-8-24",
     title: "滤波器频率计算",
-    href: "mcu/filter/index.html",
+    href: "mcu/calculator/index.html",
     img: "https://ts1.tc.mm.bing.net/th/id/OIP-C.0f7oZ4MGKp3tfmGSd8jkSAHaDk?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
   },
   {
     update_date: "2026-5-5",
     title: "玩 rtthread titan mini",
-    href: "mcu/titan_mini/index.html",
-    img: "mcu/titan_mini/program_gui.png"
+    href: "mcu/titan-mini/index.html",
+    img: "mcu/titan-mini/program_gui.png"
   },
   {
     update_date: "2026-5-13",
     title: "mcu工程模板",
-    href: "mcu/mcu_template/index.html",
+    href: "mcu/template/index.html",
   },
   {
     update_date: "2026-1-10",
@@ -82,19 +82,19 @@ const mcuPages = [
   {
     update_date: "2025-12-15",
     title: "gd32h757hzmt6 IPA调教",
-    href: "mcu/gd32_ipa/index.html",
-    img: "mcu/gd32_ipa/lvgl_file.png"
+    href: "mcu/gd32-ipa/index.html",
+    img: "mcu/gd32-ipa/lvgl_file.png"
   },
   {
     update_date: "2025-7-1",
     title: "制作一个usb-midi转换器",
-    href: "mcu/usb-midi/main.html",
+    href: "mcu/usb-midi/index.html",
     img: "mcu/usb-midi/midi-rx.png"
   },
   {
     update_date: "2025-7-1",
     title: "单片机",
-    href: "mcu/mcu/mcu.html",
+    href: "mcu/troubleshooting/index.html",
   },
 ];
 
@@ -102,14 +102,14 @@ const othersPages = [
   {
     update_date: "2025-11-1",
     title: "zed cmake 任务脚本",
-    href: "others/zed_cmake_script/index.html",
-    img: "others/zed_cmake_script/debug.png",
+    href: "misc/zed-cmake/index.html",
+    img: "misc/zed-cmake/debug.png",
   },
   {
     update_date: "2026-8-4",
     title: "windows & vscode",
-    href: "others/tricks/index.html",
-    img: "others/tricks/vscode_bg.png"
+    href: "misc/tricks/index.html",
+    img: "misc/tricks/vscode_bg.png"
   },
 ];
 
@@ -177,6 +177,7 @@ function groupLatestDate(pages) {
 // 按各组最新更新日期从新到旧创建 group；组内 page 排序由 renderCards 保持
 function renderGroups() {
   const container = document.getElementById("groups-container");
+  if (!container) return;
   const sorted = [...groups].sort(
     (a, b) => groupLatestDate(b.pages) - groupLatestDate(a.pages)
   );

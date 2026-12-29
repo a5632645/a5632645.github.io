@@ -15,7 +15,7 @@
 启用 Emscripten 环境后，在 PowerShell 中运行以下命令。脚本会在页面目录生成 `pbshift.wasm`。目标浏览器需要支持 WebAssembly SIMD。
 
 ```powershell
-./dsp/pbshift/build.ps1 -PbshiftSource C:/src/pbshift
+./dsp/pitch-shifting/pbshift/build.ps1 -PbshiftSource C:/src/pbshift
 ```
 
 授权信息见 [pbshift LICENSE](LICENSE)、[第三方声明](THIRD_PARTY_NOTICES.md)和 [pffft LICENSE](PFFFT-LICENSE.txt)。

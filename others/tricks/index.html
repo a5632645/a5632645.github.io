@@ -1,78 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>windows & vscode</title>
-
-    <link rel="stylesheet" href="/main.css">
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="../../misc/tricks/index.html">
+    <script>location.replace("../../misc/tricks/index.html" + location.search + location.hash);</script>
+    <meta http-equiv="refresh" content="0;url=../../misc/tricks/index.html">
+    <title>页面已迁移</title>
 </head>
-<body class="page">
-    <div class="page-header">
-        <button onclick="window.location.href='/index.html'">back</button>
-        <b>windows & vscode</b>
-    </div>
-    <div class="page-body">
-    <main class="page-content">
-
-
-    <section>
-        <h3 class="section-title">github copilot终端运行指令莫名其妙被判断为超时</h3>
-        <div class="section_content">
-            <p>shell集成失败，检查你的shell集成</p>
-            <a href="https://vscode.js.cn/docs/terminal/shell-integration">shell intergration</a>
-            <p>我用的是powershell，通过winget更新后就集成失败了，运行下面的命令后就好了</p>
-            <pre>
-if ((Get-ExecutionPolicy -Scope LocalMachine) -eq 'Undefined' -and (Get-ExecutionPolicy -Scope CurrentUser) -eq 'Undefined') {
-    Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-}
-            </pre>
-            <hr>
-
-            <b>并没有好！</b>
-            <p>实际是因为该shell含有命令行参数，来自deepseek v4 flash修复结论</p>
-            <p>"args": ["-NoExit", "-Command", "chcp 65001 | Out-Null"]</p>
-            <div class="frame">
-                <p>settings.json 中的终端 profile PowerShell (UTF-8) 自定义了启动参数：</p>
-                <p>VS Code 的 getShellIntegrationInjection() 对 PowerShell 只会在以下情况注入集成脚本：</p>
-                <p>参数为空 / 未定义</p>
-                <p>单个 -NoLogo（隐含参数）</p>
-                <p>-l / -login（登录参数）</p>
-            </div>
-            <hr>
-            
-            <p>或者增加轮询时间，这个会导致命令运行完成后还需要等一会才能检测到</p>
-            <p class="frame">"chat.tools.terminal.idlePollInterval": 5000,</p>
-        </div>
-    </section>
-
-    <section>
-        <h3 class="section-title">通过msstyle修改你的任务管理器颜色</h3>
-        <div class="section_content">
-            <img src="task_mgr_color.png" alt="task_mgr_color">
-        </div>
-    </section>
-
-    <section>
-        <h3 class="section-title">vscode cmake msvc输出乱码</h3>
-        <div class="section_content">
-            <p>vscode终端是uft8，而cmake默认是gbk</p>
-            <p><b>解决方案</b> 将输出编码由auto改为utf-8</p>
-            <img src="vscode_cmake_utf8.png" alt="img" />
-        </div>
-    </section>
-
-    <section>
-        <h3 class="section-title">vscode 背景图片</h3>
-        <div class="section_content">
-            <a target="_blank" href="https://github.com/subframe7536/vscode-custom-ui-style">下载扩展</a>
-            <img src="vscode_bg.png" alt="img" />
-        </div>
-    </section>
-
-    </main>
-    </div>
-
-    <script src="/main.js"></script>
-</body>
+<body><a href="../../misc/tricks/index.html">前往新地址</a></body>
 </html>
