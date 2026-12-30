@@ -44,7 +44,7 @@
 
     function fitCanvas(canvas) {
         const dpr = Math.min(2, window.devicePixelRatio || 1);
-        const width = Math.max(320, canvas.clientWidth || 320);
+        const width = canvas.clientWidth || 320;
         const height = Math.max(120, canvas.clientHeight || 200);
         if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
             canvas.width = Math.round(width * dpr);
@@ -244,7 +244,6 @@
 
     function updateParamLabels() {
         const config = readConfig();
-        $('fftVal').textContent = String(config.fftSize);
         const requested = config.requested.toFixed(3);
         const actual = config.ratio.toFixed(3);
         $('ratioVal').textContent = Math.abs(config.ratio - config.requested) < 0.001
@@ -263,8 +262,12 @@
 
     function setBusy(busy, message) {
         state.busy = busy;
-        $('runBtn').disabled = busy;
-        $('playBtn').disabled = busy;
+        document.querySelectorAll('.experiment select, .experiment input, .experiment button, .flow-step').forEach(control => {
+            control.disabled = busy;
+        });
+        for (const id of ['playInBtn', 'playOutBtn', 'revealRange']) {
+            $(id).disabled = busy || !state.data;
+        }
         $('busyTrack').style.display = busy ? 'block' : 'none';
         if (busy) {
             setStatus(message || '计算中…', '');
@@ -279,7 +282,6 @@
 
     function markDirty(message) {
         state.dirty = true;
-        $('runNote').textContent = '参数已修改';
         setStatus(message || '参数已更改，点击“运行 / 重算”', '');
     }
 
@@ -529,17 +531,13 @@
             };
             finishData(data);
             progress(1, '完成');
-            $('runNote').textContent = `已计算 · ${data.input.name}`;
             state.dirty = false;
             setStatus(`就绪 · ${data.input.name} · ${data.rows} 帧 × ${data.bins} bins`, 'on');
         } catch (error) {
             console.error(error);
             setStatus(`计算失败：${error && error.message ? error.message : error}`, 'err');
         } finally {
-            state.busy = false;
-            $('runBtn').disabled = false;
-            $('playBtn').disabled = false;
-            $('busyTrack').style.display = 'none';
+            setBusy(false);
         }
     }
 
@@ -774,6 +772,7 @@
         if (!state.data) return;
         let start = 0;
         for (let i = 0; i < index; i++) start += STAGES[i].dur;
+        $('playBtn').textContent = '播放流程';
         state.play.t = index === 4 ? TOTAL_MS : start;
         state.play.active = false;
         draw();
@@ -825,7 +824,7 @@
     function drawWave() {
         const { ctx, width, height } = fitCanvas($('waveCanvas'));
         ctx.clearRect(0, 0, width, height);
-        const left = 46;
+        const left = 64;
         const right = 12;
         const top = 16;
         const bottom = 22;
@@ -835,16 +834,16 @@
         const plotSamples = state.data ? state.data.plotSamples : 1;
 
         ctx.font = '11px Consolas, monospace';
-        ctx.fillStyle = '#0b0f14';
+        ctx.fillStyle = '#182139';
         ctx.fillRect(0, 0, width, height);
 
         const lanes = [
-            { y: top, label: '输入 x[n]', color: '#6fa8d8' },
-            { y: top + laneH + gap, label: '输出 y[n]', color: '#ffb066' },
+            { y: top, label: '输入 x[n]', color: '#5ce7ce' },
+            { y: top + laneH + gap, label: '输出 y[n]', color: '#b4a3ff' },
         ];
         for (let i = 0; i < 2; i++) {
             const lane = lanes[i];
-            ctx.fillStyle = '#0e141b';
+            ctx.fillStyle = '#131c30';
             ctx.fillRect(left, lane.y, plotW, laneH);
             ctx.strokeStyle = '#1d2732';
             ctx.beginPath();
@@ -884,7 +883,7 @@
             const cols = Math.round(inputEndX - left);
             const mid = lanes[0].y + laneH / 2;
             const scale = laneH * 0.44;
-            ctx.fillStyle = '#6fa8d8';
+            ctx.fillStyle = '#5ce7ce';
             for (let c = 0; c < cols; c++) {
                 const t0 = c / plotW * maxTime;
                 const t1 = (c + 1) / plotW * maxTime;
@@ -938,7 +937,7 @@
         const revealX = info.index >= 4 ? left + plotW * info.p : left;
         const drawEnvelope = (xStart, xEnd, alpha) => {
             ctx.globalAlpha = alpha;
-            ctx.fillStyle = '#ffb066';
+            ctx.fillStyle = '#b4a3ff';
             const from = Math.max(0, Math.round(xStart - left));
             const to = Math.min(outCols, Math.round(xEnd - left));
             for (let c = from; c < to; c++) {
@@ -988,7 +987,7 @@
         }
 
         // time axis
-        const step = chooseStep(maxTime, 6);
+        const step = chooseStep(maxTime, Math.max(2, Math.floor(plotW / 64)));
         ctx.strokeStyle = '#2b3540';
         for (let t = 0; t <= maxTime + 1e-9; t += step) {
             const x = left + (t / maxTime) * plotW;
@@ -996,9 +995,9 @@
             ctx.moveTo(x, lanes[1].y + laneH);
             ctx.lineTo(x, lanes[1].y + laneH + 4);
             ctx.stroke();
-            text(ctx, `${(t * 1000).toFixed(0)}`, x, height - 7, '#7d8d9c', 'center');
+            text(ctx, `${(t * 1000).toFixed(0)}`, x, height - 7, '#afbed1', 'center');
         }
-        text(ctx, '时间 / ms', width - right, height - 7, '#556774', 'right');
+        text(ctx, '时间 / ms', 6, height - 7, '#afbed1');
 
         // optional audio cursor
         if (state.audio.source && state.audio.ctx) {
@@ -1081,7 +1080,7 @@
     function drawTF() {
         const { ctx, width, height } = fitCanvas($('tfCanvas'));
         ctx.clearRect(0, 0, width, height);
-        ctx.fillStyle = '#0b0f14';
+        ctx.fillStyle = '#182139';
         ctx.fillRect(0, 0, width, height);
 
         if (!state.data || !state.images) {
@@ -1250,10 +1249,10 @@
             ctx.moveTo(plot.x, y);
             ctx.lineTo(plot.x + plot.w, y);
             ctx.stroke();
-            text(ctx, `${(f / 1000).toFixed(1)}k`, plot.x - 6, y + 3, '#7d8d9c', 'right');
+            text(ctx, `${(f / 1000).toFixed(1)}k`, plot.x - 6, y + 3, '#afbed1', 'right');
         }
         const totalTime = data.plotSamples / data.rate;
-        const timeStep = chooseStep(totalTime, 6);
+        const timeStep = chooseStep(totalTime, Math.max(2, Math.floor(plot.w / 70)));
         for (let tms = 0; tms <= totalTime * 1000 + 1e-9; tms += timeStep * 1000) {
             const x = plot.x + (tms / (totalTime * 1000)) * plot.w;
             ctx.strokeStyle = 'rgba(255,255,255,0.06)';
@@ -1261,10 +1260,10 @@
             ctx.moveTo(x, plot.y);
             ctx.lineTo(x, plot.y + plot.h);
             ctx.stroke();
-            text(ctx, `${(tms / 1000).toFixed(2)}s`, x, plot.y + plot.h + 14, '#7d8d9c', 'center');
+            text(ctx, `${(tms / 1000).toFixed(2)}s`, x, plot.y + plot.h + 14, '#afbed1', 'center');
         }
-        text(ctx, '频率', 6, plot.y + 10, '#5d6f7e');
-        text(ctx, '合成时间', plot.x + plot.w, plot.y + plot.h + 27, '#5d6f7e', 'right');
+        text(ctx, '频率', 6, plot.y + 10, '#a4b5ce');
+        text(ctx, '合成时间', plot.x + plot.w, plot.y + plot.h + 27, '#a4b5ce', 'right');
     }
 
     /* ------------------------------------------------------------------ */
@@ -1276,7 +1275,7 @@
         if (!data) return null;
         const plot = { x: 66, y: 30, w: Math.max(20, width - 80), h: Math.max(20, height - 58) };
         const rowsWanted = 15;
-        const colsWanted = clamp(Math.floor(plot.w / 25), 24, 56);
+        const colsWanted = clamp(Math.floor(plot.w / 25), 8, 56);
         const rows = Math.min(data.rows, rowsWanted);
         const cols = Math.min(data.bins, colsWanted);
         let row0 = focus.row - Math.floor(rows / 2);
@@ -1291,7 +1290,7 @@
     function drawZoom() {
         const { ctx, width, height } = fitCanvas($('zoomCanvas'));
         ctx.clearRect(0, 0, width, height);
-        ctx.fillStyle = '#0b0f14';
+        ctx.fillStyle = '#182139';
         ctx.fillRect(0, 0, width, height);
 
         if (!state.data) {
@@ -1313,9 +1312,9 @@
         const scheme = data.edges[data.config.edgeScheme];
 
         ctx.font = '10px Consolas, monospace';
-        text(ctx, `帧 ${row0}…${row0 + rows - 1} · bin ${bin0}…${bin0 + cols - 1}`, plot.x, plot.y - 12, '#7d8d9c');
-        text(ctx, `${(data.config.analysisHop / data.rate * 1000).toFixed(2)} ms / 帧 · ${(data.rate / data.config.fftSize).toFixed(1)} Hz / bin`,
-            plot.x + plot.w, plot.y - 12, '#5d6f7e', 'right');
+        text(ctx, `帧 ${row0}…${row0 + rows - 1} · bin ${bin0}…${bin0 + cols - 1}`, plot.x, plot.y - 12, '#afbed1');
+        if (width >= 440) text(ctx, `${(data.config.analysisHop / data.rate * 1000).toFixed(2)} ms / 帧 · ${(data.rate / data.config.fftSize).toFixed(1)} Hz / bin`,
+            plot.x + plot.w, plot.y - 12, '#a4b5ce', 'right');
 
         // cell fills
         for (let vr = 0; vr < rows; vr++) {
@@ -1493,14 +1492,14 @@
         for (let vc = 0; vc < cols; vc += 4) {
             const k = bin0 + vc;
             const x = plot.x + vc * cellW + 2;
-            text(ctx, `k${k}`, x, plot.y - 2, '#5d6f7e');
+            text(ctx, `k${k}`, x, plot.y - 2, '#a4b5ce');
         }
         ctx.font = '9px Consolas, monospace';
         for (let vr = 0; vr < rows; vr += 2) {
             const r = row0 + vr;
             const y = plot.y + vr * cellH + cellH * 0.62;
             text(ctx, `r${r}  ${(r * data.config.synthesisHop / data.rate * 1000).toFixed(0)}ms`,
-                plot.x - 8, y, '#5d6f7e', 'right');
+                plot.x - 8, y, '#a4b5ce', 'right');
         }
         ctx.font = '10px Consolas, monospace';
 
@@ -1625,7 +1624,7 @@
 
     function buildFlow() {
         $('flowStrip').innerHTML = STAGES.map((stage, index) =>
-            `<div class="flow-step" data-stage="${index}"><span class="num">${index + 1}</span>${stage.name}</div>`).join('');
+            `<button class="flow-step" data-stage="${index}"><span class="num">${index + 1}</span>${stage.name}</button>`).join('');
         document.querySelectorAll('.flow-step').forEach((node) => {
             node.addEventListener('click', () => {
                 const index = Number(node.dataset.stage);
@@ -1638,7 +1637,7 @@
     function updateFlow(info) {
         const steps = document.querySelectorAll('.flow-step');
         for (let i = 0; i < steps.length; i++) {
-            steps[i].classList.toggle('on', i === info.index);
+            steps[i].setAttribute('aria-current', i === info.index ? 'step' : 'false');
             steps[i].classList.toggle('done', i < info.index);
         }
 
@@ -1787,7 +1786,7 @@
     async function handleFile(file) {
         if (!file) return;
         try {
-            setStatus(`解码 ${file.name}…`, '');
+            setBusy(true, `解码 ${file.name}…`);
             const arrayBuffer = await file.arrayBuffer();
             const AudioCtor = window.AudioContext || window.webkitAudioContext;
             const decoder = new AudioCtor();
@@ -1800,12 +1799,17 @@
                 for (let i = 0; i < maxSamples; i++) signal[i] += samples[i] / buffer.numberOfChannels;
             }
             await decoder.close();
+            const cases = $('caseSel');
+            cases.querySelector('[value="local"]')?.remove();
+            cases.add(new Option(file.name, 'local', false, true));
             state.file = { signal, rate, name: file.name };
             state.useFile = true;
+            setBusy(false);
             markDirty(`已载入 ${file.name}，点击“运行 / 重算”`);
             await computeAll();
         } catch (error) {
             console.error(error);
+            setBusy(false);
             setStatus(`无法解码音频：${error.message}`, 'err');
         }
     }
@@ -1875,7 +1879,7 @@
 
         for (const id of ['caseSel', 'windowSel', 'hopSel', 'edgeSel', 'anchorSel']) {
             $(id).addEventListener('change', () => {
-                if (id === 'caseSel') state.useFile = false;
+                if (id === 'caseSel') state.useFile = $('caseSel').value === 'local';
                 updateParamLabels();
                 markDirty();
             });
@@ -1885,9 +1889,11 @@
             markDirty();
         });
         $('methodSel').addEventListener('change', handleMethodChange);
+        $('chooseFile').addEventListener('click', () => $('fileInput').click());
         $('fileInput').addEventListener('change', (event) => {
             const file = event.target.files && event.target.files[0];
             if (file) handleFile(file);
+            event.target.value = '';
         });
 
         $('edgeChk').addEventListener('change', draw);

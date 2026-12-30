@@ -8,391 +8,7 @@
 
     <script src="../../../assets/js/article.js"></script>
 
-    <style>
-        /* ---- Win95 controls (same family as the PGHI page) ---- */
-        .win-panel {
-            background-color: var(--control-bg, #c0c0c0);
-            border: 1px solid #808080;
-            box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #404040;
-            padding: 8px 10px;
-            margin: 8px 0;
-        }
-
-        .win-title {
-            font-size: 13px;
-            font-weight: bold;
-            color: var(--accent, #000060);
-            margin-bottom: 8px;
-            font-family: Consolas, monospace;
-            letter-spacing: .5px;
-        }
-
-        .win-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px 16px;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-
-        .win-row:last-child { margin-bottom: 0; }
-
-        .win-label {
-            font-size: 12px;
-            color: var(--ink, #1a1a1a);
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .win-select {
-            font-size: 12px;
-            font-family: Consolas, monospace;
-            padding: 1px 4px;
-        }
-
-        .win-range { width: 150px; accent-color: var(--accent, #000060); }
-
-        .win-val {
-            font-family: Consolas, monospace;
-            font-size: 12px;
-            color: var(--ink, #1a1a1a);
-            min-width: 52px;
-        }
-
-        .status-dot {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            margin-right: 6px;
-            vertical-align: middle;
-        }
-
-        .status-on { background-color: #2f9e6b; }
-        .status-off { background-color: #e1ac4a; }
-        .status-err { background-color: #b03030; }
-
-        .status-line {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            font-family: Consolas, monospace;
-            font-size: 12px;
-        }
-
-        .busy-track {
-            height: 6px;
-            background: #808080;
-            border: 1px solid #404040;
-            margin: 6px 0 0;
-            display: none;
-        }
-
-        .busy-fill {
-            height: 100%;
-            width: 0%;
-            background: #000080;
-            transition: width .15s linear;
-        }
-
-        /* ---- flow ---- */
-        .flow-strip {
-            display: flex;
-            gap: 5px;
-            flex-wrap: wrap;
-            margin: 10px 0 4px;
-        }
-
-        .flow-step {
-            flex: 1 1 150px;
-            background: var(--control-bg, #c0c0c0);
-            border: 2px outset #ffffff;
-            border-color: #ffffff #808080 #808080 #ffffff;
-            padding: 5px 7px;
-            font-family: Consolas, monospace;
-            font-size: 12px;
-            color: var(--ink, #333);
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .flow-step .num {
-            display: inline-block;
-            width: 16px;
-            height: 16px;
-            line-height: 16px;
-            text-align: center;
-            background: #808080;
-            color: #fff;
-            font-size: 10px;
-            margin-right: 4px;
-        }
-
-        .flow-step.on {
-            border-style: inset;
-            border-color: #808080 #ffffff #ffffff #808080;
-            background: var(--selected-bg, #dbe6f6);
-            color: var(--accent, #000060);
-            font-weight: bold;
-        }
-
-        .flow-step.on .num { background: #000080; }
-        .flow-step.done { background: var(--control-bg, #dff0df); }
-        .flow-step.done .num { background: #2f7a4b; }
-
-        .caption {
-            min-height: 3em;
-            margin: 6px 0 0;
-            font-size: 12px;
-            line-height: 1.65;
-            color: var(--ink, #1a1a1a);
-        }
-
-        .caption b { color: var(--accent, #000060); }
-
-        /* ---- visualization panels ---- */
-        .viz-panel {
-            background: #0b0f14;
-            border: 1px solid #2e3238;
-            margin: 8px 0;
-        }
-
-        .viz-head {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 4px 8px;
-            background: #161c24;
-            border-bottom: 1px solid #2e3238;
-            color: #9fb0c0;
-            font-family: Consolas, monospace;
-            font-size: 11px;
-        }
-
-        .viz-head b { color: #e3edf6; font-weight: normal; }
-
-        canvas.viz {
-            display: block;
-            width: 100%;
-            background: #0b0f14;
-            cursor: crosshair;
-        }
-
-        #waveCanvas { height: 170px; }
-        #tfCanvas { height: 330px; }
-        #zoomCanvas { height: 360px; }
-
-        .viz-tools {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 6px 14px;
-            padding: 6px 8px;
-            background: var(--control-bg, #c0c0c0);
-        }
-
-        .viz-tools label {
-            font-family: Consolas, monospace;
-            font-size: 12px;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .reveal-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex: 1 1 320px;
-        }
-
-        .reveal-row input[type="range"] { flex: 1; accent-color: var(--accent, #000060); }
-
-        .legend-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px 18px;
-            padding: 6px 8px;
-            background: #161c24;
-            border-top: 1px solid #2e3238;
-            color: #9fb0c0;
-            font-family: Consolas, monospace;
-            font-size: 11px;
-        }
-
-        .legend-item { display: inline-flex; align-items: center; gap: 5px; }
-
-        .swatch {
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            border: 1px solid rgba(255, 255, 255, .55);
-        }
-
-        .swatch.anchor { background: #38e1d0; transform: rotate(45deg); }
-        .swatch.seed { background: #c98bff; border-radius: 50%; }
-        .swatch.frontier { background: #ffd34d; }
-        .swatch.parent { background: #ffef8a; }
-
-        .phase-legend {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            margin-left: auto;
-        }
-
-        .phase-gradient {
-            width: 150px;
-            height: 10px;
-            border: 1px solid #555;
-            background: linear-gradient(90deg,
-                hsl(0, 80%, 55%), hsl(60, 80%, 55%), hsl(120, 80%, 55%),
-                hsl(180, 80%, 55%), hsl(240, 80%, 55%), hsl(300, 80%, 55%), hsl(360, 80%, 55%));
-        }
-
-        .readout {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-            gap: 4px 12px;
-            padding: 8px 10px;
-            background: #161c24;
-            border-top: 1px solid #2e3238;
-            color: #aebdca;
-            font-family: Consolas, monospace;
-            font-size: 11px;
-            line-height: 1.55;
-            min-height: 3.2em;
-        }
-
-        .readout b { color: #e3edf6; font-weight: normal; }
-        .readout .hl { color: #ffd34d; }
-        .readout .muted { color: #66788a; }
-
-        .stat-line {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 6px;
-            margin: 8px 0;
-        }
-
-        .stat-card {
-            background: var(--panel, #eeeeee);
-            border: 1px solid #808080;
-            box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #404040;
-            padding: 6px 8px;
-            font-size: 11px;
-            line-height: 1.5;
-        }
-
-        .stat-card span {
-            display: block;
-            color: var(--muted, #555);
-            font-family: Consolas, monospace;
-        }
-
-        .stat-card b {
-            font-family: Consolas, monospace;
-            font-size: 13px;
-            color: var(--accent, #000060);
-        }
-
-        .table-scroll {
-            overflow-x: auto;
-        }
-
-        .metric-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-family: Consolas, monospace;
-            font-size: 11px;
-        }
-
-        .metric-table th,
-        .metric-table td {
-            padding: 4px 6px;
-            text-align: right;
-            white-space: nowrap;
-        }
-
-        .metric-table th:first-child,
-        .metric-table td:first-child,
-        .metric-table th:nth-child(2),
-        .metric-table td:nth-child(2) { text-align: left; }
-
-        .metric-table tr.selected td {
-            background: var(--selected-bg, #fff4c8);
-            font-weight: bold;
-        }
-
-        .metric-table tr.selected td:first-child::before {
-            content: "▶ ";
-            color: var(--accent, #000080);
-        }
-
-        .metric-note {
-            font-size: 12px;
-            color: var(--ink, #333);
-            line-height: 1.7;
-            margin: 8px 0 0;
-        }
-
-        .metric-note code { background: var(--panel, #e4e4e4); padding: 0 3px; }
-
-        .algo-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-            gap: 10px;
-        }
-
-        .algo-card {
-            background: var(--panel, #eeeeee);
-            border: 1px solid #808080;
-            box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #404040;
-            padding: 8px 10px;
-            line-height: 1.7;
-            font-size: 12px;
-        }
-
-        .algo-card h4 {
-            margin: 0 0 6px;
-            font-size: 12px;
-            color: var(--accent, #000060);
-            font-family: Consolas, monospace;
-        }
-
-        .formula-block {
-            background: var(--panel, #f6f6f6);
-            border: 1px solid #aaa;
-            padding: 6px 8px;
-            margin: 6px 0;
-            overflow-x: auto;
-            font-size: 12px;
-        }
-
-        .section_content h4 { margin: 12px 0 4px; }
-
-        .reference-list { line-height: 1.9; font-size: 12px; }
-
-        .small-note {
-            color: var(--muted, #555);
-            font-size: 11px;
-            line-height: 1.6;
-        }
-
-        @media (max-width: 767px) {
-            #tfCanvas { height: 270px; }
-            #zoomCanvas { height: 300px; }
-            .win-range { width: 110px; }
-            .flow-step { flex-basis: 120px; }
-            .phase-legend { margin-left: 0; }
-        }
-    </style>
+    <link rel="stylesheet" href="rtpghi.css">
 </head>
 
 <body>
@@ -402,72 +18,19 @@
             <section>
                 <h3>交互演示</h3>
                 <div class="section_content">
-                    <p>
-                        这是 <code>qwqdsp/labs/rtpghi</code> 中离线 RTPGHI 实验的浏览器端演示。
-                        STFT、相位差分、瞬态锚点、堆积分和 WOLA 合成直接在页面里计算，可观察逐帧传播与
-                        局部／全 STFT 堆的相位积分过程。默认信号是持续音 + 两个起音，默认方法为局部双向传播；
-                        想复现“单冲激前振铃 −150 dB”的结果，把信号切到单冲激即可。想听不同相位重置方式对起音的影响，可以在<a href="../pghi/index.html">实时 PGHI 移调器</a>里切换算法。
-                    </p>
-
-                    <div class="win-panel">
-                        <div class="status-line">
-                            <span><span class="status-dot status-off" id="statusDot"></span><span id="statusText">准备中…</span></span>
-                            <span class="win-val" id="paramSummary">—</span>
-                        </div>
-                        <div class="busy-track" id="busyTrack"><div class="busy-fill" id="busyFill"></div></div>
-                    </div>
-
-                    <div class="win-panel">
-                        <div class="win-title">SIGNAL &amp; STFT</div>
-                        <div class="win-row">
-                            <label class="win-label">测试信号
-                                <select class="win-select" id="caseSel">
+                    <p>用一段持续音和两个起音，观察相位如何从瞬态锚点向前、向后传播。点击「播放流程」看完整演示，也可以直接选择下方的某一步。</p>
+                    <div class="experiment">
+                        <div class="settings">
+                            <label>测试信号
+                                <select id="caseSel">
                                     <option value="impulse">单冲激</option>
                                     <option value="burst">噪声突发</option>
                                     <option value="mixed" selected>持续音 + 两个起音</option>
                                     <option value="tone">持续音（无瞬态）</option>
                                 </select>
                             </label>
-                            <label class="win-label">分析窗
-                                <select class="win-select" id="windowSel">
-                                    <option value="1024">1024</option>
-                                    <option value="2048" selected>2048</option>
-                                </select>
-                            </label>
-                            <label class="win-label">FFT
-                                <span class="win-val" id="fftVal">4096</span>
-                            </label>
-                            <label class="win-label">合成 hop
-                                <select class="win-select" id="hopSel">
-                                    <option value="128">128</option>
-                                    <option value="256" selected>256</option>
-                                    <option value="512">512</option>
-                                </select>
-                            </label>
-                            <label class="win-label">拉伸
-                                <input class="win-range" id="ratioRange" type="range" min="1" max="3" step="0.001" value="2">
-                                <span class="win-val" id="ratioVal">2.000×</span>
-                            </label>
-                            <label class="win-label" title="WAV 会混合为单声道，取前 0.8 秒；起音由短窗谱通量自动检测。">
-                                载入 WAV <input type="file" id="fileInput" accept="audio/*" style="max-width:135px">
-                            </label>
-                        </div>
-                        <div class="win-row">
-                            <label class="win-label">相位差分
-                                <select class="win-select" id="edgeSel">
-                                    <option value="centered" selected>centered（论文中心差分）</option>
-                                    <option value="direct">direct（直接边差分）</option>
-                                </select>
-                            </label>
-                            <label class="win-label">锚点来源
-                                <select class="win-select" id="anchorSel">
-                                    <option value="known" selected>给定起音</option>
-                                    <option value="detected">自动检测</option>
-                                    <option value="none">无锚点</option>
-                                </select>
-                            </label>
-                            <label class="win-label">方法
-                                <select class="win-select" id="methodSel">
+                            <label>积分方法
+                                <select id="methodSel">
                                     <option value="bidirectional" selected>局部双向传播（锚点）</option>
                                     <option value="forward">局部前向传播（锚点）</option>
                                     <option value="reset">逐帧积分 + 锚点重置</option>
@@ -477,24 +40,68 @@
                                     <option value="global-magnitude">全 STFT 堆 · 幅度优先</option>
                                 </select>
                             </label>
+                            <label class="stretch">拉伸倍率 <output id="ratioVal">2.000×</output>
+                                <input id="ratioRange" type="range" min="1" max="3" step="0.001" value="2">
+                            </label>
+                            <div class="upload">
+                                <button id="chooseFile">＋ 载入本地音频</button>
+                                <input type="file" id="fileInput" accept="audio/*" hidden>
+                                <small>截取前 0.8 秒，混合为单声道</small>
+                            </div>
                         </div>
-                        <div class="win-row">
+                        <details>
+                            <summary>分析窗与相位参数</summary>
+                            <div class="settings">
+                                <label>分析窗
+                                    <select id="windowSel">
+                                        <option value="1024">1024</option>
+                                        <option value="2048" selected>2048</option>
+                                    </select>
+                                </label>
+                                <label>合成帧移（Hop）
+                                    <select id="hopSel">
+                                        <option value="128">128</option>
+                                        <option value="256" selected>256</option>
+                                        <option value="512">512</option>
+                                    </select>
+                                </label>
+                                <label>相位差分
+                                    <select id="edgeSel">
+                                        <option value="centered" selected>centered（论文中心差分）</option>
+                                        <option value="direct">direct（直接边差分）</option>
+                                    </select>
+                                </label>
+                                <label>锚点来源
+                                    <select id="anchorSel">
+                                        <option value="known" selected>给定起音</option>
+                                        <option value="detected">自动检测</option>
+                                        <option value="none">无锚点</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <div class="win-val" id="paramSummary"></div>
+                        </details>
+                        <div class="actions">
                             <button class="win-btn" id="runBtn">运行 / 重算</button>
                             <button class="win-btn" id="playBtn">播放流程</button>
-                            <label class="win-label">速度
-                                <select class="win-select" id="speedSel">
+                            <label>速度
+                                <select id="speedSel">
                                     <option value="0.5">0.5×</option>
                                     <option value="1" selected>1×</option>
                                     <option value="2">2×</option>
                                     <option value="4">4×</option>
                                 </select>
                             </label>
-                            <span class="win-val" id="runNote"></span>
                         </div>
+                        <div class="status-line" role="status">
+                            <span class="status-dot" id="statusDot"></span><span id="statusText">准备中…</span>
+                        </div>
+                        <div class="busy-track" id="busyTrack"><div id="busyFill"></div></div>
                     </div>
 
                     <div class="flow-strip" id="flowStrip"></div>
                     <p class="caption" id="caption">点击“运行 / 重算”开始。</p>
+                    <p class="small-note">本页在浏览器中重现 <code>qwqdsp/labs/rtpghi</code> 的离线实验。切到「单冲激」后重算，可检查前振铃能否降到 −150 dB。想听相位重置对起音的影响，可以试试<a href="../pghi/index.html">实时 PGHI 移调器</a>。</p>
                 </div>
             </section>
 
@@ -507,7 +114,7 @@
                             <span><b>输入</b> / <b>拉伸输出</b> · 分析窗与合成窗都是周期 Hann</span>
                             <span id="waveInfo">—</span>
                         </div>
-                        <canvas class="viz" id="waveCanvas"></canvas>
+                        <canvas class="viz" id="waveCanvas" aria-label="输入与拉伸输出波形"></canvas>
                     </div>
                     <div class="viz-tools">
                         <button class="win-btn" id="playInBtn" disabled>播放输入</button>
@@ -531,7 +138,7 @@
                             <span><b>对数幅度谱</b> · 色相 = 相位 · x 轴是合成帧时间，y 轴为 0–12 kHz</span>
                             <span id="tfInfo">—</span>
                         </div>
-                        <canvas class="viz" id="tfCanvas"></canvas>
+                        <canvas class="viz" id="tfCanvas" aria-label="时频谱与积分路径"></canvas>
                         <div class="legend-row">
                             <span class="legend-item"><span class="swatch anchor"></span>锚点 bin</span>
                             <span class="legend-item"><span class="swatch seed"></span>种子</span>
@@ -564,10 +171,10 @@
                             <span><b>格子视图</b> · 横轴 bin，纵轴帧；箭头是乘以 α 后的相位步长</span>
                             <span id="zoomInfo">—</span>
                         </div>
-                        <canvas class="viz" id="zoomCanvas"></canvas>
+                        <canvas class="viz" id="zoomCanvas" aria-label="时频格相位细节"></canvas>
                         <div class="readout" id="zoomReadout">移动鼠标查看格子…</div>
                     </div>
-                    <div class="legend-row" style="border-top:none;background:var(--control-bg, #c0c0c0);color:var(--ink, #333);">
+                    <div class="legend-row">
                         <span class="legend-item"><span class="swatch" style="background:#54c8ff"></span>时间边 &gt; 0（向下）</span>
                         <span class="legend-item"><span class="swatch" style="background:#ff9a55"></span>时间边 &lt; 0（向上）</span>
                         <span class="legend-item"><span class="swatch" style="background:#9fe36b"></span>频率边 &gt; 0（向右）</span>
@@ -676,7 +283,7 @@
                     </div>
 
                     <h4>逐帧积分伪代码</h4>
-                    <div class="frame" style="font-family:Consolas,monospace;font-size:11px;line-height:1.6;">
+                    <div class="algorithm-steps">
 <pre style="margin:0;background:none;border:none;box-shadow:none;padding:0;">for row = 1 .. rows-1:
     pending = { k | |X[row,k]| &gt; tol · max(peak[row-1], peak[row]) } - anchors
     heap    = { (-|X[row-1,k]|, k) | k in pending } ∪ { (-|X[row,k]|, k) | k in anchors[row] }
