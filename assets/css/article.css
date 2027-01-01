@@ -136,8 +136,8 @@ pre code.hljs {
     .catalog {
         position: fixed;
         top: 24vh;
-        right: calc(50% + 400px);
-        width: 196px;
+        right: calc(50% + 400px + 24px);
+        width: min(196px, 50% - 440px);
         max-height: 70vh;
         overflow: auto;
     }

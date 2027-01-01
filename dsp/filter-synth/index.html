@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <title>从传递函数推广 DSF 合成</title>
+    <script src="../../assets/js/article.js"></script>
+    <script defer src="plots.js"></script>
+    <style>
+        audio { display:block; width:100%; margin:.6rem 0 1.6rem }
+        .demo { margin:1rem 0 2rem; border-block:1px solid var(--rule); padding:.65rem 0 }
+        .demo audio { margin:.5rem 0 }
+        .demo canvas { display:block; width:100% }
+        .demo label { display:flex; align-items:center; gap:.7em; font-size:.85rem; color:var(--muted) }
+        .demo input { flex:1; min-width:0; accent-color:var(--accent) }
+        .demo output { font-variant-numeric:tabular-nums }
+    </style>
+</head>
+<body>
+    <h3>背景</h3>
+    <p>我们都知道时域乘法相当于频域卷积，所以我问了GPT一个问题，时域除法是什么？基本上它相当于频域反卷积。</p>
+    <p>IIR滤波器通常是有理分式结构，经过时频替换后，我发现它能将传递函数用于复waveshaper和类DSF合成。</p>
+    <p>经典的 <a href="https://ccrma.stanford.edu/files/papers/stanm5.pdf">DSF论文</a> 给出一些用于DSF合成的公式，但我发现通过结合时域除法与传递函数，可以把DSF家族推广到更大的范围。</p>
+
+    <h3>时域与频率对偶</h3>
+    <p>给定一个传递函数\(H(z)=...,z=exp(Iw)\)，那如果我们让z和时间有关呢？比如z代表某个频率为f的正交振荡器输出\(z=exp(Iwn)，z^K=exp(IwKn)\)，我们的传递函数不再局限于经典的整数次幂，可以使用分数幂进行合成。</p>
+    <p>令h[n]是H(z)所代表的线性系统的脉冲响应，H(z)可写成sum h[n]*z^-n的结果，如果将z^-1替换一个解析振荡器exp(iwn)，我们就会发现y(n)=H(exp(iwn))变成了加法合成器，且每个分量的复振幅恰好是线性系统的脉冲响应。</p>
+    <p>或者对y(n)进行时频变换，我们就会发现在频域产生了一个差分方程，其在频率轴上产生了线性系统的脉冲响应。</p>
+    <p>这让我们可以使用经典的IIR滤波器传递函数来制作复waveshaper和类DSF合成，本文章里先只讨论类DSF合成。</p>
+
+    <h3>经典DSF合成</h3>
+    <p>这三种低通都是 <a href="https://ccrma.stanford.edu/files/papers/stanm5.pdf">Moorer 原论文</a> 里已经记载的形式，这里只是用同一套记号和传递函数语言重新写了一遍。下面把传递函数 \(H(z)\) 里的延迟算子 \(z^{-1}\) 换成以部分间距频率 \(\omega_s\) 旋转的单位相量 \(y(n)=e^{j\omega_s n}\)，再乘上载波 \(c(n)=e^{j\omega_c n}\)，就得到时域合成式。把 \(H(z)=\sum_{k\ge 0}h[k]z^{-k}\) 展开，第 \(k\) 个分音落在频率 \(\omega_c+k\omega_s\) 上，其复振幅正是滤波器的脉冲响应 \(h[k]\)；而对有理分式直接做解析信号除法，则是同一个和的闭式写法，也是本文把它推广到其他传递函数的出发点。</p>
+    <aside class="callout note"><strong>怎样读图</strong><p>左图画原滤波器的 z 平面，叉号是极点，空心圆是零点。右图画复幅度谱前 32 项，柱高表示幅度（纵轴为 dB 刻度，下限 −80 dB），柱顶的短线表示相位，向右为零相位。图中每一帧都按当时的参数计算，连续调制产生的边带和采样造成的混叠没有画进去。暂停后也可以拖动滑杆逐帧比较。</p></aside>
+    <aside class="callout note"><strong>PM调制</strong><p>这里的合成都相当于复数PM调制，因为在原始DSF里就有调制波和载波的概念，所以这里也有。去掉合成里的调制振荡器，会得到一个谐波位于\(k*ws\)的复信号，这是纯传递函数计算的结果。</p></aside>
+    <h4>one pole lowpass</h4>
+    <p>传递函数与脉冲响应（单实极点）：</p>
+    <p>\[ H(z)=\frac{1}{1-a z^{-1}},\qquad h[k]=a^k,\qquad 0\le a<1 \]</p>
+    <p>截断到 \(N\) 个分音的时域合成，即把分子取成能抵消尾部的 \(1-(a\,y(n))^N\) 后做复解析信号除法：</p>
+    <p>\[ s(n)=c(n)\,\frac{1-(a\,y(n))^{N}}{1-a\,y(n)} = c(n)\sum_{k=0}^{N-1} a^k\,y(n)^k \]</p>
+    <p>取实部：</p>
+    <p>\[ \operatorname{Re}s(n)=\sum_{k=0}^{N-1} a^k \cos\big((\omega_c+k\omega_s)n\big) \]</p>
+    <p>第 \(k\) 个 bin（频率 \(\omega_c+k\omega_s\)）的相量：\(h[k]=a^k\)，幅度按几何级数衰减，相位恒为 0。</p>
+    <div class="demo" data-kind="lp"><audio controls src="radius_sweep.wav"></audio></div>
+    <h4>complex one pole lowpass</h4>
+    <p>把极点移到单位圆内的复平面 \(p=re^{j\theta}\)：</p>
+    <p>\[ H(z)=\frac{1}{1-r e^{j\theta} z^{-1}},\qquad h[k]=r^k e^{jk\theta},\qquad 0\le r<1 \]</p>
+    <p>系数为复数，输出是解析信号：</p>
+    <p>\[ s(n)=c(n)\,\frac{1-(r e^{j\theta}y(n))^{N}}{1-r e^{j\theta}y(n)} = c(n)\sum_{k=0}^{N-1} r^k e^{jk\theta} y(n)^k \]</p>
+    <p>取实部后每个分音带一个线性相位：</p>
+    <p>\[ \operatorname{Re}s(n)=\sum_{k=0}^{N-1} r^k \cos\big((\omega_c+k\omega_s)n+k\theta\big) \]</p>
+    <p>第 \(k\) 个 bin 的相量：\(h[k]=r^k e^{jk\theta}\)。每往下一个分音就多转 \(\theta\)，频谱不再是共轭对称的；取实部后相量成对共轭合并成上面的余弦。</p>
+    <div class="demo" data-kind="clp"><audio controls src="complex_lp.wav"></audio></div>
+    <h4>two pole lowpass</h4>
+    <p>一对共轭极点 \(p=re^{j\theta}\) 与 \(p^*=re^{-j\theta}\)：</p>
+    <p>\[ H(z)=\frac{1}{(1-re^{j\theta}z^{-1})(1-re^{-j\theta}z^{-1})} = \frac{1}{1-2r\cos\theta\,z^{-1}+r^2 z^{-2}} \]</p>
+    <p>脉冲响应：</p>
+    <p>\[ h[k]=r^k\frac{\sin\big((k+1)\theta\big)}{\sin\theta} = r^k\big(\cos k\theta+\cot\theta\sin k\theta\big),\qquad k\ge 0 \]</p>
+    <p>记 \(d_1=-2r\cos\theta\)、\(d_2=r^2\)。分母乘上截断的部分和只在最高两项留下边界项（\(N\ge 2\)），于是时域合成式为：</p>
+    <p>\[ s(n)=c(n)\,\frac{1+\big(d_1 h[N-1]+d_2 h[N-2]\big)y(n)^{N}+d_2 h[N-1]\,y(n)^{N+1}}{1+d_1 y(n)+d_2 y(n)^2} \]</p>
+    <p>取实部即：</p>
+    <p>\[ \operatorname{Re}s(n)=\sum_{k=0}^{N-1} r^k\frac{\sin\big((k+1)\theta\big)}{\sin\theta}\cos\big((\omega_c+k\omega_s)n\big) \]</p>
+    <p>第 \(k\) 个 bin 的相量：\(h[k]=r^k\sin((k+1)\theta)/\sin\theta\)，它是实数，也是 damped cos 权重 \(r^k\cos k\theta\) 与 damped sin 权重 \(r^k\sin k\theta\) 的线性组合（系数 \(1\) 与 \(\cot\theta\)）。</p>
+    <div class="demo" data-kind="tlp"><audio controls src="coefficient_sweep.wav"></audio></div>
+
+    <h3>全通滤波器合成</h3>
+    <p>把同一套代入用到全通滤波器上：分母和 DSF 低通一样，分子变成按系数顺序反转的多项式。截断到 \(N\) 个分音后滤波器整体不再全通（不截断的合成解析信号模不再是 1，峰值会改变），但每个 bin 的相量依然是脉冲响应 \(h[k]\)。</p>
+    <h4>one pole allpass</h4>
+    <p>传递函数与脉冲响应（单实极点 \(r\)）：</p>
+    <p>\[ H(z)=\frac{z^{-1}-r}{1-r z^{-1}},\qquad h[0]=-r,\qquad h[k]=(1-r^2)r^{k-1}\ (k\ge 1) \]</p>
+    <p>截断到 \(N\) 个分音的时域合成：</p>
+    <p>\[ s(n)=c(n)\Big[-r+(1-r^2)\,y(n)\,\frac{1-(r\,y(n))^{N-1}}{1-r\,y(n)}\Big] \]</p>
+    <p>取实部：</p>
+    <p>\[ \operatorname{Re}s(n)=-r\cos(\omega_c n)+(1-r^2)\sum_{k=1}^{N-1}r^{k-1}\cos\big((\omega_c+k\omega_s)n\big) \]</p>
+    <p>第 \(k\) 个 bin 的相量：\(h[0]=-r\)（相位 \(\pi\)），\(h[k]=(1-r^2)r^{k-1}\)（\(k\ge 1\)）。</p>
+    <div class="demo" data-kind="ap"><audio controls src="one_coefficient_sweep.wav"></audio></div>
+    <h4>complex one pole allpass</h4>
+    <p>复极点 \(p=re^{j\theta}\)，分母用共轭 \(p^*\) 保证稳定和单位模：</p>
+    <p>\[ H(z)=\frac{z^{-1}-p}{1-p^* z^{-1}},\qquad h[0]=-re^{j\theta},\qquad h[k]=(1-r^2)r^{k-1}e^{-j(k-1)\theta}\ (k\ge 1) \]</p>
+    <p>时域合成：</p>
+    <p>\[ s(n)=c(n)\Big[-p+(1-r^2)\,y(n)\,\frac{1-(p^*\,y(n))^{N-1}}{1-p^*\,y(n)}\Big] \]</p>
+    <p>取实部：</p>
+    <p>\[ \operatorname{Re}s(n)=-r\cos(\omega_c n+\theta)+(1-r^2)\sum_{k=1}^{N-1}r^{k-1}\cos\big((\omega_c+k\omega_s)n-(k-1)\theta\big) \]</p>
+    <p>第 \(k\) 个 bin 的相量：\(h[0]=-re^{j\theta}\)，\(h[k]=(1-r^2)r^{k-1}e^{-j(k-1)\theta}\)。相位每个 bin 递减 \(\theta\)，幅度则和单实极点全通相同。</p>
+    <div class="demo" data-kind="cap"><audio controls src="complex_one_coefficient_sweep.wav"></audio></div>
+    <h4>two pole allpass</h4>
+    <p>共轭极点对 \(p=re^{j\theta}\)、\(p^*=re^{-j\theta}\)，即两个复全通级串联。记 \(d_1=-2r\cos\theta\)、\(d_2=r^2\)：</p>
+    <p>\[ H(z)=\frac{z^{-2}+d_1 z^{-1}+d_2}{1+d_1 z^{-1}+d_2 z^{-2}}=\frac{z^{-1}-p}{1-p^* z^{-1}}\cdot\frac{z^{-1}-p^*}{1-p z^{-1}} \]</p>
+    <p>脉冲响应满足 \(h[k]+d_1 h[k-1]+d_2 h[k-2]=n_k\)，其中分子系数 \(n_0=d_2\)、\(n_1=d_1\)、\(n_2=1\)，其余为 0；因此 \(h[0]=d_2=r^2\)、\(h[1]=d_1(1-d_2)\)、\(h[2]=1-d_1 h[1]-d_2 h[0]\)，从 \(k\ge 3\) 起是齐次递推 \(h[k]=-d_1 h[k-1]-d_2 h[k-2]\)。闭式为（\(k\ge 1\)）：</p>
+    <p>\[ h[k]=(1-r^2)\,r^{k-2}\,\frac{\sin\big((k-1)\theta\big)-r^2\sin\big((k+1)\theta\big)}{\sin\theta} \]</p>
+    <p>截断到 \(N\) 个分音（\(N\ge 3\)）时，分母乘上部分和只在末尾留下两项：</p>
+    <p>\[ s(n)=c(n)\,\frac{d_2+d_1 y(n)+y(n)^2+\big(d_1 h[N-1]+d_2 h[N-2]\big)y(n)^{N}+d_2 h[N-1]\,y(n)^{N+1}}{1+d_1 y(n)+d_2 y(n)^2} \]</p>
+    <p>取实部：</p>
+    <p>\[ \operatorname{Re}s(n)=\sum_{k=0}^{N-1} h[k]\cos\big((\omega_c+k\omega_s)n\big) \]</p>
+    <p>第 \(k\) 个 bin 的相量就是实数序列 \(h[k]\)。</p>
+    <div class="demo" data-kind="tap"><audio controls src="two_coefficient_sweep.wav"></audio></div>
+
+    <h3>更多的全通滤波器</h3>
+    <p>前面每节只有一级，多级串联时只要把各个全通的解析信号表达式直接乘起来。下面几段都用同一个激励：\(y(n)=e^{j2\pi\cdot 110\,n/f_s}\)（110 Hz 复指数，频谱为 110 Hz 的谐波），4 倍过采样合成后抽取到 48 kHz，片段 8 秒；极角 \(a_k\) 均以 \(\pi\) 为单位，时间 \(u=t/8\in[0,1]\)。</p>
+    <h4>cascade complex one pole</h4>
+    <p>6 级复单极点全通串联，每级 \((y-p_k^*)/(1-p_k y)\)，半径固定 \(r=0.82\)，极点 \(p_k=0.82\,e^{j\pi a_k}\)。四段只差在 6 个极角 \(a_k\) 随时间怎么动：</p>
+    <p>paired：前三极角 \(a_k=0.5+0.435\sin(2\pi k u+\phi_k)\)，\(k=1,2,3\)，\(\phi=[0,0.8,2]\)，后三级取 \(-a_k\)，六极严格镜像配对。</p>
+    <div class="demo" data-kind="paired"><audio controls src="paired.wav"></audio></div>
+    <p>unpaired：前三极角同上，后三级改为 \(-0.5-0.435\sin(2\pi k u+\phi_k)\)，\(k=4,5,2\)，\(\phi=[0.3,1.4,2.7]\)，不再镜像。</p>
+    <div class="demo" data-kind="unpaired"><audio controls src="unpaired.wav"></audio></div>
+    <p>split：\(s=\sin^2(\pi u)\)，\(a_k=\frac{k+0.5}{3}+s\,d_k\)（\(k=0\dots 5\)），\(d=[0,0.23,-0.12,0.41,0.18,0.09]\)。</p>
+    <div class="demo" data-kind="split"><audio controls src="split.wav"></audio></div>
+    <p>rotate：\(a_k=\text{base}_k+2s\)，\(\text{base}=[0.04,0.12,0.28,0.53,1.2,1.62]\)，六个极角整体同向旋转 \(2\pi\)。</p>
+    <div class="demo" data-kind="rotate"><audio controls src="rotate.wav"></audio></div>
+    <h4>cascade two pole</h4>
+    <p>每级是二阶共轭极点全通 \(d^*/d\)，\(d=y^{-1}-2r\cos(\pi a)+r^2 y\)，激励同前，默认半径 \(r=0.82\)；\(a\) 同样以 \(\pi\) 为单位：</p>
+    <p>01-single：单级，\(a=0.08+0.84\,\text{sweep}\)，\(\text{sweep}=(1-\cos 2\pi u)/2\)，极角从 \(0.08\pi\) 扫到 \(0.92\pi\) 再扫回。</p>
+    <div class="demo" data-kind="single"><audio controls src="01-single.wav"></audio></div>
+    <p>02-linked：3 级，极角取 \(a-0.065\)、\(a\)、\(a+0.065\)，同一个扫频 \(a\) 按固定间隔联动。</p>
+    <div class="demo" data-kind="linked"><audio controls src="02-linked.wav"></audio></div>
+    <p>03-independent：3 级，\(a_k=0.5+0.435\sin(2\pi k u+\phi_k)\)，\(k=1,2,3\)，\(\phi=[0,0.8,2]\)，各级独立摆动。</p>
+    <div class="demo" data-kind="independent"><audio controls src="03-independent.wav"></audio></div>
+    <p>04-symmetric：4 级，\(a_k=0.5+(\text{base}_k-0.5)\cdot\text{sweep}\)，\(\text{base}=[0.125,0.375,0.625,0.875]\)，从全挤在 0.5 对称张开回四个基准角再收回。</p>
+    <div class="demo" data-kind="symmetric"><audio controls src="04-symmetric.wav"></audio></div>
+    <p>05-radius：4 级，极角固定为 \([0.125,0.375,0.625,0.875]\)，半径 \(r=0.98-0.98\,\text{sweep}\)，从 0.98 扫到 0。</p>
+    <div class="demo" data-kind="radius"><audio controls src="05-radius.wav"></audio></div>
+
+    <h4>freeverb</h4>
+    <p>把 Freeverb 的网络搬进 DSF：8 个并联梳状滤波器的延迟为 \([1116,1188,1277,1356,1422,1491,1557,1617]\) 采样（48 kHz），每个梳状反馈环 \(g=0.84\) 并带一阶阻尼 \(d=0.2\)（\(\text{loop}=\frac{g(1-d)}{1-d y}\)），后面串 4 个扩散全通节，延迟 \([556,441,341,225]\)、系数 \(0.5\)。把延迟 \(z^{-m}\) 换成相量 \(y^m\)（\(y=e^{j\theta}\)，\(\theta\) 由分音间距 \(f_0\) 积分），传递函数就变成间距 \(f_0\) 的 DSF 和：第 \(m\) 个分音落在 \(m f_0\) 上，相量正是这条网络的脉冲响应 \(h[m]\)。</p>
+    <p>直接把延迟换成连续相位的 \(q=e^{jm\theta}\)（\(\theta=2\pi\int f_0\,dt\)，\(f_0\) 可以取小数、也可以时变），不经过脉冲响应采样；三组参数：</p>
+    <ul>
+        <li>5 段×8 s，\(f_0=0.125,0.25,0.5,1,2\ \text{Hz}\)，每段固定，整体分音频率按 2 倍逐段升高（共 4 个八度）。
+            <audio controls>
+                <source src="original-low.wav" type="audio/wav">
+            </audio>
+        </li>
+        <li>24 s，\(f_0=0.125\cdot16^u\)，\(u=\sin^2(\pi t/24)\)，间距从 0.125 指数扫到 2 Hz 再扫回。
+            <audio controls>
+                <source src="original-sweep.wav" type="audio/wav">
+            </audio>
+        </li>
+        <li>3 段×6 s，尺度 \(s=1,16,64\)，延迟取 \(\text{round}(m/s)\) 并同时取 \(f_0=0.5s\ \text{Hz}\)，三段的实际分音频率对齐到 \(0.5m\ \text{Hz}\) 附近，听起来同音高，但间距 \(f_0\) 依次变大、分音变疏。
+            <audio controls>
+                <source src="matched.wav" type="audio/wav">
+            </audio>
+        </li>
+    </ul>
+</body>
+</html>

@@ -5,6 +5,12 @@ article {
     overflow-wrap: anywhere;
 }
 
+article audio {
+    display: block;
+    width: 100%;
+    margin: .6rem 0;
+}
+
 article:target h3 {
     color: var(--code);
 }

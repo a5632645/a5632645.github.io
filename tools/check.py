@@ -30,6 +30,7 @@ def excluded(path, rules):
 
 # Rewrites broke rename tracking, or Git followed a copied template.
 FIRST_PUBLICATIONS = {
+    "dsp/filter-synth/index.html": "2027-01-01",
     "dsp/filters/frequency-response/index.html": "2025-11-26",  # 2e51110
     "dsp/filters/tpt-filter/index.html": "2025-11-16",  # 0673e2d
     "dsp/collection/index.html": "2025-07-04",  # 453253c

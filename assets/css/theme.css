@@ -14,6 +14,7 @@
     --code: #252547;
     --plot-primary: #0000ff;
     --plot-secondary: #ff0000;
+    --plot-tertiary: #0f8a5f;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -30,6 +31,7 @@
         --hover: #ff98a6;
         --plot-primary: #85baff;
         --plot-secondary: #ff9285;
+        --plot-tertiary: #6fd6a6;
         --control-bg: #303241;
         --control-edge: #575a72;
         --selected-bg: #514323;
